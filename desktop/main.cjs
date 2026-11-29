@@ -9,7 +9,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
 function instanceId(){
   const resolved=fs.realpathSync(root), location=process.platform==='win32'?path.normalize(resolved).toLowerCase():resolved;
   const h=crypto.createHash('sha256').update(location);
-  for(const name of ['local_server.py','sync_transport.py','leetcode_session.py','leetcode_browser.cjs','dist/index.html','dist/app.js','dist/local.js','dist/practice.js','dist/test-workspace.js','dist/study-ui.js','dist/study-plan.js','dist/sync-core.js','dist/sync-controller.js','dist/training/index.html','dist/training/app.js','native_judge/judge.js','native_judge/runner.js'])h.update(fs.readFileSync(path.join(root,name)));
+  for(const name of ['local_server.py','sync_transport.py','leetcode_session.py','leetcode_browser.cjs','dist/index.html','dist/app.js','dist/local.js','dist/code-hints.js','dist/practice.js','dist/test-workspace.js','dist/study-ui.js','dist/study-plan.js','dist/sync-core.js','dist/sync-controller.js','dist/training/index.html','dist/training/app.js','native_judge/judge.js','native_judge/runner.js','native_judge/clangd_completion.py'])h.update(fs.readFileSync(path.join(root,name)));
   return h.digest('hex');
 }
 async function live(expected){

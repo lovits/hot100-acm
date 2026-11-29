@@ -16,6 +16,7 @@ import subprocess
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sync_transport import SyncTransport
 from leetcode_session import LeetCodeSession
+from native_judge.clangd_completion import ClangdSession
 
 APP_ID = 'hot100-acm-local-v2'
 ROOT = Path(__file__).resolve().parent
@@ -24,7 +25,7 @@ DEFAULT_DATA = (Path.home() / 'Library/Application Support' if sys.platform == '
 
 def instance_id():
     digest = hashlib.sha256(os.path.normcase(str(ROOT)).encode('utf-8'))
-    for name in ('local_server.py', 'sync_transport.py', 'leetcode_session.py', 'leetcode_browser.cjs', 'dist/index.html', 'dist/app.js', 'dist/local.js', 'dist/practice.js', 'dist/test-workspace.js', 'dist/study-ui.js', 'dist/study-plan.js', 'dist/sync-core.js', 'dist/sync-controller.js', 'dist/training/index.html', 'dist/training/app.js', 'native_judge/judge.js', 'native_judge/runner.js'):
+    for name in ('local_server.py', 'sync_transport.py', 'leetcode_session.py', 'leetcode_browser.cjs', 'dist/index.html', 'dist/app.js', 'dist/local.js', 'dist/code-hints.js', 'dist/practice.js', 'dist/test-workspace.js', 'dist/study-ui.js', 'dist/study-plan.js', 'dist/sync-core.js', 'dist/sync-controller.js', 'dist/training/index.html', 'dist/training/app.js', 'native_judge/judge.js', 'native_judge/runner.js', 'native_judge/clangd_completion.py'):
         digest.update((ROOT / name).read_bytes())
     return digest.hexdigest()
 
@@ -320,6 +321,7 @@ def _make_server(port, data_dir, leases):
 
     sync_transport = SyncTransport(data_dir)
     leetcode = LeetCodeSession(os.environ.get('HOT100_NODE') or 'node')
+    clangd = ClangdSession()
     if recovery_warning and not store.recovery_warning:
         store.recovery_warning = recovery_warning
     auth = {'token': secrets.token_urlsafe(32), 'page': secrets.token_urlsafe(32)}
@@ -404,7 +406,7 @@ def _make_server(port, data_dir, leases):
 
         def do_POST(self):
             path = urlsplit(self.path).path
-            if path in ('/api/check', '/api/run', '/api/judge'):
+            if path in ('/api/check', '/api/run', '/api/judge', '/api/code-hints'):
                 return self.post_locked()
             with store.lock:
                 return self.post_locked()
@@ -503,6 +505,19 @@ def _make_server(port, data_dir, leases):
                     return self.reply(200, {'directory': store.relocate(payload.get('directory'), settings, leases)})
                 except (OSError, ValueError, TypeError, AttributeError) as exc:
                     return self.reply(400, {'error': str(exc)})
+            if path == '/api/code-hints':
+                try:
+                    length = int(self.headers.get('Content-Length', '0'))
+                    if not 0 < length <= 512 * 1024:
+                        return self.reply(413, {'error': '代码过长'})
+                    payload = json.loads(self.rfile.read(length))
+                    result = clangd.query(payload.get('code'), payload.get('language'), payload.get('document'),
+                        payload.get('line'), payload.get('character'), payload.get('kind'))
+                    return self.reply(200, {'result': result})
+                except (ValueError, TypeError, AttributeError) as exc:
+                    return self.reply(400, {'error': str(exc)})
+                except (OSError, TimeoutError, RuntimeError) as exc:
+                    return self.reply(503, {'error': str(exc)})
             if path in ('/api/check', '/api/run', '/api/judge'):
                 try:
                     length = int(self.headers.get('Content-Length', '0'))
@@ -552,6 +567,7 @@ def _make_server(port, data_dir, leases):
             try:
                 super().server_close()
             finally:
+                clangd.close()
                 leases.close()
 
     server = LockedServer(('127.0.0.1', port), Handler)

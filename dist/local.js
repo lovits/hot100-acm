@@ -105,7 +105,8 @@ async function createEditor(){
   require.config({paths:{vs:'vendor/monaco/vs'}});
   await new Promise((resolve,reject)=>require(['vs/editor/editor.main'],resolve,reject));
   monaco.editor.defineTheme('hot100-dark',{base:'vs-dark',inherit:true,rules:[],colors:{'editor.background':'#262626','editorGutter.background':'#262626','editorLineNumber.foreground':'#858585'}});
-  const instance=monaco.editor.create($('#editor'),{language:'python',value:'',theme:state.theme==='dark'?'hot100-dark':'vs',fontSize:state.fontSize,fontFamily:'Consolas, "Cascadia Code", monospace',lineHeight:21,lineNumbersMinChars:3,tabSize:4,insertSpaces:true,minimap:{enabled:false},automaticLayout:true,scrollBeyondLastLine:false,renderLineHighlight:'none',padding:{top:12,bottom:16},overviewRulerLanes:0,folding:true,wordWrap:'on',renderValidationDecorations:'on',ariaLabel:'代码编辑器',bracketPairColorization:{enabled:true}});
+  const instance=monaco.editor.create($('#editor'),{language:'python',value:'',wordBasedSuggestions:'currentDocument',theme:state.theme==='dark'?'hot100-dark':'vs',fontSize:state.fontSize,fontFamily:'Consolas, "Cascadia Code", monospace',lineHeight:21,lineNumbersMinChars:3,tabSize:4,insertSpaces:true,minimap:{enabled:false},automaticLayout:true,scrollBeyondLastLine:false,renderLineHighlight:'none',padding:{top:12,bottom:16},overviewRulerLanes:0,folding:true,wordWrap:'on',renderValidationDecorations:'on',ariaLabel:'代码编辑器',bracketPairColorization:{enabled:true}});
+  enableCodeHints(instance);
   instance.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyCode.Enter,()=>runCode(false));
   instance.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyMod.Shift|monaco.KeyCode.Enter,()=>runCode(true));
   instance.onDidScrollChange(()=>saveView());
