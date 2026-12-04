@@ -70,6 +70,7 @@ function renderTest(){
   renderCases();renderResults();
 }
 function saveCode(){if(current&&editor&&!loadingCode){const key=draftKey(current.id),value=editor.getValue();if(Object.hasOwn(state.codes,key)||value!==practiceTemplate(problems.find(p=>p.id===current.id)))state.codes[key]=value;persist();}}
+function persistEditor(){persist();}
 function equalOutput(actual,expected,judge,input){if(judge&&!['tokens','float'].includes(judge))return Hot100Judge.compareACMOutput(judge,actual,expected,input);const a=actual.trim().split(/\s+/).filter(Boolean),b=expected.trim().split(/\s+/).filter(Boolean);if(a.length!==b.length)return false;return a.every((x,i)=>judge==='float'?Number.isFinite(Number(x))&&Math.abs(Number(x)-Number(b[i]))<=1e-6:x===b[i]);}
 function setBusy(on){$('#run').disabled=on;$('#submit').disabled=on;$('#stop').hidden=!on;$('#reset-code').disabled=on;}
 function armTimeout(ms,message){clearTimeout(watchdog);watchdog=setTimeout(()=>{
@@ -156,7 +157,7 @@ async function init(problemResponse){
   const response=problemResponse||await fetch('problems.json');if(!response.ok)throw Error('题库加载失败');problems=await response.json();
   const validIds=new Set(problems.map(p=>p.id));state.accepted=state.accepted.filter(id=>validIds.has(id));state.favorites=state.favorites.filter(id=>validIds.has(id));
   editor=await createEditor();
-  editor.on('change',()=>{if(loadingCode||!current)return;state.codes[draftKey(current.id)]=editor.getValue();persist();});
+  editor.on('change',()=>{if(loadingCode||!current)return;const key=draftKey(current.id);state.codes[key]=editor.getValue();persistEditor(key);});
   editor.on('cursorActivity',()=>{const c=editor.getCursor();$('#cursor-position').textContent=`行 ${c.line+1}，列 ${c.ch+1}`;saveView();});
   window.addEventListener('hashchange',routePage);
   routePage();

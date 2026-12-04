@@ -1,9 +1,53 @@
 'use strict';
 // Local persistence is independent of browser origin storage and application updates.
-let session={token:null,revision:0,base:{},directory:'',storageNamespace:''},pendingSave=false,saving=null,diskTimer,bootstrapInFlight=false;
+let session={token:null,revision:0,base:{},directory:'',storageNamespace:''},pendingSave=false,saving=null,diskTimer,editorTimer,bootstrapInFlight=false;
 let pageGeneration=document.querySelector('meta[name="hot100-page"]')?.content||'';
 const sessionHeaders=()=>({'X-Hot100-Page':pageGeneration,'X-Hot100-Session-Protocol':'2'});
 const namespacedKey=key=>session.storageNamespace?`${key}:ns:${session.storageNamespace}`:key;
+const editorJournalId=crypto.randomUUID();
+let editorJournal={},editorJournalEpoch=0,editorJournalWritable=true;
+const editorJournalPrefix=()=>namespacedKey('hot100-editor-journal')+':';
+const editorJournalKey=()=>editorJournalPrefix()+editorJournalId;
+function recoverEditorJournals(){
+  let recovered=false;
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);if(!key?.startsWith(editorJournalPrefix()))continue;
+    let journal;try{journal=JSON.parse(localStorage.getItem(key));}catch{continue;}
+    if(journal?.directory!==session.directory||journal.epoch!==(state.localEpoch||0)||!journal.entries||typeof journal.entries!=='object')continue;
+    for(const [id,entry] of Object.entries(journal.entries)){
+      if(!entry||typeof entry.code!=='string'||!(typeof entry.base==='string'||entry.base===null))continue;
+      const existing=state.codes[id]??null;
+      if(existing===entry.code)continue;
+      if(existing===entry.base)state.codes[id]=entry.code;
+      else if(!state.conflicts.some(c=>c.key==='codes'&&String(c.id)===id&&c.value===entry.code))state.conflicts.push({key:'codes',id,time:entry.time||Date.now(),value:entry.code});
+      recovered=true;
+    }
+  }
+  return recovered;
+}
+function clearSavedEditorJournals(snapshot){
+  for(let i=localStorage.length-1;i>=0;i--){
+    const key=localStorage.key(i);if(!key?.startsWith(editorJournalPrefix()))continue;
+    let journal;try{journal=JSON.parse(localStorage.getItem(key));}catch{continue;}
+    if(journal?.directory!==session.directory||journal.epoch!==(snapshot.localEpoch||0)||!journal.entries||typeof journal.entries!=='object')continue;
+    for(const [id,entry] of Object.entries(journal.entries)){
+      if(!entry||typeof entry.code!=='string')continue;
+      if(snapshot.codes?.[id]===entry.code||snapshot.conflicts?.some(c=>c.key==='codes'&&String(c.id)===id&&c.value===entry.code))delete journal.entries[id];
+      else if(key===editorJournalKey())entry.base=snapshot.codes?.[id]??null;
+    }
+    try{if(Object.keys(journal.entries).length)localStorage.setItem(key,JSON.stringify(journal));else localStorage.removeItem(key);}catch{}
+    if(key===editorJournalKey())editorJournal=journal.entries;
+  }
+  if(editorJournalEpoch===(snapshot.localEpoch||0))for(const [id,entry] of Object.entries(editorJournal)){
+    if(snapshot.codes?.[id]===entry.code||snapshot.conflicts?.some(c=>c.key==='codes'&&String(c.id)===id&&c.value===entry.code))delete editorJournal[id];
+    else entry.base=snapshot.codes?.[id]??null;
+  }
+}
+function queueEditorPersist(){
+  if(serviceStopped)return;
+  pendingSave=true;if($('#save-state'))$('#save-state').textContent='保存中…';
+  clearTimeout(editorTimer);editorTimer=setTimeout(()=>{editorTimer=null;persist();},200);
+}
 let route={path:'',kind:'description',detail:''}, routeEpoch=0;
 let models=new Map(), lastFocus=null,restoringReading=false,serviceStopped=false;
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -59,6 +103,7 @@ async function loadSession(){
   if(!sameDirectory)pending=null;
   const initial=Object.keys(data.state).length?data.state:(sameDirectory?state:{});
   state=normalizeState(pending?mergeState(pending.base||{},pending.state,initial):initial);
+  if(recoverEditorJournals())queueEditorPersist();
   localStorage.setItem(namespacedKey('hot100-directory'),data.dataDirectory);
   if(data.recovered)setTimeout(()=>notify('主数据损坏，已从上一次备份恢复。原文件仍保留。'),1500);
   if(data.recoveryWarning)setTimeout(()=>modal('学习数据恢复提示',`<p>${esc(data.recoveryWarning)}</p>`),1600);
@@ -70,8 +115,18 @@ persist=function(){
   if($('#save-state'))$('#save-state').textContent='保存中…';
   clearTimeout(diskTimer);diskTimer=setTimeout(flushDisk,250);
 };
+persistEditor=function(key){
+  if(serviceStopped)return;
+  if(editorJournalEpoch!==(state.localEpoch||0)){editorJournal={};editorJournalEpoch=state.localEpoch||0;}
+  const previous=editorJournal[key];
+  editorJournal[key]={code:state.codes[key],base:previous?previous.base:session.base.codes?.[key]??null,time:Date.now()};
+  try{localStorage.setItem(editorJournalKey(),JSON.stringify({directory:session.directory,epoch:state.localEpoch||0,entries:editorJournal}));editorJournalWritable=true;}catch{editorJournalWritable=false;}
+  queueEditorPersist();
+  if(!editorJournalWritable){clearTimeout(editorTimer);editorTimer=setTimeout(()=>{editorTimer=null;flushDisk();},0);}
+};
 async function flushDisk(){
   if(serviceStopped||bootstrapInFlight)return false;
+  clearTimeout(editorTimer);editorTimer=null;
   if(saving)return saving;
   if(!session.token)return false;
   if(!pendingSave)return true;
@@ -90,11 +145,11 @@ async function flushDisk(){
         }
         if(response.status===409){state=mergeState(base,state,data.state);session.base=clone(data.state);session.revision=data.revision;pendingSave=true;continue;}
         if(!response.ok)throw Error(data.error||'保存失败');
-        session.revision=data.revision;session.base=snapshot;
+        session.revision=data.revision;session.base=snapshot;clearSavedEditorJournals(snapshot);if(!pendingSave)editorJournalWritable=true;
         if(!pendingSave)localStorage.removeItem(namespacedKey('hot100-pending'));
       }
       $('#save-state').textContent='已存储';return true;
-    }catch(error){pendingSave=true;$('#save-state').textContent='暂存于浏览器 · 等待重连';return false;}
+    }catch(error){pendingSave=true;$('#save-state').textContent=editorJournalWritable?'暂存于浏览器 · 等待重连':'保存失败 · 请先导出备份';return false;}
     finally{saving=null;}
   })();return saving;
 }
@@ -124,7 +179,7 @@ async function createEditor(){
   }};
   return adapter;
 }
-function saveView(){if(current&&editor&&!loadingCode){state.editorViews[draftKey(current.id)]=editor.instance.saveViewState();persist();}}
+function saveView(){if(current&&editor&&!loadingCode){state.editorViews[draftKey(current.id)]=editor.instance.saveViewState();queueEditorPersist();}}
 paths.format='<path d="M2 3h12M2 6h7M2 9h12M2 12h7"/>';
 paths.bookmark='<path d="M4 2h8v12l-4-3-4 3z"/>';
 paths.flask='<path d="M6 1h4M6 1v5L2 13a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l-4-7V1M4 10h8"/>';

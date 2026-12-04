@@ -85,7 +85,7 @@ function pristineBrowserStorage() {
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if ((key.startsWith('hot100-acm:v2:') && !['hot100-acm:v2:theme', 'hot100-acm:v2:sidebar-width'].includes(key)) || key === 'training-favorite-changes' || key.startsWith('hot100-acm-v1:ns:') || key.startsWith('hot100-pending:ns:')) return false;
+      if ((key.startsWith('hot100-acm:v2:') && !['hot100-acm:v2:theme', 'hot100-acm:v2:sidebar-width'].includes(key)) || key === 'training-favorite-changes' || key.startsWith('hot100-acm-v1:ns:') || key.startsWith('hot100-pending:ns:') || key.startsWith('hot100-editor-journal:')) return false;
     }
     const saved = localStorage.getItem('hot100-acm-v1');
     if (saved && !Hot100SyncCore.isPristine(JSON.parse(saved))) return false;

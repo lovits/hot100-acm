@@ -59,7 +59,7 @@ function runCase(options={}) {
   for(const storage of [
     {'hot100-acm:v2:1:cpp:acm':'old code'}, {'hot100-acm:v2:progress':'{}'}, {'training-favorite-changes':'{}'},
     {'hot100-acm-v1':JSON.stringify(stale)}, {'hot100-acm-v1':'not-json'},
-    {'hot100-pending':JSON.stringify({base:{},state:stale})}, {'hot100-pending':'not-json'}
+    {'hot100-pending':JSON.stringify({base:{},state:stale})}, {'hot100-pending':'not-json'}, {'hot100-editor-journal:test':'old draft'}
   ]) { t=runCase({storage});await assert.rejects(t.ctx.runCloudSync(true),/旧数据/);assert.equal(t.requests.filter(x=>x.method==='POST').length,0);assert.equal(t.confirms,0); }
   const pendingReset=fresh();pendingReset.pendingCloudReset={kind:'all',request:null};t=runCase({state:pendingReset});await assert.rejects(t.ctx.runCloudSync(true),/未完成的重置/);assert.equal(t.requests.length,0);
   t=runCase({onConfirm:(state)=>{state.codes['1']='arrived while waiting';}});await assert.rejects(t.ctx.runCloudSync(true),/数据变更/);assert.equal(t.requests.filter(x=>x.method==='POST').length,0);
