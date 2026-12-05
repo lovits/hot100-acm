@@ -77,6 +77,8 @@ const Hot100SyncCore = (() => {
     }
     for (const [key, value] of Object.entries(view.drafts)) {
       const old = known.drafts?.[key];
+      const held = known.protectedDrafts?.[key];
+      if (held && value.code === held.code && value.note === held.note) continue;
       if (!old || value.code !== old.code || value.note !== old.note) result.push({kind: 'draft', ...value, baseHash: old?.hash || null});
     }
     if (!equal(view.settings, known.settings)) result.push({kind: 'settings', ...view.settings});
@@ -94,11 +96,15 @@ const Hot100SyncCore = (() => {
     const localText = field === 'notes' ? local?.note : local?.code;
     const priorText = field === 'notes' ? prior?.note : prior?.code;
     const sentText = field === 'notes' ? outgoing?.note : outgoing?.code;
+    let protectedLocal = false;
     if (localText !== undefined && localText !== priorText && localText !== incoming) {
-      if (localText === sentText) { addConflict(state, field, id, localText); state[field][id] = incoming; }
+      if (sent.preserveLocal && field === 'codes') { addConflict(state, field, id, incoming); addConflict(state, field, id, localText); protectedLocal = true; }
+      else if (localText === sentText) { addConflict(state, field, id, localText); state[field][id] = incoming; }
       else addConflict(state, field, id, incoming);
     } else if (incoming !== null) state[field][id] = incoming;
     known.drafts[key] = value;
+    if (protectedLocal) (known.protectedDrafts || (known.protectedDrafts = {}))[key] = {code:local.code,note:local.note};
+    else if (known.protectedDrafts) delete known.protectedDrafts[key];
   }
   function apply(state, known, changes, sent) {
     if (!known.recoveries) known.recoveries = {};

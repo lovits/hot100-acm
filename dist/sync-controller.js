@@ -25,13 +25,33 @@ function cloudChunk(operations) {
   }
   return result;
 }
+function cloudOperations(view, cloud) {
+  const deferred = new Set((cloud.deferredDrafts || []).map(item => item.change.entityKey));
+  return Hot100SyncCore.operations(view, cloud.known).filter(op => op.kind !== 'draft' || !deferred.has(`${op.id}:${op.lang}:${op.mode}`));
+}
 function applyCloud(result, sent) {
   const cloud = state.cloudSync;
-  Hot100SyncCore.apply(state, cloud.known, result.changes, sent);
+  const queued = [...(cloud.deferredDrafts || []), ...result.changes.map(change => ({change, sent:{drafts:sent.drafts?.[change.entityKey] ? {[change.entityKey]:sent.drafts[change.entityKey]} : {}, preserveLocal:true}}))];
+  const deferred = [], blocked = new Set();
+  for (const item of queued) {
+    const change = item.change, value = change.value;
+    const key = value?.lang === 'python3' && value?.mode === 'acm' ? String(value.id) : change.entityKey;
+    const model = change.kind === 'draft' && value?.mode !== 'note' ? models.get(key) : null;
+    const active = model && typeof editor !== 'undefined' && editor?.instance?.getModel() === model && editor.instance.hasWidgetFocus();
+    if ((active && typeof value.code === 'string' && value.code !== model.getValue()) || blocked.has(change.entityKey)) {
+      deferred.push(item); blocked.add(change.entityKey);
+    } else Hot100SyncCore.apply(state, cloud.known, [change], item.sent);
+  }
+  if (deferred.length) cloud.deferredDrafts = deferred; else delete cloud.deferredDrafts;
   cloud.revision = result.revision; cloud.planEpoch = result.planEpoch;
   for (const [key, model] of models) {
     const value = state.codes[key];
-    if (typeof value === 'string' && value !== model.getValue()) { loadingCode = true; model.setValue(value); loadingCode = false; }
+    if (typeof value === 'string' && value !== model.getValue()) {
+      const active = typeof editor !== 'undefined' && editor?.instance?.getModel() === model;
+      const view = active ? editor.instance.saveViewState() : null;
+      loadingCode = true;
+      try { model.setValue(value); if (view) editor.instance.restoreViewState(view); } finally { loadingCode = false; }
+    }
   }
   renderList(); renderContent(); updateStudyBadge();
 }
@@ -71,7 +91,7 @@ async function processCloudReset() {
       state.pendingCloudReset.request = null; await cloudSave(); continue;
     }
     if (pending.kind === 'all') {
-      cloud.epoch = result.epoch; cloud.planEpoch = result.planEpoch; cloud.revision = result.revision; cloud.known = Hot100SyncCore.empty();
+      cloud.epoch = result.epoch; cloud.planEpoch = result.planEpoch; cloud.revision = result.revision; cloud.known = Hot100SyncCore.empty(); delete cloud.deferredDrafts;
     } else {
       const changes = await cloudRequest('GET', '/v1/changes', null, {epoch: cloud.epoch, after: cloud.revision});
       cloud.known.learned = {}; cloud.known.events = {};
@@ -142,6 +162,11 @@ async function runCloudSync(manual = false) {
       }
     }
     if (state.pendingCloudReset) await processCloudReset();
+    if (state.cloudSync.deferredDrafts?.length) {
+      const cloud = state.cloudSync, count = cloud.deferredDrafts.length;
+      applyCloud({changes:[],revision:cloud.revision,planEpoch:cloud.planEpoch}, {drafts:{}});
+      if ((cloud.deferredDrafts?.length || 0) !== count) await cloudSave();
+    }
     if (state.cloudSync.initialPullPending) {
       const cloud = state.cloudSync;
       const result = await cloudRequest('GET', '/v1/changes', null, {epoch: cloud.epoch, after: cloud.revision});
@@ -153,11 +178,11 @@ async function runCloudSync(manual = false) {
     while (++rounds <= 30) {
       let cloud = state.cloudSync;
       if (!cloud.outbox) {
-        const snapshot = Hot100SyncCore.capture(state), ops = cloudChunk(Hot100SyncCore.operations(snapshot, cloud.known));
+        const snapshot = Hot100SyncCore.capture(state), ops = cloudChunk(cloudOperations(snapshot, cloud));
         if (!ops.length) {
           const result = await cloudRequest('GET', '/v1/changes', null, {epoch: cloud.epoch, after: cloud.revision});
           applyCloud(result, {drafts: {}}); await cloudSave();
-          if (!Hot100SyncCore.operations(Hot100SyncCore.capture(state), state.cloudSync.known).length) break;
+          if (!cloudOperations(Hot100SyncCore.capture(state), state.cloudSync).length) break;
           continue;
         }
         const draftKeys = new Set(ops.filter(op => op.kind === 'draft').map(op => `${op.id}:${op.lang}:${op.mode}`));
@@ -206,6 +231,12 @@ async function cloudDialog() {
 }
 function installCloudSync() {
   $('#nav-sync').onclick = cloudDialog; cloudIndicator('offline');
+  editor.instance.onDidBlurEditorWidget(() => {
+    const cloud = state.cloudSync;
+    if (!cloud?.deferredDrafts?.length || state.pendingCloudReset?.kind === 'all') return;
+    applyCloud({changes:[],revision:cloud.revision,planEpoch:cloud.planEpoch}, {drafts:{}}); persist();
+    if (cloudConfigured) syncCloud().catch(() => {});
+  });
   fetch('/api/sync/status').then(response => response.json()).then(info => {
     cloudConfigured = !!info.configured;
     if (cloudConfigured) syncCloud().catch(() => {});
