@@ -41,10 +41,15 @@ function practiceProblem(p){
 }
 function syncControls(){
   $('#practice-language').value=language();
-  $('#practice-mode').value=coreMode()?'core':'acm';
-  $('#practice-mode option[value="core"]').disabled=language()==='c';
+  const languageButton = $('#practice-language-trigger');
+  if (languageButton) languageButton.textContent = languages[language()];
+  const core = coreMode(), mode = $('#practice-mode');
+  mode.textContent = core ? '核心代码模式' : 'ACM 模式';
+  mode.disabled = language() === 'c';
+  mode.setAttribute('aria-pressed', String(core));
+  mode.title = mode.disabled ? 'C 仅支持 ACM 模式' : core ? '切换到 ACM 模式' : '切换到核心代码模式';
   const template = $('#acm-template'), blank = blankACM();
-  template.hidden = coreMode();
+  template.hidden = core;
   template.textContent = blank ? '无输入' : '有输入';
   template.setAttribute('aria-pressed', String(blank));
   template.title = blank ? '当前为无输入模板，点击切换到有输入模板' : '当前为有输入模板，点击切换到无输入模板';
@@ -59,7 +64,7 @@ function switchPractice(lang,mode,template=state.acmTemplate){
 function bindPractice(){
   syncControls();
   $('#practice-language').onchange=e=>switchPractice(e.target.value,coreMode()?'core':'acm');
-  $('#practice-mode').onchange=e=>switchPractice(language(),e.target.value);
+  $('#practice-mode').onclick=()=>switchPractice(language(),coreMode()?'acm':'core');
   $('#acm-template').onclick=()=>switchPractice(language(),'acm',blankACM()?'input':'blank');
   enableDiagnostics();
   $('#reset-code').onclick=()=>replaceCode(practiceTemplate(problems.find(p=>p.id===current.id)),'重置模板','恢复当前题目、语言和所选模板的初始代码。');

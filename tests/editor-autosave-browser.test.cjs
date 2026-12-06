@@ -40,18 +40,38 @@ async function ready(page) {
 
 async function checkACMTemplates(page) {
   const toggle = page.locator('#acm-template');
-  const language = page.locator('#practice-language');
+  const language = page.getByRole('combobox', {name:'编程语言'});
+  const languageMenu = page.getByRole('listbox', {name:'编程语言选项'});
   const mode = page.locator('#practice-mode');
+  const chooseLanguage = async name => {
+    await language.click();
+    await languageMenu.getByRole('option', {name, exact:true}).click();
+    assert.equal(await language.innerText(), name);
+  };
   const code = () => page.evaluate(() => editor.getValue());
   const setCode = value => page.evaluate(text => editor.setValue(text), value);
   await page.waitForFunction(() => typeof document.querySelector('#acm-template')?.onclick === 'function');
   assert.equal(await toggle.innerText(), '有输入');
+  assert.equal(await mode.innerText(), 'ACM 模式');
+  assert.equal(await mode.evaluate(el => el.tagName), 'BUTTON');
+  const fontSize = locator => locator.evaluate(el => getComputedStyle(el).fontSize);
+  assert.equal(await fontSize(mode), await fontSize(toggle));
+  assert.equal(await fontSize(language), await fontSize(toggle));
   const borderColor = () => toggle.evaluate(el => getComputedStyle(el).borderTopColor);
   const transparent = 'rgba(0, 0, 0, 0)';
   await page.mouse.move(0, 0);
   assert.equal(await borderColor(), transparent);
   await toggle.hover();
   assert.notEqual(await borderColor(), transparent);
+  const hover = locator => locator.evaluate(el => {
+    const style = getComputedStyle(el);
+    return [style.borderTopColor, style.backgroundColor, style.color];
+  });
+  const hoverStyle = await hover(toggle);
+  await mode.hover();
+  assert.deepEqual(await hover(mode), hoverStyle);
+  await language.hover();
+  assert.deepEqual(await hover(language), hoverStyle);
   await page.mouse.move(0, 0);
   await mode.focus();
   await page.keyboard.press('Tab');
@@ -69,10 +89,18 @@ async function checkACMTemplates(page) {
 
   const pythonDraft = 'value = int(input())\nprint(value + 1)\n';
   await setCode(pythonDraft);
-  await mode.selectOption('core');
+  await mode.click();
+  assert.equal(await mode.innerText(), '核心代码模式');
   assert.equal(await toggle.isVisible(), false);
-  await mode.selectOption('acm');
+  const coreDraft = '// core draft\n' + await code();
+  await setCode(coreDraft);
+  await mode.press('Enter');
+  assert.equal(await mode.innerText(), 'ACM 模式');
   assert.equal(await code(), pythonDraft);
+  assert.equal(await page.evaluate(() => visibleTests()[0].input), '13\n');
+  await mode.click();
+  assert.equal(await code(), coreDraft);
+  await mode.click();
   await toggle.click();
   assert.equal(await code(), originalDraft);
   await toggle.click();
@@ -88,8 +116,21 @@ async function checkACMTemplates(page) {
     ['cpp', /^#include <bits\/stdc\+\+\.h>\nusing namespace std;\n\nint main\(\) \{\n    ios::sync_with_stdio\(false\);\n    cin.tie\(nullptr\);/, template => template.replace('    // 在这里读入、处理并输出', '    int n;\n    cin >> n;\n    vector<int> values{n + 1};\n    cout << values.front();')],
     ['c', /#include <stdio.h>\n\nint main\(void\)/, '#include <stdio.h>\nint main(void) { int n; scanf("%d", &n); printf("%d", n+1); }\n'],
   ];
+  await language.press('ArrowDown');
+  assert.equal(await languageMenu.isVisible(), true);
+  assert.equal(await languageMenu.getByRole('option', {name:'Python',exact:true}).getAttribute('aria-selected'), 'true');
+  assert.equal(await fontSize(languageMenu), await fontSize(language));
+  await language.press('ArrowDown');
+  await language.press('Enter');
+  assert.equal(await language.innerText(), 'C++');
+  assert.equal(await languageMenu.isVisible(), false);
+  await mode.click();
+  assert.equal(await mode.innerText(), '核心代码模式');
+  await mode.click();
+  await chooseLanguage('Python');
   for (const [lang, startingCode, program] of programs) {
-    await language.selectOption(lang);
+    await chooseLanguage({python3:'Python',cpp:'C++',c:'C'}[lang]);
+    assert.equal(await mode.isDisabled(), lang === 'c');
     const template = await code();
     assert.match(template, startingCode);
     if (lang === 'cpp') assert.equal(template.match(/^#include\b/gm)?.length, 1);
@@ -99,7 +140,7 @@ async function checkACMTemplates(page) {
     await page.waitForFunction(() => !activeJob && results !== null, null, {timeout:45000});
     assert.deepEqual(await page.evaluate(() => results.items.map(item => ({pass:item.pass, output:item.output?.trim()}))), [{pass:true,output:'14'}], lang);
   }
-  await language.selectOption('python3');
+  await chooseLanguage('Python');
   assert.equal(await code(), pythonDraft);
   await toggle.click();
   assert.equal(await code(), originalDraft);

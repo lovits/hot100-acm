@@ -79,14 +79,17 @@ body.dock-enabled:not(.catalog-mode) .workspace{display:none!important}
 /* The editor and judge panels share the compact toolbar and field surfaces. */
 .editor-panel{container-type:inline-size}
 body:not(.catalog-mode) .editor-panel .language-bar{position:relative;z-index:4;display:flex;align-items:center;gap:6px;min-height:38px;height:auto;padding:3px 8px;background:var(--surface);flex-wrap:wrap}
-.editor-panel .language-bar select{height:28px;max-width:11em;border:0;background:transparent;color:var(--secondary);font:inherit;font-size:14px;padding:0 2px;cursor:pointer}
-.editor-panel .language-bar select:hover{color:var(--text);background:var(--surface2)}
+.editor-panel .language-bar :is(select,.practice-toggle){height:28px;padding:0 8px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--secondary);font:inherit;font-size:14px;white-space:nowrap}
+.editor-panel .language-bar select{max-width:11em;cursor:pointer}
 .editor-panel .language-bar option{background:var(--surface);color:var(--text)}
-.editor-panel .language-bar #acm-template{height:28px;padding:0 8px;border:1px solid transparent;border-radius:5px;color:var(--secondary);white-space:nowrap}
-.editor-panel .language-bar #acm-template:focus{outline:none}
-.editor-panel .language-bar #acm-template:not(:disabled):hover,
-.keyboard-navigation .editor-panel .language-bar #acm-template:focus{border-color:var(--border);color:var(--text);background:var(--surface2)}
-.keyboard-navigation .editor-panel .language-bar #acm-template:focus{outline:2px solid var(--ui-focus);outline-offset:2px}
+.editor-panel #practice-language[hidden]{display:none}
+.editor-panel #practice-language-trigger{display:inline-flex;align-items:center;gap:7px}
+.editor-panel #practice-language-trigger::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.filter-menu.practice-language-menu{font-size:14px}
+.editor-panel .language-bar :is(select,.practice-toggle):focus{outline:none}
+.editor-panel .language-bar :is(select,.practice-toggle):not(:disabled):hover,
+.keyboard-navigation .editor-panel .language-bar :is(select,.practice-toggle):focus{border-color:var(--border);color:var(--text);background:var(--surface2)}
+.keyboard-navigation .editor-panel .language-bar :is(select,.practice-toggle):focus{outline:2px solid var(--ui-focus);outline-offset:2px}
 .code-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;max-width:100%;gap:3px;margin-left:auto}
 .code-actions .icon-btn{display:grid!important;place-items:center;min-width:26px;width:26px;height:28px;padding:4px;border:0;background:transparent;color:var(--secondary)}
 .code-actions .icon-btn svg{width:15px;height:15px}

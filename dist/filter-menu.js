@@ -14,7 +14,8 @@ function installFilterMenus(){
     const r=opened.button.getBoundingClientRect();
     measure.font=getComputedStyle(menu).font;
     const textWidth=Math.max(...[...opened.select.options].map(option=>measure.measureText(option.text).width));
-    const width=Math.min(innerWidth-16,Math.max(r.width,140,Math.ceil(textWidth)+52));
+    const minWidth=opened.select.id==='practice-language'?104:140;
+    const width=Math.min(innerWidth-16,Math.max(r.width,minWidth,Math.ceil(textWidth)+52));
     menu.style.left=Math.max(8,Math.min(r.left,innerWidth-width-8))+'px';menu.style.top=(r.bottom+6)+'px';menu.style.width=width+'px';
     menu.style.maxHeight=Math.max(40,Math.min(280,innerHeight-r.bottom-14))+'px';
   }
@@ -30,6 +31,7 @@ function installFilterMenus(){
   }
   function open(control){
     close();opened=control;menu.setAttribute('aria-label',control.select.getAttribute('aria-label')+'选项');
+    menu.classList.toggle('practice-language-menu',control.select.id==='practice-language');
     menu.replaceChildren(...[...control.select.options].map((option,i)=>{
       const row=document.createElement('div');row.id='filter-option-'+i;row.className='filter-option';row.setAttribute('role','option');
       row.setAttribute('aria-selected',String(option.selected));
@@ -40,8 +42,9 @@ function installFilterMenus(){
     menu.hidden=false;control.button.setAttribute('aria-expanded','true');position();highlight(Math.max(0,control.select.selectedIndex));
   }
   function sync(){for(const {select,button} of controls)button.textContent=select.selectedOptions[0]?.text||'';}
-  for(const select of $$('.sidebar .filters select')){
+  for(const select of $$('.sidebar .filters select, #practice-language')){
     const button=document.createElement('button');button.type='button';button.id=select.id+'-trigger';button.className='filter-trigger';
+    if(select.id==='practice-language')button.classList.add('practice-toggle');
     button.setAttribute('role','combobox');button.setAttribute('aria-label',select.getAttribute('aria-label'));button.setAttribute('aria-haspopup','listbox');button.setAttribute('aria-controls',menu.id);button.setAttribute('aria-expanded','false');
     const control={select,button};controls.push(control);select.hidden=true;select.after(button);
     button.onclick=()=>opened===control?close():open(control);
