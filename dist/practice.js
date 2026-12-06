@@ -3,7 +3,31 @@ const languages = {python3:'Python', cpp:'C++', c:'C'};
 const extensions = {python3:'py', cpp:'cpp', c:'c'};
 const blankACMTemplates = {
   python3: 'def main():\n    pass\n\n\nif __name__ == "__main__":\n    main()\n',
-  cpp: '#include <iostream>\n\nint main() {\n    return 0;\n}\n',
+  cpp: `#include <algorithm>
+#include <deque>
+#include <iostream>
+#include <map>
+#include <numeric>
+#include <queue>
+#include <set>
+#include <stack>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <utility>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    // 在这里读入、处理并输出
+
+    return 0;
+}
+`,
   c: '#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n',
 };
 let trainingTests = {};
