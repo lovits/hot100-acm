@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const {record, resetProblem, mergeProgress, mergePlans} = require('../dist/study-plan.js');
+const {record, reviewQueue, resetProblem, mergeProgress, mergePlans} = require('../dist/study-plan.js');
 
 let plan = {learned: {}, events: []};
 plan = record(plan, 1, '2026-11-27');
@@ -27,4 +27,24 @@ assert.deepEqual(mergePlans(previousPlan, resetPlan).events, []);
 const deleted = resetProblem(previousPlan, 1, 200);
 assert.deepEqual(mergePlans(previousPlan, deleted).learned, {});
 assert.equal(mergePlans(previousPlan, deleted).events.length, 1);
+
+const today = '2026-12-31', tomorrow = '2027-01-01';
+let capped = {learned: {}, events: []};
+for (const id of [3, 15]) capped = record(capped, id, '2026-12-30');
+capped = record(capped, 21, '2026-12-29');
+capped = record(capped, 5, today);
+const ids = entries => entries.map(([id]) => id);
+assert.deepEqual(ids(reviewQueue(capped, today, 2).scheduled), ['21', '3']);
+capped = record(capped, 21, today, undefined, 'manual', true, undefined, 2);
+assert.deepEqual(ids(reviewQueue(capped, today, 2).scheduled), ['3']);
+capped = record(capped, 3, today, undefined, 'manual', true, undefined, 2);
+const blocked = record(capped, 15, today, undefined, 'test', true, undefined, 2);
+assert.equal(blocked.learned['15'].due, today);
+assert.equal(reviewQueue(blocked, today, 2).reviewed, 2);
+assert.deepEqual(reviewQueue(blocked, today, 2).scheduled, []);
+assert.deepEqual(ids(reviewQueue(blocked, tomorrow, 2).scheduled), ['15', '3']);
+const nextNew = record(blocked, 53, today, undefined, 'test', false, undefined, 2);
+assert.equal(nextNew.learned['53'].due, tomorrow);
+const late = record(nextNew, 15, tomorrow, undefined, 'manual', true, undefined, 2);
+assert.equal(late.learned['15'].due, '2027-01-02');
 console.log('study plan tests passed');

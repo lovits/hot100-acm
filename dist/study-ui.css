@@ -66,6 +66,11 @@
 .sp-tools input,.sp-tools select{min-width:0;height:27px;border:1px solid var(--border);border-radius:5px;background:var(--surface2);color:var(--text);font-size:11px;padding:0 6px}
 .sp-tools input{flex:1}
 .sp-scroll{overflow-y:auto;min-height:0;flex:1}
+.sp-plan-note{margin:0;padding:7px 10px;color:var(--secondary);font-size:11px;border-bottom:1px solid var(--border)}
+.sp-plan-note b,.sp-preview-group h3{color:var(--text)}
+.sp-preview-group h3{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;margin:0;background:var(--surface2);font-size:12px;border-bottom:1px solid var(--border)}
+.sp-preview-group h3 span,.sp-preview-group p{font-size:11px;color:var(--muted)}
+.sp-preview-group p{padding:7px 10px;margin:0}
 .sp-task{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border-bottom:1px solid var(--border)}
 .sp-task-main{flex:1;min-width:0}
 .sp-task-name{text-align:left;font-size:12px;font-weight:500;padding:0}

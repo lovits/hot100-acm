@@ -123,7 +123,7 @@ function finishJob(forcedLabel){
         state.progressMeta[id]={...meta,solvedAt:Math.max(Date.now(),(meta.resetAt||0)+1)};
         clockRunning=false;$('#timer').classList.remove('running');notify('通过！又掌握了一道经典题。');
       }
-      state.studyPlan=StudyPlan.record(state.studyPlan,id,StudyPlan.localDate(),state.studySettings.intervals||StudyPlan.defaultIntervals,'test',alreadySolved);
+      recordStudy(id,'test',alreadySolved);
       updateStudyBadge();
     }
     persist();renderList();if(!job.silent&&current?.id===job.problem.id)navigate(`#/problems/${current.id}/submissions/${history[0].id}`);

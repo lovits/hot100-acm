@@ -2,18 +2,19 @@
 
 let studyView = {month: new Date(), selected: StudyPlan.localDate(), tab: 'review', query: '', filter: 'all'};
 function studyTasks() {
-  const today = StudyPlan.localDate(), plan = state.studyPlan;
-  const done = plan.events.filter(event => event.date === today);
-  const due = Object.entries(plan.learned).filter(([id, item]) => item.due && item.due <= today && !done.some(event => String(event.id) === id));
-  due.sort((a, b) => a[1].due.localeCompare(b[1].due) || Number(a[0]) - Number(b[0]));
-  return {today, done, due};
+  const today = StudyPlan.localDate();
+  return {today, ...StudyPlan.reviewQueue(state.studyPlan, today, state.studySettings.reviewLimit)};
+}
+function recordStudy(id, source, alreadySolved) {
+  const {intervals, reviewLimit} = state.studySettings;
+  state.studyPlan = StudyPlan.record(state.studyPlan, id, StudyPlan.localDate(), intervals, source, alreadySolved, Date.now(), reviewLimit);
 }
 function updateStudyBadge() {
   const button = $('#nav-study');
   if (!button || !state.studyPlan) return;
   let badge = button.querySelector('#sp-due-badge');
   if (!badge) { badge = document.createElement('span'); badge.id = 'sp-due-badge'; button.append(badge); }
-  const count = studyTasks().due.length;
+  const count = studyTasks().scheduled.length;
   badge.hidden = !count;
   badge.textContent = count > 99 ? '99+' : String(count);
 }
@@ -23,24 +24,31 @@ function studyStreak(today, events) {
   while (dates.has(day)) { streak++; day = StudyPlan.addDays(day, -1); }
   return streak;
 }
-function studyCalendar() {
+function studyCalendar(today, tomorrow) {
   const year = studyView.month.getFullYear(), month = studyView.month.getMonth();
   const offset = (new Date(year, month, 1).getDay() + 6) % 7;
-  const count = new Date(year, month + 1, 0).getDate(), cells = Math.ceil((offset + count) / 7) * 7;
-  const today = StudyPlan.localDate();
+  const end = new Date(year, month + 1, 0, 12);
+  const nextMonthDay = StudyPlan.localDate(end) === today;
+  const cells = Math.ceil((offset + end.getDate() + Number(nextMonthDay)) / 7) * 7;
   return Array.from({length: cells}, (_, i) => {
     const day = i - offset + 1;
-    if (day < 1 || day > count) return '<span class="sp-cell sp-blank"></span>';
-    const date = StudyPlan.localDate(new Date(year, month, day, 12));
+    if (day < 1 || day > end.getDate() + Number(nextMonthDay)) return '<span class="sp-cell sp-blank"></span>';
+    const calendarDay = new Date(year, month, day, 12);
+    const date = StudyPlan.localDate(calendarDay);
+    if (date > tomorrow) return `<span class="sp-cell sp-future"><span class="sp-day-head">${day}</span></span>`;
     const rows = state.studyPlan.events.filter(event => event.date === date);
     const news = rows.filter(event => event.kind === 'new').length, reviews = rows.length - news;
     const heat = rows.length ? `sp-heat-${Math.min(3, Math.ceil(rows.length / 2))}` : '';
-    return `<button class="sp-cell ${heat} ${date === studyView.selected ? 'sp-selected' : ''} ${date > today ? 'sp-future' : ''}" data-sp-date="${date}" aria-label="${date} 新题 ${news} 复习 ${reviews}"><span class="sp-day-head"><span>${day}</span>${date === today ? '<small>今</small>' : ''}</span>${date <= today ? `<span class="sp-day-count"><span>新${news}</span> <span class="${reviews ? 'sp-count-active' : ''}">复${reviews}</span></span>` : ''}</button>`;
+    const tomorrowCell = date === tomorrow;
+    const label = tomorrowCell ? '明日复习预览' : `新题 ${news} 复习 ${reviews}`;
+    const badge = date === today ? '<small>今</small>' : tomorrowCell ? '<small>明</small>' : '';
+    const counts = tomorrowCell ? '' : `<span class="sp-day-count"><span>新${news}</span> <span class="${reviews ? 'sp-count-active' : ''}">复${reviews}</span></span>`;
+    return `<button class="sp-cell ${heat} ${date === studyView.selected ? 'sp-selected' : ''}" data-sp-date="${date}" aria-label="${date} ${label}" aria-pressed="${date === studyView.selected}"><span class="sp-day-head"><span>${calendarDay.getDate()}</span>${badge}</span>${counts}</button>`;
   }).join('');
 }
 function studyRows(tasks) {
   const historical = studyView.selected !== tasks.today;
-  let rows = historical ? state.studyPlan.events.filter(e => e.date === studyView.selected).map(e => ({...e, type: e.kind})) : studyView.tab === 'review' ? tasks.due.slice(0, state.studySettings.reviewLimit).map(([id, entry]) => ({id, entry, type: 'due'})) : tasks.done.map(e => ({...e, type: e.kind}));
+  let rows = historical ? state.studyPlan.events.filter(e => e.date === studyView.selected).map(e => ({...e, type: e.kind})) : studyView.tab === 'review' ? tasks.scheduled.map(([id, entry]) => ({id, entry, type: 'due'})) : tasks.done.map(e => ({...e, type: e.kind}));
   rows = rows.filter(row => {
     const p = problems.find(item => String(item.id) === String(row.id));
     const matches = p && `${p.id} ${p.title} ${(p.topicTags || []).join(' ')}`.toLowerCase().includes(studyView.query.toLowerCase());
@@ -56,14 +64,46 @@ function studyRows(tasks) {
     return `<div class="sp-task">${row.type === 'due' ? `<button class="sp-check" data-sp-review="${esc(row.id)}" aria-label="确认复习 ${esc(problem.title)}">✓</button>` : '<span class="sp-done">✓</span>'}<div class="sp-task-main"><button class="sp-task-name" data-sp-problem="${esc(row.id)}">${problem.id}. ${esc(problem.title)}</button> ${overdue ? `<span class="sp-label sp-overdue">逾期 ${overdue} 天</span>` : row.type !== 'due' ? `<span class="sp-label">${row.type === 'new' ? '新题' : '复习'}</span>` : ''}<div class="sp-task-tags">${(problem.topicTags || []).slice(0, 3).map(tag => `<span>${esc(tag)}</span>`).join('')}</div></div><span class="sp-task-end">${esc(problem.difficulty)}<small>${esc(time)}</small></span></div>`;
   }).join('') || '<div class="sp-empty">暂无匹配记录</div>';
 }
+function studyPreview(tomorrow) {
+  const {reviewLimit} = state.studySettings;
+  const {due, scheduled} = StudyPlan.reviewQueue(state.studyPlan, tomorrow, reviewLimit);
+  const group = (title, items) => {
+    const rows = items.map(([id, entry]) => {
+      const problem = problems.find(item => String(item.id) === id);
+      if (!problem) return '';
+      return `<div class="sp-task"><div class="sp-task-main"><button class="sp-task-name" data-sp-problem="${esc(id)}">${problem.id}. ${esc(problem.title)}</button></div><span class="sp-task-end">原定 ${esc(entry.due.slice(5))}</span></div>`;
+    }).join('');
+    return `<section class="sp-preview-group"><h3>${title}<span>${items.length} 道</span></h3>${rows || '<p>暂无题目</p>'}</section>`;
+  };
+  const carryover = scheduled.filter(([, entry]) => entry.due < tomorrow);
+  const newlyDue = scheduled.filter(([, entry]) => entry.due === tomorrow);
+  const remaining = due.length - scheduled.length;
+  return `<div class="sp-tabs"><strong>明日复习预览 · ${esc(tomorrow)}</strong><button data-sp-action="today">回到今天</button></div>
+    <p class="sp-plan-note">预计复习 <b>${scheduled.length} 道</b> · 每日上限 ${esc(reviewLimit)} 道${remaining ? ` · ${remaining} 道超出上限` : ''}</p>
+    <div class="sp-scroll">${group('今天未完成 · 可能顺延', carryover)}${group('明天到期', newlyDue)}</div>`;
+}
+function studyTaskPanel(tasks, tomorrow) {
+  if (studyView.selected === tomorrow) return studyPreview(tomorrow);
+  const historical = studyView.selected < tasks.today;
+  const showReview = !historical && studyView.tab === 'review';
+  const filters = showReview ? [['all', '全部'], ['overdue', '仅逾期']] : [['all', '全部'], ['new', '新题'], ['review', '复习']];
+  const tabs = historical
+    ? `<strong>当日记录 ${esc(studyView.selected)}</strong><button data-sp-action="today">回到今天</button>`
+    : `<button data-sp-tab="review" class="${showReview ? 'active' : ''}">待复习 ${tasks.scheduled.length}</button><button data-sp-tab="done" class="${showReview ? '' : 'active'}">今日完成 ${tasks.done.length}</button>`;
+  const remaining = tasks.due.length - tasks.scheduled.length;
+  const message = showReview && remaining ? `<p class="sp-plan-note">${remaining} 道超出今日上限，明天继续排队</p>` : '';
+  return `<div class="sp-tabs">${tabs}</div>${message}
+    <div class="sp-tools"><input id="sp-search" aria-label="搜索题目" placeholder="搜索题号、题名或标签…" value="${esc(studyView.query)}"><select id="sp-filter" aria-label="筛选">${filters.map(([value, text]) => `<option value="${value}" ${studyView.filter === value ? 'selected' : ''}>${text}</option>`).join('')}</select></div>
+    <div class="sp-scroll">${studyRows(tasks)}</div>`;
+}
 function renderStudy() {
   const dialog = $('#study-plan-dialog'), tasks = studyTasks(), today = tasks.today;
-  const historical = studyView.selected !== today, news = tasks.done.filter(e => e.kind === 'new').length, reviewed = tasks.done.length - news;
-  const total = reviewed + tasks.due.length, overdue = tasks.due.filter(([, e]) => e.due < today).length;
+  const tomorrow = StudyPlan.addDays(today, 1);
+  const news = tasks.done.filter(e => e.kind === 'new').length, reviewed = tasks.reviewed;
+  const total = reviewed + tasks.scheduled.length, overdue = tasks.scheduled.filter(([, e]) => e.due < today).length;
   const monthPrefix = `${studyView.month.getFullYear()}-${String(studyView.month.getMonth() + 1).padStart(2, '0')}`;
   const monthDays = new Set(state.studyPlan.events.filter(e => e.date.startsWith(monthPrefix)).map(e => e.date)).size;
-  const filters = !historical && studyView.tab === 'review' ? [['all', '全部'], ['overdue', '仅逾期']] : [['all', '全部'], ['new', '新题'], ['review', '复习']];
-  dialog.innerHTML = `<div class="sp-shell"><header class="sp-head"><div class="sp-heading">${icon('calendar')}<strong>学习计划</strong><span>间隔 ${state.studySettings.intervals.join('·')} 天</span></div><div class="sp-actions"><button class="icon-btn" data-sp-action="settings" title="目标设置" aria-label="目标设置">${icon('settings')}</button><button class="icon-btn" data-sp-action="backup" title="导出 / 导入备份" aria-label="导出或导入备份">${icon('download')}</button><button class="icon-btn" data-sp-action="reset" title="重置数据" aria-label="重置数据">${icon('reset')}</button><button class="icon-btn" data-sp-action="close" title="关闭" aria-label="关闭学习计划">${icon('close')}</button></div></header><div class="sp-summary"><span>今日新题 <b>${news}/${state.studySettings.dailyGoal}</b><i><em style="width:${Math.min(100, news / state.studySettings.dailyGoal * 100)}%"></em></i></span><span>今日复习 <b>${reviewed}/${total}</b><i><em style="width:${total ? Math.min(100, reviewed / total * 100) : 0}%"></em></i>${overdue ? `<small>${overdue} 逾期</small>` : ''}</span><span>连续打卡 <b>${studyStreak(today, state.studyPlan.events)} 天</b>${tasks.done.length ? '<small class="sp-done-tag">已打卡</small>' : ''}</span><span class="sp-summary-meta">本月 ${monthDays} 天 · 已通过 ${state.accepted.length}/100</span></div><div class="sp-grid"><section class="sp-calendar"><div class="sp-month"><strong>${studyView.month.getFullYear()} 年 ${studyView.month.getMonth() + 1} 月</strong><div><button data-sp-action="prev" aria-label="上个月">‹</button><button data-sp-action="today">今天</button><button data-sp-action="next" aria-label="下个月">›</button></div></div><div class="sp-week">${['一','二','三','四','五','六','日'].map(day => `<span>${day}</span>`).join('')}</div><div class="sp-days">${studyCalendar()}</div><div class="sp-calendar-foot">新/复 = 当日完成 · 点击查记录</div></section><section class="sp-tasks"><div class="sp-tabs">${historical ? `<strong>当日记录 ${esc(studyView.selected)}</strong><button data-sp-action="today">回到今天</button>` : `<button data-sp-tab="review" class="${studyView.tab === 'review' ? 'active' : ''}">待复习 ${tasks.due.length}</button><button data-sp-tab="done" class="${studyView.tab === 'done' ? 'active' : ''}">今日完成 ${tasks.done.length}</button>`}</div><div class="sp-tools"><input id="sp-search" aria-label="搜索题目" placeholder="搜索题号、题名或标签…" value="${esc(studyView.query)}"><select id="sp-filter" aria-label="筛选">${filters.map(([value, text]) => `<option value="${value}" ${studyView.filter === value ? 'selected' : ''}>${text}</option>`).join('')}</select></div><div class="sp-scroll">${studyRows(tasks)}</div></section></div></div>`;
+  dialog.innerHTML = `<div class="sp-shell"><header class="sp-head"><div class="sp-heading">${icon('calendar')}<strong>学习计划</strong><span>间隔 ${state.studySettings.intervals.join('·')} 天</span></div><div class="sp-actions"><button class="icon-btn" data-sp-action="settings" title="目标设置" aria-label="目标设置">${icon('settings')}</button><button class="icon-btn" data-sp-action="backup" title="导出 / 导入备份" aria-label="导出或导入备份">${icon('download')}</button><button class="icon-btn" data-sp-action="reset" title="重置数据" aria-label="重置数据">${icon('reset')}</button><button class="icon-btn" data-sp-action="close" title="关闭" aria-label="关闭学习计划">${icon('close')}</button></div></header><div class="sp-summary"><span>今日新题 <b>${news}/${state.studySettings.dailyGoal}</b><i><em style="width:${Math.min(100, news / state.studySettings.dailyGoal * 100)}%"></em></i></span><span>今日复习 <b>${reviewed}/${total}</b><i><em style="width:${total ? Math.min(100, reviewed / total * 100) : 0}%"></em></i>${overdue ? `<small>${overdue} 逾期</small>` : ''}</span><span>连续打卡 <b>${studyStreak(today, state.studyPlan.events)} 天</b>${tasks.done.length ? '<small class="sp-done-tag">已打卡</small>' : ''}</span><span class="sp-summary-meta">本月 ${monthDays} 天 · 已通过 ${state.accepted.length}/100</span></div><div class="sp-grid"><section class="sp-calendar"><div class="sp-month"><strong>${studyView.month.getFullYear()} 年 ${studyView.month.getMonth() + 1} 月</strong><div><button data-sp-action="prev" aria-label="上个月">‹</button><button data-sp-action="today">今天</button><button data-sp-action="next" aria-label="下个月">›</button></div></div><div class="sp-week">${['一','二','三','四','五','六','日'].map(day => `<span>${day}</span>`).join('')}</div><div class="sp-days">${studyCalendar(today, tomorrow)}</div><div class="sp-calendar-foot">新/复 = 当日完成 · 点击「明」预览</div></section><section class="sp-tasks">${studyTaskPanel(tasks, tomorrow)}</section></div></div>`;
   updateStudyBadge();
 }
 function studySettings() {
@@ -80,9 +120,10 @@ function studySettings() {
     const raw = $('#sp-intervals').value.split(/[,，\s]+/).filter(Boolean).map(Number), intervals = StudyPlan.intervalsOf(raw);
     if (!Number.isInteger(goal) || goal < 1 || goal > 100 || !Number.isInteger(limit) || limit < 1 || limit > 100 || JSON.stringify(raw) !== JSON.stringify(intervals)) return notify('请输入有效的目标和递增复习间隔');
     const now = Date.now(), today = StudyPlan.localDate();
+    const intervalsChanged = JSON.stringify(intervals) !== JSON.stringify(state.studySettings.intervals);
     state.studySettings = {dailyGoal: goal, reviewLimit: limit, intervals};
     state.studySettingsAt = Math.max(now, (state.studySettingsAt || 0) + 1);
-    for (const [id, entry] of Object.entries(state.studyPlan.learned)) {
+    if (intervalsChanged) for (const [id, entry] of Object.entries(state.studyPlan.learned)) {
       entry.due = entry.stage < intervals.length ? StudyPlan.addDays(entry.last, entry.stage === 0 ? intervals[0] : intervals[entry.stage] - intervals[entry.stage - 1]) : '';
       state.studyPlan.learnedMeta = {...state.studyPlan.learnedMeta, [id]: {at: now, deleted: false}};
     }
@@ -157,7 +198,13 @@ function installStudyUI() {
     const problem = event.target.closest('[data-sp-problem]')?.dataset.spProblem;
     if (problem) { dialog.close(); return go(Number(problem)); }
     const review = event.target.closest('[data-sp-review]')?.dataset.spReview;
-    if (review) { state.studyPlan = StudyPlan.record(state.studyPlan, review, StudyPlan.localDate(), state.studySettings.intervals, 'manual', true); persist(); renderStudy(); }
+    if (review) {
+      if (studyTasks().scheduled.some(([id]) => id === review)) {
+        recordStudy(review, 'manual', true);
+        persist();
+      }
+      renderStudy();
+    }
   });
   dialog.addEventListener('input', event => {
     if (event.target.id !== 'sp-search') return;

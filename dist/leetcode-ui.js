@@ -68,7 +68,7 @@ async function leetcodeDialog() {
       if(final.status_msg==='Accepted'){
         const alreadySolved=state.accepted.includes(id),meta=state.progressMeta[id]||{};
         if(!alreadySolved){state.accepted.push(id);state.progressMeta[id]={...meta,solvedAt:Math.max(Date.now(),(meta.resetAt||0)+1)};}
-        state.studyPlan=StudyPlan.record(state.studyPlan,id,StudyPlan.localDate(),state.studySettings.intervals,'test',alreadySolved);
+        recordStudy(id,'test',alreadySolved);
         persist();renderList();renderContent();updateStudyBadge();
       }
       notify(`力扣判题：${final.status_msg || '已完成'}`);

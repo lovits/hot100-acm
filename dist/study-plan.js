@@ -14,11 +14,24 @@ const StudyPlan = (() => {
     const next = new Date(year, month - 1, day + days, 12);
     return `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`;
   }
-  function record(plan, id, date, intervals = defaultIntervals, source = 'test', alreadySolved = false, now = Date.now()) {
+  function reviewCount(events) {
+    return new Set(events.filter(event => event.kind === 'review').map(event => String(event.id))).size;
+  }
+  function reviewQueue(plan, date, limit) {
+    const done = plan.events.filter(event => event.date === date);
+    const completed = new Set(done.map(event => String(event.id)));
+    const due = Object.entries(plan.learned).filter(([id, item]) => item.due && item.due <= date && !completed.has(id));
+    due.sort(([a, first], [b, second]) => first.due.localeCompare(second.due) || Number(a) - Number(b));
+    const reviewed = reviewCount(done);
+    return {done, due, reviewed, scheduled: due.slice(0, Math.max(0, limit - reviewed))};
+  }
+  function record(plan, id, date, intervals = defaultIntervals, source = 'test', alreadySolved = false, now = Date.now(), reviewLimit = Infinity) {
     id = String(id);
+    const entry = plan.learned[id];
+    const recorded = plan.events.some(event => String(event.id) === id && event.date === date);
+    const isReview = entry ? entry.due && entry.due <= date : alreadySolved;
+    if (!recorded && isReview && reviewCount(plan.events.filter(event => event.date === date)) >= reviewLimit) return plan;
     const next = {...plan, learned: {...plan.learned}, events: [...plan.events], learnedMeta: {...plan.learnedMeta}};
-    const entry = next.learned[id];
-    const recorded = next.events.some(event => event.id === id && event.date === date);
     const updatedAt = Math.max(now, (next.learnedMeta[id]?.at || 0) + 1, (next.resetAt || 0) + 1);
     if (!entry) {
       next.learned[id] = {first: date, last: date, stage: 0, due: addDays(date, intervals[0])};
@@ -74,7 +87,7 @@ const StudyPlan = (() => {
     }
     return {learned, learnedMeta, events: [...events.values()], resetAt};
   }
-  return {defaultIntervals, localDate, intervalsOf, addDays, record, resetProblem, mergeProgress, mergePlans};
+  return {defaultIntervals, localDate, intervalsOf, addDays, reviewQueue, record, resetProblem, mergeProgress, mergePlans};
 })();
 
 if (typeof module !== 'undefined') module.exports = StudyPlan;
