@@ -46,11 +46,24 @@ async function checkACMTemplates(page) {
   const setCode = value => page.evaluate(text => editor.setValue(text), value);
   await page.waitForFunction(() => typeof document.querySelector('#acm-template')?.onclick === 'function');
   assert.equal(await toggle.innerText(), '有输入');
+  const borderColor = () => toggle.evaluate(el => getComputedStyle(el).borderTopColor);
+  const transparent = 'rgba(0, 0, 0, 0)';
+  await page.mouse.move(0, 0);
+  assert.equal(await borderColor(), transparent);
+  await toggle.hover();
+  assert.notEqual(await borderColor(), transparent);
+  await page.mouse.move(0, 0);
+  await mode.focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await toggle.evaluate(el => el.matches(':focus-visible')), true);
+  assert.notEqual(await borderColor(), transparent);
   const originalDraft = '# original draft\n' + await code();
   await setCode(originalDraft);
   await page.evaluate(() => {caseRows = [['13\n']]; caseIndex = 0; saveCases(); renderCases();});
   await toggle.click();
   assert.equal(await toggle.innerText(), '无输入');
+  await page.mouse.move(0, 0);
+  assert.equal(await borderColor(), transparent);
   assert.match(await code(), /^def main\(\):\n    pass/);
   assert.equal(await page.evaluate(() => visibleTests()[0].input), '13\n');
 

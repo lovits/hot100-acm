@@ -82,8 +82,11 @@ body:not(.catalog-mode) .editor-panel .language-bar{position:relative;z-index:4;
 .editor-panel .language-bar select{height:28px;max-width:11em;border:0;background:transparent;color:var(--secondary);font:inherit;font-size:14px;padding:0 2px;cursor:pointer}
 .editor-panel .language-bar select:hover{color:var(--text);background:var(--surface2)}
 .editor-panel .language-bar option{background:var(--surface);color:var(--text)}
-.editor-panel .language-bar #acm-template{height:28px;padding:0 8px;border:1px solid var(--border);border-radius:5px;color:var(--secondary);white-space:nowrap}
-.editor-panel .language-bar #acm-template:hover,.editor-panel .language-bar #acm-template[aria-pressed="true"]{color:var(--text);background:var(--surface2)}
+.editor-panel .language-bar #acm-template{height:28px;padding:0 8px;border:1px solid transparent;border-radius:5px;color:var(--secondary);white-space:nowrap}
+.editor-panel .language-bar #acm-template:focus{outline:none}
+.editor-panel .language-bar #acm-template:not(:disabled):hover,
+.keyboard-navigation .editor-panel .language-bar #acm-template:focus{border-color:var(--border);color:var(--text);background:var(--surface2)}
+.keyboard-navigation .editor-panel .language-bar #acm-template:focus{outline:2px solid var(--ui-focus);outline-offset:2px}
 .code-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;max-width:100%;gap:3px;margin-left:auto}
 .code-actions .icon-btn{display:grid!important;place-items:center;min-width:26px;width:26px;height:28px;padding:4px;border:0;background:transparent;color:var(--secondary)}
 .code-actions .icon-btn svg{width:15px;height:15px}
