@@ -79,7 +79,11 @@ class ClangdSession:
         if not executable:
             raise FileNotFoundError('未找到 clangd，请安装 C/C++ 语言服务')
         arguments = [executable, '--background-index=0', '--clang-tidy=0', '--log=error', '-j=1']
-        if sys.platform == 'win32':
+        if sys.platform == 'darwin':
+            # Match the judge's include path for the bundled bits/stdc++.h.
+            headers = Path(__file__).resolve().parent / 'include'
+            (Path(self.directory.name) / 'compile_flags.txt').write_text(f'-I\n{headers}\n', encoding='utf-8')
+        elif sys.platform == 'win32':
             search = os.environ.get('PATH', '')
             try:
                 import winreg

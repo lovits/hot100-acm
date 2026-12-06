@@ -3,20 +3,7 @@ const languages = {python3:'Python', cpp:'C++', c:'C'};
 const extensions = {python3:'py', cpp:'cpp', c:'c'};
 const blankACMTemplates = {
   python3: 'def main():\n    pass\n\n\nif __name__ == "__main__":\n    main()\n',
-  cpp: `#include <algorithm>
-#include <deque>
-#include <iostream>
-#include <map>
-#include <numeric>
-#include <queue>
-#include <set>
-#include <stack>
-#include <string>
-#include <unordered_map>
-#include <unordered_set>
-#include <utility>
-#include <vector>
-
+  cpp: `#include <bits/stdc++.h>
 using namespace std;
 
 int main() {

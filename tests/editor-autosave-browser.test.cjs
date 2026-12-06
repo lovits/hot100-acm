@@ -72,13 +72,14 @@ async function checkACMTemplates(page) {
 
   const programs = [
     ['python3', /^value/, pythonDraft],
-    ['cpp', /#include <vector>\n\nusing namespace std;\n\nint main\(\) \{\n    ios::sync_with_stdio\(false\);\n    cin.tie\(nullptr\);/, template => template.replace('    // 在这里读入、处理并输出', '    int n;\n    cin >> n;\n    vector<int> values{n + 1};\n    cout << values.front();')],
+    ['cpp', /^#include <bits\/stdc\+\+\.h>\nusing namespace std;\n\nint main\(\) \{\n    ios::sync_with_stdio\(false\);\n    cin.tie\(nullptr\);/, template => template.replace('    // 在这里读入、处理并输出', '    int n;\n    cin >> n;\n    vector<int> values{n + 1};\n    cout << values.front();')],
     ['c', /#include <stdio.h>\n\nint main\(void\)/, '#include <stdio.h>\nint main(void) { int n; scanf("%d", &n); printf("%d", n+1); }\n'],
   ];
   for (const [lang, startingCode, program] of programs) {
     await language.selectOption(lang);
     const template = await code();
     assert.match(template, startingCode);
+    if (lang === 'cpp') assert.equal(template.match(/^#include\b/gm)?.length, 1);
     await setCode(typeof program === 'function' ? program(template) : program);
     await page.evaluate(() => {caseRows = [['13\n']]; caseIndex = 0; saveCases(); renderCases();});
     await page.locator('#run').click();
