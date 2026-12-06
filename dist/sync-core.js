@@ -48,6 +48,7 @@ const Hot100SyncCore = (() => {
     }
     for (const entry of state.conflicts || []) {
       if (typeof entry.key !== 'string' || !entry.key || typeof entry.id === 'undefined' || typeof entry.value !== 'string' || !Number.isSafeInteger(entry.time) || entry.time < 0) continue;
+      if (entry.key === 'codes' && String(entry.id).endsWith(':acm-blank')) continue;
       const item = {key:entry.key, id:String(entry.id), value:entry.value, time:entry.time};
       const id = recoveryId(item); view.recoveries[id] = {recoveryId:id, ...item};
     }

@@ -22,7 +22,7 @@ function caseValues(input){
   return values.map(value=>JSON.stringify(value));
 }
 function loadCases(){
-  const key=draftKey(current.id), saved=state.testWorkspaces[key];
+  const key=practiceKey(current.id), saved=state.testWorkspaces[key];
   const samples=current.tests.slice(0,Math.max(1,current.sampleCount||2));
   caseRows=samples.map(t=>caseValues(t.input));
   caseIndex=0;
@@ -68,12 +68,12 @@ function updateCaseInput(){
   catch{customInput=caseRows[caseIndex].join('\n');}
 }
 function saveCurrentInput(){
-  const key=draftKey(current.id), initial=caseTest(caseValues(current.tests[0].input)).input;
+  const key=practiceKey(current.id), initial=caseTest(caseValues(current.tests[0].input)).input;
   if(Object.hasOwn(state.testInputs,key)||customInput!==initial)state.testInputs[key]=customInput;
 }
 function saveCases(){
   updateCaseInput();
-  const key=draftKey(current.id);
+  const key=practiceKey(current.id);
   state.testWorkspaces[key]={index:caseIndex,rows:caseRows.map(row=>row.slice()),source:sourceDraft};
   state.testInputs[key]=customInput;persist();
 }

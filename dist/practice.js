@@ -1,12 +1,20 @@
 'use strict';
 const languages = {python3:'Python', cpp:'C++', c:'C'};
 const extensions = {python3:'py', cpp:'cpp', c:'c'};
+const blankACMTemplates = {
+  python3: 'def main():\n    pass\n\n\nif __name__ == "__main__":\n    main()\n',
+  cpp: '#include <iostream>\n\nint main() {\n    return 0;\n}\n',
+  c: '#include <stdio.h>\n\nint main(void) {\n    return 0;\n}\n',
+};
 let trainingTests = {};
 function language(){ return state.practiceLanguage || 'python3'; }
 function coreMode(){ return state.practiceMode === 'core'; }
 function classic(){ return language()==='python3' && !coreMode(); }
-function draftKey(id){ return classic()?String(id):[id,language(),coreMode()?'core':'acm'].join(':'); }
+function blankACM(){ return !coreMode() && state.acmTemplate === 'blank'; }
+function practiceKey(id){ return classic()?String(id):[id,language(),coreMode()?'core':'acm'].join(':'); }
+function draftKey(id){ return blankACM() ? `${id}:${language()}:acm-blank` : practiceKey(id); }
 function practiceTemplate(problem){
+  if(blankACM()) return blankACMTemplates[language()];
   if(classic()) return problem.template;
   const row=trainingIndex.get(problem.id);
   return (coreMode()?row.core.templates:row.acm.template)[language()] ??
@@ -24,19 +32,26 @@ function syncControls(){
   $('#practice-language').value=language();
   $('#practice-mode').value=coreMode()?'core':'acm';
   $('#practice-mode option[value="core"]').disabled=language()==='c';
+  const template = $('#acm-template'), blank = blankACM();
+  template.hidden = coreMode();
+  template.textContent = blank ? '无输入' : '有输入';
+  template.setAttribute('aria-pressed', String(blank));
+  template.title = blank ? '当前为无输入模板，点击切换到有输入模板' : '当前为有输入模板，点击切换到无输入模板';
 }
-function switchPractice(lang,mode){
+function switchPractice(lang,mode,template=state.acmTemplate){
   if(activeJob) cancelJob(false);
   saveCode();saveView();saveCurrentInput();
   state.practiceLanguage=lang;state.practiceMode=lang==='c'?'acm':mode;
+  if (template) state.acmTemplate=template;
   const id=current.id;current=null;pickProblem(id);syncControls();
 }
 function bindPractice(){
   syncControls();
   $('#practice-language').onchange=e=>switchPractice(e.target.value,coreMode()?'core':'acm');
   $('#practice-mode').onchange=e=>switchPractice(language(),e.target.value);
+  $('#acm-template').onclick=()=>switchPractice(language(),'acm',blankACM()?'input':'blank');
   enableDiagnostics();
-  $('#reset-code').onclick=()=>replaceCode(practiceTemplate(problems.find(p=>p.id===current.id)),'重置模板','恢复当前题目、语言和模式的初始模板。');
+  $('#reset-code').onclick=()=>replaceCode(practiceTemplate(problems.find(p=>p.id===current.id)),'重置模板','恢复当前题目、语言和所选模板的初始代码。');
 }
 async function nativeAction(action){
   if(activeJob) return;

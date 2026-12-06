@@ -38,6 +38,58 @@ async function ready(page) {
   await page.waitForFunction(() => typeof editor !== 'undefined' && editor?.instance && current);
 }
 
+async function checkACMTemplates(page) {
+  const toggle = page.locator('#acm-template');
+  const language = page.locator('#practice-language');
+  const mode = page.locator('#practice-mode');
+  const code = () => page.evaluate(() => editor.getValue());
+  const setCode = value => page.evaluate(text => editor.setValue(text), value);
+  await page.waitForFunction(() => typeof document.querySelector('#acm-template')?.onclick === 'function');
+  assert.equal(await toggle.innerText(), '有输入');
+  const originalDraft = '# original draft\n' + await code();
+  await setCode(originalDraft);
+  await page.evaluate(() => {caseRows = [['13\n']]; caseIndex = 0; saveCases(); renderCases();});
+  await toggle.click();
+  assert.equal(await toggle.innerText(), '无输入');
+  assert.match(await code(), /^def main\(\):\n    pass/);
+  assert.equal(await page.evaluate(() => visibleTests()[0].input), '13\n');
+
+  const pythonDraft = 'value = int(input())\nprint(value + 1)\n';
+  await setCode(pythonDraft);
+  await mode.selectOption('core');
+  assert.equal(await toggle.isVisible(), false);
+  await mode.selectOption('acm');
+  assert.equal(await code(), pythonDraft);
+  await toggle.click();
+  assert.equal(await code(), originalDraft);
+  await toggle.click();
+  assert.equal(await code(), pythonDraft);
+  assert.equal(await page.evaluate(() => flushDisk()), true);
+  await page.reload(); await ready(page);
+  await page.waitForFunction(() => typeof document.querySelector('#acm-template')?.onclick === 'function');
+  assert.equal(await toggle.innerText(), '无输入');
+  assert.equal(await code(), pythonDraft);
+
+  const programs = [
+    ['python3', /^value/, pythonDraft],
+    ['cpp', /#include <iostream>\n\nint main\(\)/, '#include <iostream>\nint main() { int n; std::cin >> n; std::cout << n + 1; }\n'],
+    ['c', /#include <stdio.h>\n\nint main\(void\)/, '#include <stdio.h>\nint main(void) { int n; scanf("%d", &n); printf("%d", n+1); }\n'],
+  ];
+  for (const [lang, startingCode, program] of programs) {
+    await language.selectOption(lang);
+    assert.match(await code(), startingCode);
+    await setCode(program);
+    await page.evaluate(() => {caseRows = [['13\n']]; caseIndex = 0; saveCases(); renderCases();});
+    await page.locator('#run').click();
+    await page.waitForFunction(() => !activeJob && results !== null, null, {timeout:45000});
+    assert.deepEqual(await page.evaluate(() => results.items.map(item => ({pass:item.pass, output:item.output?.trim()}))), [{pass:true,output:'14'}], lang);
+  }
+  await language.selectOption('python3');
+  assert.equal(await code(), pythonDraft);
+  await toggle.click();
+  assert.equal(await code(), originalDraft);
+}
+
 async function main() {
   const t = await start();
   try {
@@ -117,7 +169,9 @@ async function main() {
     await page.reload(); await ready(page);
     assert.notEqual(await page.evaluate(() => editor.getValue()), 'stale-before-reset');
     assert.equal(await page.evaluate(() => state.conflicts.some(c => c.value === 'stale-before-reset')), false);
+    await checkACMTemplates(page);
     console.log('editor journal recovery, full storage, concurrent conflicts, and in-flight edits passed');
+    console.log('ACM template switch, separate drafts, shared stdin and three language runs passed');
   } finally {
     await t.browser.close();
     if (t.server.exitCode === null) t.server.kill();

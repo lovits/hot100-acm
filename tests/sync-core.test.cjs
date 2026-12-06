@@ -5,6 +5,11 @@ function state() {
   return {accepted: [1], favorites: [1], progressMeta: {'1': {solvedAt: 10, resetAt: 0, favoriteAt: 11}}, studyPlan: {learned: {'1': {first: '2026-11-01', last: '2026-11-01', stage: 0, due: '2026-11-02'}}, learnedMeta: {'1': {at: 12, deleted: false}}, events: [{id: '1', date: '2026-11-01', kind: 'new', source: 'test', createdAt: 12}]}, codes: {'1': 'draft'}, notes: {'1': 'note'}, history: {'1': [{id: 'submission-1', code: 'draft', verdict: 'Accepted'}]}, studySettings: {dailyGoal: 5, reviewLimit: 20, intervals: [1, 2]}, conflicts: []};
 }
 const local = state(), view = core.capture(local), known = core.empty();
+const blankTemplateState = state();
+blankTemplateState.codes['1:python3:acm-blank'] = 'local ACM draft';
+blankTemplateState.conflicts.push({key:'codes',id:'1:python3:acm-blank',value:'local recovery',time:1});
+assert.equal(core.capture(blankTemplateState).drafts['1:python3:acm'].code, 'draft');
+assert.deepEqual(core.capture(blankTemplateState).recoveries, {});
 const ops = core.operations(view, known);
 assert.deepEqual(ops.map(o => o.kind).sort(), ['draft', 'draft', 'event', 'learned', 'progress', 'settings', 'submission']);
 assert.equal(ops.find(o => o.kind === 'draft' && o.mode === 'acm').baseHash, null);

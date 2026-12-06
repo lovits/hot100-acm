@@ -339,7 +339,7 @@ renderContent=function(){
   colorizeCode();
 };
 const oldReplace=replaceCode;
-replaceCode=function(code,title,description){if(current&&editor.getValue()!==code){state.conflicts.push({key:'codes',id:String(current.id),time:Date.now(),value:editor.getValue()});persist();}oldReplace(code,title,description);};
+replaceCode=function(code,title,description){if(current&&editor.getValue()!==code){state.conflicts.push({key:'codes',id:blankACM()?draftKey(current.id):String(current.id),time:Date.now(),value:editor.getValue()});persist();}oldReplace(code,title,description);};
 cancelJob=function(show=true){if(!activeJob)return;worker?.terminate();worker=null;workerReady=false;activeJob.silent=!show;const test=activeJob.tests[activeJob.items.length];activeJob.items.push({input:test?.input||'',expected:test?.output,error:'执行已由你停止。',output:'',pass:false});finishJob('Stopped · 已停止');if(show)renderTest();};
 const oldRun=runCode;
 runCode=function(submit=false){document.body.classList.remove('tests-collapsed');state.testsCollapsed=false;if(classic())oldRun(submit);else nativeAction(submit?'judge':'run');};
@@ -408,7 +408,7 @@ progress=function(){
     const imported=JSON.parse(await file.text());if(imported.app!==KEY)throw Error('不是本站导出的备份');
     const incoming=normalizeState(imported);delete incoming.cloudSync;delete incoming.pendingCloudReset;delete incoming.storageNamespace;incoming.localEpoch=state.localEpoch;const ids=new Set(problems.map(p=>String(p.id)));
     for(const key of ['theme','fontSize','last','split','editorRatio','testsCollapsed','catalogFilters'])if(!Object.hasOwn(imported,key))incoming[key]=state[key];
-    for(const key of ['codes','notes'])for(const [id,value] of Object.entries(incoming[key]))if(!(ids.has(id)||(key==='codes'&&ids.has(id.split(':')[0])&&/^\d+:(c:acm|cpp:(acm|core)|python3:core)$/.test(id)))||typeof value!=='string')throw Error('代码或笔记数据格式不正确');
+    for(const key of ['codes','notes'])for(const [id,value] of Object.entries(incoming[key]))if(!(ids.has(id)||(key==='codes'&&ids.has(id.split(':')[0])&&/^\d+:((c|cpp|python3):acm-blank|c:acm|cpp:(acm|core)|python3:core)$/.test(id)))||typeof value!=='string')throw Error('代码或笔记数据格式不正确');
     incoming.accepted=incoming.accepted.filter(id=>ids.has(String(id))).map(Number);incoming.favorites=incoming.favorites.filter(id=>ids.has(String(id))).map(Number);
     const previousFavorites=state.favorites;state=mergeState({},incoming,state);state.favorites=[...new Set([...previousFavorites,...incoming.favorites])];
     for(const [id,model] of models){const value=state.codes[id];if(typeof value==='string'&&value!==model.getValue()){loadingCode=true;model.setValue(value);loadingCode=false;}}
