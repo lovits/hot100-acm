@@ -1,7 +1,7 @@
 # Hot100 ACM 刷题台
 
 [![VS Code](https://img.shields.io/badge/VS%20Code-v0.2.87-007ACC)](https://github.com/lovits/hot100-acm/releases/tag/vscode-v0.2.87)
-[![Desktop](https://img.shields.io/badge/Desktop-v1.0.17-4285F4)](https://github.com/lovits/hot100-acm/releases/tag/v1.0.17)
+[![Desktop](https://img.shields.io/badge/Desktop-v1.0.19-4285F4)](https://github.com/lovits/hot100-acm/releases/tag/v1.0.19)
 [![GitHub Issues](https://img.shields.io/github/issues/lovits/hot100-acm)](https://github.com/lovits/hot100-acm/issues)
 
 把 Hot100 算法练习、ACM 输入输出训练和间隔复习放进日常刷题流程。
@@ -10,9 +10,9 @@
 
 ## 跨设备同步
 
-桌面版 v1.0.17 支持自行部署同步服务，通过 Tailscale 私网在 Mac 和 Windows 之间同步学习数据。两台设备需连接同一个同步服务；VS Code 插件的数据保存在本机，不参与桌面端同步。服务器可使用任意支持 Docker 的云主机或自建 Linux；部署、连接和备份说明见[自建远程同步指南](docs/private-sync.md)。
+桌面版 v1.0.19 支持自行部署同步服务，通过 Tailscale 私网在 Mac 和 Windows 之间同步学习数据。两台设备需连接同一个同步服务；VS Code 插件的数据保存在本机，不参与桌面端同步。服务器可使用任意支持 Docker 的云主机或自建 Linux；部署、连接和备份说明见[自建远程同步指南](docs/private-sync.md)。
 
-请使用下方的 v1.0.17 正式安装包。连接已有数据的设备前，建议先备份本机学习数据。
+v1.0.19 新增 ACM 有输入和无输入模板切换、明日复习预览及每日复习上限，改善了编辑器自动保存和云同步时的光标跳动问题。无输入模板的草稿保存在本机。连接已有数据的设备前，建议先备份本机学习数据。
 
 ## 选择使用方式
 
@@ -22,7 +22,7 @@
 | 界面 | 左侧题目，右侧代码和测试区域 | 题库侧栏、左侧题面、右侧原生代码编辑器 |
 | 本机测试 | 运行示例、自定义测试、提交本地评测 | 示例、自定义用例、全部用例评测 |
 | 官网提交 | 以本机评测为主，可打开原题 | 核心代码模式登录力扣后提交官网 |
-| 获取方式 | [macOS / Windows 安装包](https://github.com/lovits/hot100-acm/releases/tag/v1.0.17) | [离线 VSIX](https://github.com/lovits/hot100-acm/releases/tag/vscode-v0.2.87) |
+| 获取方式 | [macOS / Windows 安装包](https://github.com/lovits/hot100-acm/releases/tag/v1.0.19) | [离线 VSIX](https://github.com/lovits/hot100-acm/releases/tag/vscode-v0.2.87) |
 
 ## 安装
 
@@ -40,9 +40,9 @@ code --install-extension ./hot100-practice-0.2.87.vsix --force
 
 | 平台 | 下载 |
 | --- | --- |
-| macOS · Apple Silicon | [Hot100-macOS-arm64.dmg](https://github.com/lovits/hot100-acm/releases/download/v1.0.17/Hot100-macOS-arm64.dmg) |
-| macOS · Intel | [Hot100-macOS-x64.dmg](https://github.com/lovits/hot100-acm/releases/download/v1.0.17/Hot100-macOS-x64.dmg) |
-| Windows · x64 | [Hot100-Windows-x64-Setup.exe](https://github.com/lovits/hot100-acm/releases/download/v1.0.17/Hot100-Windows-x64-Setup.exe) |
+| macOS · Apple Silicon | [Hot100-macOS-arm64-1.0.19.dmg](https://github.com/lovits/hot100-acm/releases/download/v1.0.19/Hot100-macOS-arm64-1.0.19.dmg) |
+| macOS · Intel | [Hot100-macOS-x64-1.0.19.dmg](https://github.com/lovits/hot100-acm/releases/download/v1.0.19/Hot100-macOS-x64-1.0.19.dmg) |
+| Windows · x64 | [Hot100-Windows-x64-1.0.19-Setup.exe](https://github.com/lovits/hot100-acm/releases/download/v1.0.19/Hot100-Windows-x64-1.0.19-Setup.exe) |
 
 macOS 打开 DMG 后将 `Hot100.app` 拖入“应用程序”；Windows 运行安装程序并选择安装位置。桌面包与插件独立发布，分别在对应 Release 中更新。
 
