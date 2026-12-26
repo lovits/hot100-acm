@@ -120,8 +120,14 @@ ACM 使用本机对应语言的工具链，无需登录力扣。目前已接入 
 
 ## 题库与高频数据来源
 
-- **题目来源**：[力扣 LeetCode Hot 100](https://leetcode.cn/studyplan/top-100-liked/)。题目说明、难度、标签及核心代码接口参考官方原题；ACM 模式补充本地输入输出格式。
-- **高频与企业考察次数来源**：[CodeTop](https://codetop.cc/)。当前随包快照时间为 `2026-11-16T19:24:01+00:00`（北京时间 **2026-11-17**），并非实时统计。公司筛选下展示对应公司的次数，未指定公司时使用总次数。
+- **题目来源**：已同时收录 [力扣 LeetCode Hot 100](https://leetcode.cn/studyplan/top-100-liked/) 与 [CodeTop 100](https://codetop.cc/)（去重后共 **133 题**，重合 **67 题**；其中「补充题4·手撕快速排序」映射至力扣 `912`，「剑指 Offer 22」映射至 `LCR 140` / `100294`）。支持按题单标签（`Hot 100` / `CodeTop 100` / 双榜重合）及热度标签（🔥 必刷爆热 / 🌡️ 近期高频 / 📈 本周飙升 / 📌 常考 / ❄️ 低频）筛选排序。
+- **每周频次快照与更新**：高频与企业考察次数来自 [CodeTop](https://codetop.cc/)，由 GitHub Actions 每周一自动更新至 [data/codetop-frequency.json](data/codetop-frequency.json) 并同步至桌面端与插件。客户端默认每 7 天自动检查更新，也支持一键手动刷新或直连 CodeTop 接口实时拉取。公司筛选下展示对应公司的次数，未指定公司时使用总次数。
+- **热度标签判定标准**（基础四档互斥，「本周飙升」可叠加）：
+  - `🔥 必刷爆热`：CodeTop 总考察次数 ≥ 300 次，或总频次排名前 20；
+  - `🌡️ 近期高频`：总考察次数 ≥ 120 次，或总考察 ≥ 80 次且最近 45 天内被考过；
+  - `📌 常考`：总考察次数 40 ～ 119 次（未达到近期高频条件）；
+  - `❄️ 低频`：总考察次数 < 40 次；
+  - `📈 本周飙升`：相对上一周快照，本周新增考察次数 ≥ 3 次。
 - **核对记录**：题目逐题检查见 [leetcode-per-question-audit.json](reference/leetcode-per-question-audit.json)，插件核对记录见 [vscode-official-audit.json](reference/vscode-official-audit.json)。
 
 ## 从源码运行

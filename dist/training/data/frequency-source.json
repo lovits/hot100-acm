@@ -1,11 +1,14 @@
 {
-  "capturedAt": "2026-11-16T19:24:01+00:00",
+  "capturedAt": "2026-12-26T16:04:53+00:00",
+  "previousCapturedAt": "2026-11-16T19:24:01+00:00",
+  "weekKey": "2026-W52",
   "source": "https://codetop.cc/api/questions/",
   "ordering": "-frequency",
-  "globalCount": 1159,
+  "globalCount": 1160,
   "companyCount": 22,
+  "trackedCount": 133,
   "hot100Count": 100,
-  "companyRecordCount": 1399,
+  "codetop100Count": 100,
   "dateTimezone": "Asia/Shanghai",
   "rankingScope": "CodeTop 全部题目，按考察次数降序",
   "companiesSource": "https://codetop.cc/api/companies/"

@@ -1,0 +1,7745 @@
+{
+ "schemaVersion": 1,
+ "weekKey": "2026-W52",
+ "capturedAt": "2026-12-26T16:04:53+00:00",
+ "previousCapturedAt": "2026-11-16T19:24:01+00:00",
+ "source": "https://codetop.cc/api/questions/",
+ "companiesSource": "https://codetop.cc/api/companies/",
+ "globalCount": 1160,
+ "companyCount": 22,
+ "trackedCount": 133,
+ "top100Ids": [
+  3,
+  146,
+  206,
+  215,
+  25,
+  15,
+  53,
+  5,
+  912,
+  200,
+  21,
+  102,
+  33,
+  88,
+  1,
+  46,
+  20,
+  121,
+  300,
+  92,
+  103,
+  236,
+  23,
+  54,
+  143,
+  141,
+  56,
+  415,
+  72,
+  42,
+  1143,
+  160,
+  19,
+  82,
+  93,
+  124,
+  4,
+  142,
+  165,
+  239,
+  199,
+  22,
+  704,
+  32,
+  69,
+  148,
+  94,
+  232,
+  31,
+  43,
+  322,
+  70,
+  76,
+  8,
+  2,
+  105,
+  41,
+  78,
+  151,
+  34,
+  394,
+  100294,
+  129,
+  155,
+  128,
+  101,
+  695,
+  470,
+  64,
+  39,
+  152,
+  104,
+  122,
+  110,
+  221,
+  234,
+  560,
+  179,
+  14,
+  48,
+  240,
+  662,
+  98,
+  144,
+  543,
+  162,
+  113,
+  62,
+  198,
+  209,
+  24,
+  139,
+  112,
+  207,
+  718,
+  227,
+  83,
+  283,
+  226,
+  169
+ ],
+ "problems": {
+  "1": {
+   "rank": 15,
+   "prevRank": 15,
+   "rankDelta": 0,
+   "value": 308,
+   "prevValue": 306,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-12-01",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 127,
+     "lastAsked": "2026-09-07"
+    },
+    {
+     "name": "腾讯",
+     "value": 32,
+     "lastAsked": "2026-12-01"
+    },
+    {
+     "name": "美团",
+     "value": 30,
+     "lastAsked": "2026-03-17"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 27,
+     "lastAsked": "2025-12-04"
+    },
+    {
+     "name": "百度",
+     "value": 19,
+     "lastAsked": "2026-03-23"
+    },
+    {
+     "name": "虾皮",
+     "value": 14,
+     "lastAsked": "2025-12-05"
+    },
+    {
+     "name": "微软",
+     "value": 12,
+     "lastAsked": "2026-06-23"
+    },
+    {
+     "name": "快手",
+     "value": 9,
+     "lastAsked": "2026-04-29"
+    },
+    {
+     "name": "华为",
+     "value": 7,
+     "lastAsked": "2026-04-25"
+    },
+    {
+     "name": "滴滴",
+     "value": 5,
+     "lastAsked": "2026-04-24"
+    },
+    {
+     "name": "bilibili",
+     "value": 4,
+     "lastAsked": "2024-11-11"
+    },
+    {
+     "name": "京东",
+     "value": 4,
+     "lastAsked": "2026-03-17"
+    },
+    {
+     "name": "商汤",
+     "value": 4,
+     "lastAsked": "2024-12-29"
+    },
+    {
+     "name": "小米",
+     "value": 3,
+     "lastAsked": "2024-08-15"
+    },
+    {
+     "name": "拼多多",
+     "value": 3,
+     "lastAsked": "2026-08-04"
+    },
+    {
+     "name": "亚马逊",
+     "value": 2,
+     "lastAsked": "2024-01-18"
+    },
+    {
+     "name": "携程",
+     "value": 2,
+     "lastAsked": "2024-05-31"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2021-06-21"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "2": {
+   "rank": 55,
+   "prevRank": 55,
+   "rankDelta": 0,
+   "value": 133,
+   "prevValue": 133,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-04-16",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 19,
+     "lastAsked": "2026-02-05"
+    },
+    {
+     "name": "美团",
+     "value": 18,
+     "lastAsked": "2026-04-16"
+    },
+    {
+     "name": "快手",
+     "value": 8,
+     "lastAsked": "2024-09-20"
+    },
+    {
+     "name": "猿辅导",
+     "value": 8,
+     "lastAsked": "2023-05-12"
+    },
+    {
+     "name": "虾皮",
+     "value": 7,
+     "lastAsked": "2025-12-27"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 7,
+     "lastAsked": "2024-04-12"
+    },
+    {
+     "name": "小米",
+     "value": 5,
+     "lastAsked": "2025-05-27"
+    },
+    {
+     "name": "华为",
+     "value": 4,
+     "lastAsked": "2022-09-28"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2025-09-19"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "3": {
+   "rank": 1,
+   "prevRank": 1,
+   "rankDelta": 0,
+   "value": 1235,
+   "prevValue": 1229,
+   "weeklyDelta": 6,
+   "lastAsked": "2026-12-09",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 704,
+     "lastAsked": "2026-12-09"
+    },
+    {
+     "name": "腾讯",
+     "value": 96,
+     "lastAsked": "2026-10-01"
+    },
+    {
+     "name": "美团",
+     "value": 75,
+     "lastAsked": "2026-05-12"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 67,
+     "lastAsked": "2026-10-21"
+    },
+    {
+     "name": "华为",
+     "value": 50,
+     "lastAsked": "2026-11-17"
+    },
+    {
+     "name": "快手",
+     "value": 50,
+     "lastAsked": "2026-10-21"
+    },
+    {
+     "name": "百度",
+     "value": 34,
+     "lastAsked": "2026-06-04"
+    },
+    {
+     "name": "微软",
+     "value": 26,
+     "lastAsked": "2026-02-03"
+    },
+    {
+     "name": "虾皮",
+     "value": 25,
+     "lastAsked": "2026-07-01"
+    },
+    {
+     "name": "拼多多",
+     "value": 22,
+     "lastAsked": "2026-10-18"
+    },
+    {
+     "name": "滴滴",
+     "value": 21,
+     "lastAsked": "2026-09-17"
+    },
+    {
+     "name": "小米",
+     "value": 13,
+     "lastAsked": "2026-10-13"
+    },
+    {
+     "name": "bilibili",
+     "value": 10,
+     "lastAsked": "2026-09-26"
+    },
+    {
+     "name": "京东",
+     "value": 10,
+     "lastAsked": "2026-03-13"
+    },
+    {
+     "name": "小红书",
+     "value": 9,
+     "lastAsked": "2026-08-29"
+    },
+    {
+     "name": "携程",
+     "value": 7,
+     "lastAsked": "2026-04-01"
+    },
+    {
+     "name": "网易",
+     "value": 7,
+     "lastAsked": "2026-08-12"
+    },
+    {
+     "name": "猿辅导",
+     "value": 4,
+     "lastAsked": "2025-09-13"
+    },
+    {
+     "name": "亚马逊",
+     "value": 3,
+     "lastAsked": "2024-01-18"
+    },
+    {
+     "name": "图森",
+     "value": 2,
+     "lastAsked": "2025-05-31"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": true
+  },
+  "4": {
+   "rank": 37,
+   "prevRank": 37,
+   "rankDelta": 0,
+   "value": 175,
+   "prevValue": 175,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-28",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 69,
+     "lastAsked": "2026-08-11"
+    },
+    {
+     "name": "腾讯",
+     "value": 25,
+     "lastAsked": "2026-05-28"
+    },
+    {
+     "name": "百度",
+     "value": 16,
+     "lastAsked": "2025-09-14"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 12,
+     "lastAsked": "2026-04-25"
+    },
+    {
+     "name": "微软",
+     "value": 11,
+     "lastAsked": "2022-05-13"
+    },
+    {
+     "name": "快手",
+     "value": 8,
+     "lastAsked": "2025-08-18"
+    },
+    {
+     "name": "拼多多",
+     "value": 8,
+     "lastAsked": "2026-09-28"
+    },
+    {
+     "name": "京东",
+     "value": 5,
+     "lastAsked": "2022-04-06"
+    },
+    {
+     "name": "滴滴",
+     "value": 5,
+     "lastAsked": "2025-10-16"
+    },
+    {
+     "name": "网易",
+     "value": 3,
+     "lastAsked": "2022-05-16"
+    },
+    {
+     "name": "亚马逊",
+     "value": 2,
+     "lastAsked": "2021-12-08"
+    },
+    {
+     "name": "小红书",
+     "value": 2,
+     "lastAsked": "2025-09-20"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2021-08-19"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "5": {
+   "rank": 8,
+   "prevRank": 8,
+   "rankDelta": 0,
+   "value": 367,
+   "prevValue": 366,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-11-23",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 141,
+     "lastAsked": "2026-11-23"
+    },
+    {
+     "name": "快手",
+     "value": 39,
+     "lastAsked": "2026-09-21"
+    },
+    {
+     "name": "百度",
+     "value": 37,
+     "lastAsked": "2026-10-26"
+    },
+    {
+     "name": "腾讯",
+     "value": 33,
+     "lastAsked": "2026-09-08"
+    },
+    {
+     "name": "美团",
+     "value": 23,
+     "lastAsked": "2024-04-01"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 14,
+     "lastAsked": "2025-04-09"
+    },
+    {
+     "name": "滴滴",
+     "value": 12,
+     "lastAsked": "2025-12-25"
+    },
+    {
+     "name": "拼多多",
+     "value": 11,
+     "lastAsked": "2026-08-03"
+    },
+    {
+     "name": "华为",
+     "value": 9,
+     "lastAsked": "2025-10-21"
+    },
+    {
+     "name": "微软",
+     "value": 9,
+     "lastAsked": "2022-06-23"
+    },
+    {
+     "name": "虾皮",
+     "value": 9,
+     "lastAsked": "2025-02-28"
+    },
+    {
+     "name": "小红书",
+     "value": 6,
+     "lastAsked": "2026-09-02"
+    },
+    {
+     "name": "京东",
+     "value": 5,
+     "lastAsked": "2026-04-28"
+    },
+    {
+     "name": "小米",
+     "value": 5,
+     "lastAsked": "2026-03-11"
+    },
+    {
+     "name": "bilibili",
+     "value": 4,
+     "lastAsked": "2025-07-22"
+    },
+    {
+     "name": "猿辅导",
+     "value": 4,
+     "lastAsked": "2021-08-13"
+    },
+    {
+     "name": "携程",
+     "value": 2,
+     "lastAsked": "2023-11-22"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2024-04-15"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2025-07-25"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "8": {
+   "rank": 54,
+   "prevRank": 54,
+   "rankDelta": 0,
+   "value": 135,
+   "prevValue": 135,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-12-18",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 32,
+     "lastAsked": "2026-04-22"
+    },
+    {
+     "name": "美团",
+     "value": 27,
+     "lastAsked": "2025-10-31"
+    },
+    {
+     "name": "微软",
+     "value": 10,
+     "lastAsked": "2022-05-11"
+    },
+    {
+     "name": "拼多多",
+     "value": 5,
+     "lastAsked": "2026-12-18"
+    },
+    {
+     "name": "滴滴",
+     "value": 5,
+     "lastAsked": "2024-04-08"
+    },
+    {
+     "name": "虾皮",
+     "value": 5,
+     "lastAsked": "2025-09-05"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2021-11-02"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2024-07-15"
+    },
+    {
+     "name": "网易",
+     "value": 1,
+     "lastAsked": "2025-05-20"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "11": {
+   "rank": 106,
+   "prevRank": 105,
+   "rankDelta": -1,
+   "value": 59,
+   "prevValue": 59,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-11-13",
+   "companies": [
+    {
+     "name": "快手",
+     "value": 9,
+     "lastAsked": "2026-05-11"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2022-06-21"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "14": {
+   "rank": 79,
+   "prevRank": 79,
+   "rankDelta": 0,
+   "value": 85,
+   "prevValue": 85,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-23",
+   "companies": [
+    {
+     "name": "美团",
+     "value": 15,
+     "lastAsked": "2026-09-23"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 6,
+     "lastAsked": "2025-03-27"
+    },
+    {
+     "name": "百度",
+     "value": 5,
+     "lastAsked": "2026-06-12"
+    },
+    {
+     "name": "虾皮",
+     "value": 5,
+     "lastAsked": "2022-04-07"
+    },
+    {
+     "name": "京东",
+     "value": 3,
+     "lastAsked": "2026-04-05"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2025-04-07"
+    },
+    {
+     "name": "亚马逊",
+     "value": 2,
+     "lastAsked": "2022-05-07"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2024-03-08"
+    },
+    {
+     "name": "滴滴",
+     "value": 2,
+     "lastAsked": "2026-04-17"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2022-09-28"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2024-07-24"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "15": {
+   "rank": 6,
+   "prevRank": 6,
+   "rankDelta": 0,
+   "value": 499,
+   "prevValue": 498,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-11-26",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 188,
+     "lastAsked": "2026-10-26"
+    },
+    {
+     "name": "美团",
+     "value": 66,
+     "lastAsked": "2026-10-07"
+    },
+    {
+     "name": "百度",
+     "value": 46,
+     "lastAsked": "2026-09-14"
+    },
+    {
+     "name": "快手",
+     "value": 35,
+     "lastAsked": "2026-11-26"
+    },
+    {
+     "name": "腾讯",
+     "value": 34,
+     "lastAsked": "2026-08-26"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 29,
+     "lastAsked": "2026-04-28"
+    },
+    {
+     "name": "虾皮",
+     "value": 14,
+     "lastAsked": "2026-03-18"
+    },
+    {
+     "name": "华为",
+     "value": 13,
+     "lastAsked": "2025-06-21"
+    },
+    {
+     "name": "滴滴",
+     "value": 13,
+     "lastAsked": "2026-07-17"
+    },
+    {
+     "name": "微软",
+     "value": 12,
+     "lastAsked": "2026-01-31"
+    },
+    {
+     "name": "小米",
+     "value": 10,
+     "lastAsked": "2026-08-12"
+    },
+    {
+     "name": "京东",
+     "value": 9,
+     "lastAsked": "2026-07-28"
+    },
+    {
+     "name": "bilibili",
+     "value": 8,
+     "lastAsked": "2026-09-04"
+    },
+    {
+     "name": "拼多多",
+     "value": 8,
+     "lastAsked": "2026-10-15"
+    },
+    {
+     "name": "小红书",
+     "value": 4,
+     "lastAsked": "2026-05-08"
+    },
+    {
+     "name": "网易",
+     "value": 3,
+     "lastAsked": "2026-09-10"
+    },
+    {
+     "name": "携程",
+     "value": 2,
+     "lastAsked": "2024-04-11"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2022-09-06"
+    },
+    {
+     "name": "图森",
+     "value": 1,
+     "lastAsked": "2021-08-17"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2021-07-20"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "17": {
+   "rank": 184,
+   "prevRank": 184,
+   "rankDelta": 0,
+   "value": 28,
+   "prevValue": 28,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-23",
+   "companies": [
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2025-09-26"
+    },
+    {
+     "name": "bilibili",
+     "value": 1,
+     "lastAsked": "2026-08-20"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "19": {
+   "rank": 33,
+   "prevRank": 33,
+   "rankDelta": 0,
+   "value": 191,
+   "prevValue": 190,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-12-04",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 51,
+     "lastAsked": "2026-09-15"
+    },
+    {
+     "name": "美团",
+     "value": 36,
+     "lastAsked": "2026-09-23"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 20,
+     "lastAsked": "2026-10-28"
+    },
+    {
+     "name": "快手",
+     "value": 16,
+     "lastAsked": "2026-03-11"
+    },
+    {
+     "name": "腾讯",
+     "value": 15,
+     "lastAsked": "2026-07-23"
+    },
+    {
+     "name": "百度",
+     "value": 14,
+     "lastAsked": "2026-10-10"
+    },
+    {
+     "name": "滴滴",
+     "value": 8,
+     "lastAsked": "2026-04-22"
+    },
+    {
+     "name": "商汤",
+     "value": 7,
+     "lastAsked": "2022-03-16"
+    },
+    {
+     "name": "小米",
+     "value": 4,
+     "lastAsked": "2025-07-08"
+    },
+    {
+     "name": "虾皮",
+     "value": 4,
+     "lastAsked": "2023-10-18"
+    },
+    {
+     "name": "京东",
+     "value": 3,
+     "lastAsked": "2026-09-03"
+    },
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2024-12-10"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2022-11-28"
+    },
+    {
+     "name": "小红书",
+     "value": 2,
+     "lastAsked": "2026-12-04"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2022-05-05"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "20": {
+   "rank": 17,
+   "prevRank": 17,
+   "rankDelta": 0,
+   "value": 303,
+   "prevValue": 301,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-11-14",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 92,
+     "lastAsked": "2026-11-14"
+    },
+    {
+     "name": "腾讯",
+     "value": 39,
+     "lastAsked": "2026-10-30"
+    },
+    {
+     "name": "美团",
+     "value": 35,
+     "lastAsked": "2026-05-08"
+    },
+    {
+     "name": "快手",
+     "value": 26,
+     "lastAsked": "2026-09-02"
+    },
+    {
+     "name": "百度",
+     "value": 24,
+     "lastAsked": "2026-03-13"
+    },
+    {
+     "name": "华为",
+     "value": 16,
+     "lastAsked": "2024-10-22"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 13,
+     "lastAsked": "2026-04-01"
+    },
+    {
+     "name": "微软",
+     "value": 8,
+     "lastAsked": "2024-04-10"
+    },
+    {
+     "name": "滴滴",
+     "value": 8,
+     "lastAsked": "2026-04-28"
+    },
+    {
+     "name": "京东",
+     "value": 7,
+     "lastAsked": "2026-01-26"
+    },
+    {
+     "name": "网易",
+     "value": 7,
+     "lastAsked": "2021-12-10"
+    },
+    {
+     "name": "虾皮",
+     "value": 7,
+     "lastAsked": "2026-10-23"
+    },
+    {
+     "name": "小米",
+     "value": 5,
+     "lastAsked": "2025-10-28"
+    },
+    {
+     "name": "bilibili",
+     "value": 4,
+     "lastAsked": "2026-04-16"
+    },
+    {
+     "name": "猿辅导",
+     "value": 3,
+     "lastAsked": "2025-03-19"
+    },
+    {
+     "name": "商汤",
+     "value": 2,
+     "lastAsked": "2022-03-17"
+    },
+    {
+     "name": "图森",
+     "value": 2,
+     "lastAsked": "2023-05-09"
+    },
+    {
+     "name": "携程",
+     "value": 2,
+     "lastAsked": "2026-03-16"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2022-02-26"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "21": {
+   "rank": 11,
+   "prevRank": 11,
+   "rankDelta": 0,
+   "value": 337,
+   "prevValue": 336,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-11-19",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 84,
+     "lastAsked": "2026-10-10"
+    },
+    {
+     "name": "美团",
+     "value": 71,
+     "lastAsked": "2026-04-16"
+    },
+    {
+     "name": "腾讯",
+     "value": 61,
+     "lastAsked": "2026-07-22"
+    },
+    {
+     "name": "快手",
+     "value": 32,
+     "lastAsked": "2026-11-19"
+    },
+    {
+     "name": "百度",
+     "value": 21,
+     "lastAsked": "2026-09-15"
+    },
+    {
+     "name": "虾皮",
+     "value": 12,
+     "lastAsked": "2024-09-22"
+    },
+    {
+     "name": "猿辅导",
+     "value": 8,
+     "lastAsked": "2025-01-04"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 8,
+     "lastAsked": "2026-10-27"
+    },
+    {
+     "name": "京东",
+     "value": 7,
+     "lastAsked": "2025-08-03"
+    },
+    {
+     "name": "小米",
+     "value": 7,
+     "lastAsked": "2022-09-07"
+    },
+    {
+     "name": "微软",
+     "value": 7,
+     "lastAsked": "2022-09-27"
+    },
+    {
+     "name": "拼多多",
+     "value": 5,
+     "lastAsked": "2024-10-16"
+    },
+    {
+     "name": "滴滴",
+     "value": 5,
+     "lastAsked": "2025-10-16"
+    },
+    {
+     "name": "网易",
+     "value": 3,
+     "lastAsked": "2021-12-03"
+    },
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2022-05-07"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2026-08-19"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2022-04-04"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "22": {
+   "rank": 42,
+   "prevRank": 43,
+   "rankDelta": 1,
+   "value": 154,
+   "prevValue": 152,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-12-18",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 68,
+     "lastAsked": "2026-12-18"
+    },
+    {
+     "name": "微软",
+     "value": 11,
+     "lastAsked": "2022-06-22"
+    },
+    {
+     "name": "虾皮",
+     "value": 9,
+     "lastAsked": "2026-03-20"
+    },
+    {
+     "name": "快手",
+     "value": 8,
+     "lastAsked": "2026-04-04"
+    },
+    {
+     "name": "拼多多",
+     "value": 7,
+     "lastAsked": "2026-09-01"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 7,
+     "lastAsked": "2026-04-09"
+    },
+    {
+     "name": "华为",
+     "value": 6,
+     "lastAsked": "2025-10-11"
+    },
+    {
+     "name": "百度",
+     "value": 5,
+     "lastAsked": "2025-08-15"
+    },
+    {
+     "name": "小米",
+     "value": 4,
+     "lastAsked": "2023-12-17"
+    },
+    {
+     "name": "滴滴",
+     "value": 4,
+     "lastAsked": "2026-06-27"
+    },
+    {
+     "name": "猿辅导",
+     "value": 3,
+     "lastAsked": "2023-10-31"
+    },
+    {
+     "name": "京东",
+     "value": 2,
+     "lastAsked": "2024-01-11"
+    },
+    {
+     "name": "bilibili",
+     "value": 1,
+     "lastAsked": "2024-06-06"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2022-06-13"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-01-08"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "23": {
+   "rank": 23,
+   "prevRank": 23,
+   "rankDelta": 0,
+   "value": 266,
+   "prevValue": 264,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-12-10",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 115,
+     "lastAsked": "2026-12-07"
+    },
+    {
+     "name": "腾讯",
+     "value": 28,
+     "lastAsked": "2026-04-22"
+    },
+    {
+     "name": "快手",
+     "value": 27,
+     "lastAsked": "2026-04-24"
+    },
+    {
+     "name": "美团",
+     "value": 19,
+     "lastAsked": "2024-06-13"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 11,
+     "lastAsked": "2026-05-08"
+    },
+    {
+     "name": "虾皮",
+     "value": 10,
+     "lastAsked": "2026-10-24"
+    },
+    {
+     "name": "猿辅导",
+     "value": 9,
+     "lastAsked": "2024-09-02"
+    },
+    {
+     "name": "百度",
+     "value": 9,
+     "lastAsked": "2026-12-10"
+    },
+    {
+     "name": "拼多多",
+     "value": 8,
+     "lastAsked": "2026-05-24"
+    },
+    {
+     "name": "京东",
+     "value": 6,
+     "lastAsked": "2026-04-30"
+    },
+    {
+     "name": "微软",
+     "value": 5,
+     "lastAsked": "2026-03-07"
+    },
+    {
+     "name": "滴滴",
+     "value": 5,
+     "lastAsked": "2026-06-02"
+    },
+    {
+     "name": "小米",
+     "value": 3,
+     "lastAsked": "2026-01-13"
+    },
+    {
+     "name": "亚马逊",
+     "value": 2,
+     "lastAsked": "2022-04-27"
+    },
+    {
+     "name": "小红书",
+     "value": 2,
+     "lastAsked": "2026-08-21"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2022-06-22"
+    },
+    {
+     "name": "图森",
+     "value": 1,
+     "lastAsked": "2021-08-09"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2022-08-19"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "24": {
+   "rank": 91,
+   "prevRank": 91,
+   "rankDelta": 0,
+   "value": 73,
+   "prevValue": 73,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-06-11",
+   "companies": [
+    {
+     "name": "拼多多",
+     "value": 6,
+     "lastAsked": "2026-06-11"
+    },
+    {
+     "name": "微软",
+     "value": 5,
+     "lastAsked": "2024-01-09"
+    },
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2022-07-22"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2022-07-18"
+    },
+    {
+     "name": "网易",
+     "value": 1,
+     "lastAsked": "2024-06-05"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "25": {
+   "rank": 5,
+   "prevRank": 5,
+   "rankDelta": 0,
+   "value": 543,
+   "prevValue": 541,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-12-03",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 307,
+     "lastAsked": "2026-12-03"
+    },
+    {
+     "name": "美团",
+     "value": 69,
+     "lastAsked": "2026-10-12"
+    },
+    {
+     "name": "腾讯",
+     "value": 39,
+     "lastAsked": "2026-04-28"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 23,
+     "lastAsked": "2026-08-13"
+    },
+    {
+     "name": "快手",
+     "value": 22,
+     "lastAsked": "2026-08-25"
+    },
+    {
+     "name": "虾皮",
+     "value": 22,
+     "lastAsked": "2026-10-24"
+    },
+    {
+     "name": "百度",
+     "value": 14,
+     "lastAsked": "2024-08-29"
+    },
+    {
+     "name": "滴滴",
+     "value": 11,
+     "lastAsked": "2026-09-15"
+    },
+    {
+     "name": "微软",
+     "value": 10,
+     "lastAsked": "2022-08-22"
+    },
+    {
+     "name": "猿辅导",
+     "value": 9,
+     "lastAsked": "2021-08-20"
+    },
+    {
+     "name": "小米",
+     "value": 4,
+     "lastAsked": "2026-03-17"
+    },
+    {
+     "name": "小红书",
+     "value": 4,
+     "lastAsked": "2026-09-29"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2025-09-04"
+    },
+    {
+     "name": "京东",
+     "value": 2,
+     "lastAsked": "2021-01-16"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2021-08-24"
+    },
+    {
+     "name": "网易",
+     "value": 1,
+     "lastAsked": "2026-05-19"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "31": {
+   "rank": 49,
+   "prevRank": 49,
+   "rankDelta": 0,
+   "value": 137,
+   "prevValue": 137,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-08-05",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 103,
+     "lastAsked": "2026-03-27"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 5,
+     "lastAsked": "2026-04-27"
+    },
+    {
+     "name": "网易",
+     "value": 3,
+     "lastAsked": "2023-12-28"
+    },
+    {
+     "name": "携程",
+     "value": 2,
+     "lastAsked": "2024-05-09"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "32": {
+   "rank": 44,
+   "prevRank": 44,
+   "rankDelta": 0,
+   "value": 151,
+   "prevValue": 151,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-28",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 70,
+     "lastAsked": "2026-09-02"
+    },
+    {
+     "name": "美团",
+     "value": 16,
+     "lastAsked": "2026-04-21"
+    },
+    {
+     "name": "腾讯",
+     "value": 15,
+     "lastAsked": "2026-04-07"
+    },
+    {
+     "name": "微软",
+     "value": 10,
+     "lastAsked": "2024-07-30"
+    },
+    {
+     "name": "拼多多",
+     "value": 9,
+     "lastAsked": "2026-10-28"
+    },
+    {
+     "name": "猿辅导",
+     "value": 5,
+     "lastAsked": "2025-07-24"
+    },
+    {
+     "name": "bilibili",
+     "value": 4,
+     "lastAsked": "2025-03-12"
+    },
+    {
+     "name": "图森",
+     "value": 1,
+     "lastAsked": "2022-09-01"
+    },
+    {
+     "name": "网易",
+     "value": 1,
+     "lastAsked": "2025-03-28"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "33": {
+   "rank": 13,
+   "prevRank": 13,
+   "rankDelta": 0,
+   "value": 325,
+   "prevValue": 323,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-12-18",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 163,
+     "lastAsked": "2026-12-18"
+    },
+    {
+     "name": "美团",
+     "value": 23,
+     "lastAsked": "2025-10-14"
+    },
+    {
+     "name": "腾讯",
+     "value": 23,
+     "lastAsked": "2026-09-09"
+    },
+    {
+     "name": "快手",
+     "value": 22,
+     "lastAsked": "2026-10-20"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 19,
+     "lastAsked": "2026-11-27"
+    },
+    {
+     "name": "微软",
+     "value": 15,
+     "lastAsked": "2025-01-11"
+    },
+    {
+     "name": "滴滴",
+     "value": 14,
+     "lastAsked": "2026-02-04"
+    },
+    {
+     "name": "百度",
+     "value": 12,
+     "lastAsked": "2026-09-18"
+    },
+    {
+     "name": "猿辅导",
+     "value": 10,
+     "lastAsked": "2022-08-20"
+    },
+    {
+     "name": "京东",
+     "value": 7,
+     "lastAsked": "2026-07-28"
+    },
+    {
+     "name": "拼多多",
+     "value": 7,
+     "lastAsked": "2026-09-03"
+    },
+    {
+     "name": "小米",
+     "value": 4,
+     "lastAsked": "2024-10-25"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2022-05-08"
+    },
+    {
+     "name": "图森",
+     "value": 1,
+     "lastAsked": "2022-02-18"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "34": {
+   "rank": 60,
+   "prevRank": 60,
+   "rankDelta": 0,
+   "value": 104,
+   "prevValue": 104,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-12",
+   "companies": [
+    {
+     "name": "阿里巴巴",
+     "value": 10,
+     "lastAsked": "2026-01-20"
+    },
+    {
+     "name": "快手",
+     "value": 9,
+     "lastAsked": "2023-08-18"
+    },
+    {
+     "name": "百度",
+     "value": 7,
+     "lastAsked": "2025-04-14"
+    },
+    {
+     "name": "虾皮",
+     "value": 7,
+     "lastAsked": "2022-04-06"
+    },
+    {
+     "name": "微软",
+     "value": 6,
+     "lastAsked": "2022-09-07"
+    },
+    {
+     "name": "拼多多",
+     "value": 5,
+     "lastAsked": "2026-10-12"
+    },
+    {
+     "name": "滴滴",
+     "value": 5,
+     "lastAsked": "2026-03-16"
+    },
+    {
+     "name": "猿辅导",
+     "value": 4,
+     "lastAsked": "2025-03-13"
+    },
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2026-07-23"
+    },
+    {
+     "name": "携程",
+     "value": 2,
+     "lastAsked": "2022-06-01"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "35": {
+   "rank": 400,
+   "prevRank": 399,
+   "rankDelta": -1,
+   "value": 8,
+   "prevValue": 8,
+   "weeklyDelta": 0,
+   "lastAsked": "2025-07-24",
+   "companies": [
+    {
+     "name": "快手",
+     "value": 3,
+     "lastAsked": "2023-07-26"
+    },
+    {
+     "name": "字节跳动",
+     "value": 2,
+     "lastAsked": "2025-07-24"
+    },
+    {
+     "name": "微软",
+     "value": 2,
+     "lastAsked": "2022-07-05"
+    },
+    {
+     "name": "腾讯",
+     "value": 1,
+     "lastAsked": "2021-05-12"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "39": {
+   "rank": 70,
+   "prevRank": 70,
+   "rankDelta": 0,
+   "value": 96,
+   "prevValue": 96,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-05-27",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 56,
+     "lastAsked": "2026-05-23"
+    },
+    {
+     "name": "微软",
+     "value": 7,
+     "lastAsked": "2022-04-01"
+    },
+    {
+     "name": "百度",
+     "value": 7,
+     "lastAsked": "2024-08-23"
+    },
+    {
+     "name": "拼多多",
+     "value": 4,
+     "lastAsked": "2025-03-24"
+    },
+    {
+     "name": "滴滴",
+     "value": 3,
+     "lastAsked": "2026-05-27"
+    },
+    {
+     "name": "京东",
+     "value": 2,
+     "lastAsked": "2025-10-28"
+    },
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2022-03-31"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-03-28"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2025-06-05"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "41": {
+   "rank": 57,
+   "prevRank": 57,
+   "rankDelta": 0,
+   "value": 116,
+   "prevValue": 116,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-23",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 74,
+     "lastAsked": "2026-06-16"
+    },
+    {
+     "name": "微软",
+     "value": 7,
+     "lastAsked": "2022-04-26"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2022-03-26"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "42": {
+   "rank": 30,
+   "prevRank": 32,
+   "rankDelta": 2,
+   "value": 203,
+   "prevValue": 201,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-11-29",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 131,
+     "lastAsked": "2026-11-24"
+    },
+    {
+     "name": "美团",
+     "value": 16,
+     "lastAsked": "2026-04-25"
+    },
+    {
+     "name": "腾讯",
+     "value": 16,
+     "lastAsked": "2026-09-22"
+    },
+    {
+     "name": "快手",
+     "value": 12,
+     "lastAsked": "2026-03-20"
+    },
+    {
+     "name": "百度",
+     "value": 6,
+     "lastAsked": "2026-09-02"
+    },
+    {
+     "name": "虾皮",
+     "value": 5,
+     "lastAsked": "2026-11-29"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2025-11-19"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "43": {
+   "rank": 50,
+   "prevRank": 50,
+   "rankDelta": 0,
+   "value": 136,
+   "prevValue": 136,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-12-18",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 49,
+     "lastAsked": "2026-05-22"
+    },
+    {
+     "name": "腾讯",
+     "value": 29,
+     "lastAsked": "2026-12-18"
+    },
+    {
+     "name": "美团",
+     "value": 14,
+     "lastAsked": "2025-05-06"
+    },
+    {
+     "name": "拼多多",
+     "value": 11,
+     "lastAsked": "2026-12-18"
+    },
+    {
+     "name": "百度",
+     "value": 7,
+     "lastAsked": "2024-04-01"
+    },
+    {
+     "name": "滴滴",
+     "value": 3,
+     "lastAsked": "2025-10-13"
+    },
+    {
+     "name": "bilibili",
+     "value": 1,
+     "lastAsked": "2025-06-16"
+    },
+    {
+     "name": "图森",
+     "value": 1,
+     "lastAsked": "2022-02-12"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2022-03-10"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "45": {
+   "rank": 147,
+   "prevRank": 151,
+   "rankDelta": 4,
+   "value": 40,
+   "prevValue": 39,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-11-27",
+   "companies": [
+    {
+     "name": "华为",
+     "value": 5,
+     "lastAsked": "2023-01-17"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2023-04-07"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "46": {
+   "rank": 16,
+   "prevRank": 14,
+   "rankDelta": -2,
+   "value": 307,
+   "prevValue": 306,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-12-01",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 125,
+     "lastAsked": "2026-12-01"
+    },
+    {
+     "name": "快手",
+     "value": 30,
+     "lastAsked": "2026-09-17"
+    },
+    {
+     "name": "美团",
+     "value": 25,
+     "lastAsked": "2026-03-04"
+    },
+    {
+     "name": "百度",
+     "value": 23,
+     "lastAsked": "2026-04-13"
+    },
+    {
+     "name": "腾讯",
+     "value": 21,
+     "lastAsked": "2026-01-30"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 14,
+     "lastAsked": "2026-03-27"
+    },
+    {
+     "name": "滴滴",
+     "value": 12,
+     "lastAsked": "2026-07-17"
+    },
+    {
+     "name": "华为",
+     "value": 11,
+     "lastAsked": "2025-09-15"
+    },
+    {
+     "name": "微软",
+     "value": 9,
+     "lastAsked": "2024-01-26"
+    },
+    {
+     "name": "京东",
+     "value": 8,
+     "lastAsked": "2026-10-23"
+    },
+    {
+     "name": "拼多多",
+     "value": 7,
+     "lastAsked": "2026-10-24"
+    },
+    {
+     "name": "bilibili",
+     "value": 4,
+     "lastAsked": "2026-09-15"
+    },
+    {
+     "name": "商汤",
+     "value": 3,
+     "lastAsked": "2026-04-10"
+    },
+    {
+     "name": "小红书",
+     "value": 3,
+     "lastAsked": "2026-10-27"
+    },
+    {
+     "name": "猿辅导",
+     "value": 3,
+     "lastAsked": "2025-03-17"
+    },
+    {
+     "name": "亚马逊",
+     "value": 2,
+     "lastAsked": "2022-03-04"
+    },
+    {
+     "name": "图森",
+     "value": 2,
+     "lastAsked": "2025-09-12"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2024-09-19"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "48": {
+   "rank": 80,
+   "prevRank": 79,
+   "rankDelta": -1,
+   "value": 85,
+   "prevValue": 85,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-08-20",
+   "companies": [
+    {
+     "name": "微软",
+     "value": 11,
+     "lastAsked": "2022-05-11"
+    },
+    {
+     "name": "快手",
+     "value": 8,
+     "lastAsked": "2024-11-02"
+    },
+    {
+     "name": "拼多多",
+     "value": 3,
+     "lastAsked": "2025-08-05"
+    },
+    {
+     "name": "商汤",
+     "value": 2,
+     "lastAsked": "2021-11-30"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2025-10-24"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "49": {
+   "rank": 256,
+   "prevRank": 256,
+   "rankDelta": 0,
+   "value": 17,
+   "prevValue": 17,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-06-05",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 9,
+     "lastAsked": "2026-06-05"
+    },
+    {
+     "name": "百度",
+     "value": 3,
+     "lastAsked": "2026-01-29"
+    },
+    {
+     "name": "华为",
+     "value": 2,
+     "lastAsked": "2023-05-27"
+    },
+    {
+     "name": "微软",
+     "value": 1,
+     "lastAsked": "2022-04-26"
+    },
+    {
+     "name": "美团",
+     "value": 1,
+     "lastAsked": "2025-04-23"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 1,
+     "lastAsked": "2026-03-23"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "51": {
+   "rank": 190,
+   "prevRank": 190,
+   "rankDelta": 0,
+   "value": 27,
+   "prevValue": 27,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-08-10",
+   "companies": [
+    {
+     "name": "滴滴",
+     "value": 4,
+     "lastAsked": "2026-04-27"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "53": {
+   "rank": 7,
+   "prevRank": 7,
+   "rankDelta": 0,
+   "value": 382,
+   "prevValue": 382,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-11-02",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 119,
+     "lastAsked": "2026-10-15"
+    },
+    {
+     "name": "腾讯",
+     "value": 69,
+     "lastAsked": "2026-09-23"
+    },
+    {
+     "name": "美团",
+     "value": 37,
+     "lastAsked": "2026-06-09"
+    },
+    {
+     "name": "快手",
+     "value": 26,
+     "lastAsked": "2025-03-26"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 23,
+     "lastAsked": "2025-03-27"
+    },
+    {
+     "name": "百度",
+     "value": 21,
+     "lastAsked": "2026-10-26"
+    },
+    {
+     "name": "拼多多",
+     "value": 17,
+     "lastAsked": "2026-10-22"
+    },
+    {
+     "name": "微软",
+     "value": 16,
+     "lastAsked": "2024-05-27"
+    },
+    {
+     "name": "虾皮",
+     "value": 12,
+     "lastAsked": "2025-06-01"
+    },
+    {
+     "name": "滴滴",
+     "value": 11,
+     "lastAsked": "2026-03-31"
+    },
+    {
+     "name": "华为",
+     "value": 7,
+     "lastAsked": "2026-11-02"
+    },
+    {
+     "name": "携程",
+     "value": 5,
+     "lastAsked": "2024-03-28"
+    },
+    {
+     "name": "网易",
+     "value": 5,
+     "lastAsked": "2026-01-28"
+    },
+    {
+     "name": "bilibili",
+     "value": 4,
+     "lastAsked": "2024-09-09"
+    },
+    {
+     "name": "小米",
+     "value": 4,
+     "lastAsked": "2024-10-22"
+    },
+    {
+     "name": "京东",
+     "value": 3,
+     "lastAsked": "2022-11-16"
+    },
+    {
+     "name": "图森",
+     "value": 1,
+     "lastAsked": "2021-01-15"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-07-16"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "54": {
+   "rank": 24,
+   "prevRank": 24,
+   "rankDelta": 0,
+   "value": 263,
+   "prevValue": 262,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-12-24",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 141,
+     "lastAsked": "2026-12-24"
+    },
+    {
+     "name": "美团",
+     "value": 27,
+     "lastAsked": "2026-09-01"
+    },
+    {
+     "name": "腾讯",
+     "value": 18,
+     "lastAsked": "2026-09-04"
+    },
+    {
+     "name": "快手",
+     "value": 16,
+     "lastAsked": "2026-01-27"
+    },
+    {
+     "name": "拼多多",
+     "value": 16,
+     "lastAsked": "2026-09-09"
+    },
+    {
+     "name": "猿辅导",
+     "value": 7,
+     "lastAsked": "2022-05-25"
+    },
+    {
+     "name": "滴滴",
+     "value": 6,
+     "lastAsked": "2025-12-01"
+    },
+    {
+     "name": "京东",
+     "value": 5,
+     "lastAsked": "2025-11-25"
+    },
+    {
+     "name": "微软",
+     "value": 5,
+     "lastAsked": "2025-02-24"
+    },
+    {
+     "name": "华为",
+     "value": 4,
+     "lastAsked": "2023-06-09"
+    },
+    {
+     "name": "小米",
+     "value": 3,
+     "lastAsked": "2025-06-20"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2025-03-04"
+    },
+    {
+     "name": "商汤",
+     "value": 2,
+     "lastAsked": "2025-01-14"
+    },
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2022-05-09"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-07-30"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "55": {
+   "rank": 112,
+   "prevRank": 111,
+   "rankDelta": -1,
+   "value": 57,
+   "prevValue": 57,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-08",
+   "companies": [
+    {
+     "name": "华为",
+     "value": 5,
+     "lastAsked": "2023-08-07"
+    },
+    {
+     "name": "百度",
+     "value": 5,
+     "lastAsked": "2026-09-08"
+    },
+    {
+     "name": "拼多多",
+     "value": 3,
+     "lastAsked": "2026-01-20"
+    },
+    {
+     "name": "京东",
+     "value": 2,
+     "lastAsked": "2021-09-16"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "56": {
+   "rank": 27,
+   "prevRank": 27,
+   "rankDelta": 0,
+   "value": 251,
+   "prevValue": 251,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-11-13",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 81,
+     "lastAsked": "2026-10-13"
+    },
+    {
+     "name": "美团",
+     "value": 29,
+     "lastAsked": "2026-03-30"
+    },
+    {
+     "name": "腾讯",
+     "value": 24,
+     "lastAsked": "2026-07-27"
+    },
+    {
+     "name": "快手",
+     "value": 19,
+     "lastAsked": "2026-05-11"
+    },
+    {
+     "name": "拼多多",
+     "value": 17,
+     "lastAsked": "2026-09-14"
+    },
+    {
+     "name": "百度",
+     "value": 13,
+     "lastAsked": "2026-08-15"
+    },
+    {
+     "name": "华为",
+     "value": 11,
+     "lastAsked": "2025-12-14"
+    },
+    {
+     "name": "微软",
+     "value": 11,
+     "lastAsked": "2024-02-27"
+    },
+    {
+     "name": "猿辅导",
+     "value": 10,
+     "lastAsked": "2022-04-28"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 9,
+     "lastAsked": "2026-04-01"
+    },
+    {
+     "name": "虾皮",
+     "value": 6,
+     "lastAsked": "2026-04-05"
+    },
+    {
+     "name": "bilibili",
+     "value": 4,
+     "lastAsked": "2026-11-13"
+    },
+    {
+     "name": "亚马逊",
+     "value": 3,
+     "lastAsked": "2022-04-27"
+    },
+    {
+     "name": "京东",
+     "value": 3,
+     "lastAsked": "2025-08-25"
+    },
+    {
+     "name": "小米",
+     "value": 3,
+     "lastAsked": "2025-10-21"
+    },
+    {
+     "name": "滴滴",
+     "value": 3,
+     "lastAsked": "2025-06-03"
+    },
+    {
+     "name": "小红书",
+     "value": 2,
+     "lastAsked": "2026-01-04"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2024-12-08"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2022-03-21"
+    },
+    {
+     "name": "网易",
+     "value": 1,
+     "lastAsked": "2024-01-20"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "62": {
+   "rank": 88,
+   "prevRank": 88,
+   "rankDelta": 0,
+   "value": 78,
+   "prevValue": 78,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-06-01",
+   "companies": [
+    {
+     "name": "百度",
+     "value": 8,
+     "lastAsked": "2024-09-06"
+    },
+    {
+     "name": "滴滴",
+     "value": 3,
+     "lastAsked": "2025-04-21"
+    },
+    {
+     "name": "商汤",
+     "value": 2,
+     "lastAsked": "2023-04-19"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2021-12-22"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2022-08-31"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "64": {
+   "rank": 69,
+   "prevRank": 68,
+   "rankDelta": -1,
+   "value": 97,
+   "prevValue": 97,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-17",
+   "companies": [
+    {
+     "name": "美团",
+     "value": 13,
+     "lastAsked": "2026-03-16"
+    },
+    {
+     "name": "快手",
+     "value": 10,
+     "lastAsked": "2026-01-15"
+    },
+    {
+     "name": "微软",
+     "value": 6,
+     "lastAsked": "2022-01-20"
+    },
+    {
+     "name": "华为",
+     "value": 4,
+     "lastAsked": "2022-09-26"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "69": {
+   "rank": 45,
+   "prevRank": 45,
+   "rankDelta": 0,
+   "value": 150,
+   "prevValue": 150,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-21",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 69,
+     "lastAsked": "2026-08-26"
+    },
+    {
+     "name": "美团",
+     "value": 18,
+     "lastAsked": "2026-03-05"
+    },
+    {
+     "name": "快手",
+     "value": 15,
+     "lastAsked": "2026-04-21"
+    },
+    {
+     "name": "百度",
+     "value": 11,
+     "lastAsked": "2025-09-11"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 6,
+     "lastAsked": "2026-06-30"
+    },
+    {
+     "name": "滴滴",
+     "value": 5,
+     "lastAsked": "2026-09-03"
+    },
+    {
+     "name": "拼多多",
+     "value": 3,
+     "lastAsked": "2025-09-03"
+    },
+    {
+     "name": "猿辅导",
+     "value": 3,
+     "lastAsked": "2025-04-02"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2022-11-11"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2025-11-26"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "70": {
+   "rank": 52,
+   "prevRank": 52,
+   "rankDelta": 0,
+   "value": 136,
+   "prevValue": 135,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-10-22",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 27,
+     "lastAsked": "2026-09-01"
+    },
+    {
+     "name": "百度",
+     "value": 17,
+     "lastAsked": "2026-09-02"
+    },
+    {
+     "name": "虾皮",
+     "value": 9,
+     "lastAsked": "2026-05-25"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 8,
+     "lastAsked": "2025-03-13"
+    },
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2024-10-17"
+    },
+    {
+     "name": "拼多多",
+     "value": 3,
+     "lastAsked": "2026-01-14"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2024-04-11"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2024-09-20"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2026-03-18"
+    },
+    {
+     "name": "网易",
+     "value": 1,
+     "lastAsked": "2026-10-22"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "72": {
+   "rank": 29,
+   "prevRank": 29,
+   "rankDelta": 0,
+   "value": 210,
+   "prevValue": 208,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-12-24",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 88,
+     "lastAsked": "2026-12-24"
+    },
+    {
+     "name": "腾讯",
+     "value": 17,
+     "lastAsked": "2026-04-28"
+    },
+    {
+     "name": "美团",
+     "value": 16,
+     "lastAsked": "2025-09-05"
+    },
+    {
+     "name": "快手",
+     "value": 15,
+     "lastAsked": "2026-03-25"
+    },
+    {
+     "name": "百度",
+     "value": 15,
+     "lastAsked": "2026-05-18"
+    },
+    {
+     "name": "虾皮",
+     "value": 12,
+     "lastAsked": "2026-06-25"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 12,
+     "lastAsked": "2026-12-22"
+    },
+    {
+     "name": "小米",
+     "value": 7,
+     "lastAsked": "2026-03-06"
+    },
+    {
+     "name": "微软",
+     "value": 7,
+     "lastAsked": "2022-09-19"
+    },
+    {
+     "name": "拼多多",
+     "value": 5,
+     "lastAsked": "2025-08-21"
+    },
+    {
+     "name": "bilibili",
+     "value": 3,
+     "lastAsked": "2025-09-11"
+    },
+    {
+     "name": "网易",
+     "value": 3,
+     "lastAsked": "2025-07-15"
+    },
+    {
+     "name": "商汤",
+     "value": 2,
+     "lastAsked": "2022-04-22"
+    },
+    {
+     "name": "携程",
+     "value": 2,
+     "lastAsked": "2025-08-21"
+    },
+    {
+     "name": "滴滴",
+     "value": 2,
+     "lastAsked": "2026-09-21"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-04-09"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "73": {
+   "rank": 350,
+   "prevRank": 350,
+   "rankDelta": 0,
+   "value": 11,
+   "prevValue": 11,
+   "weeklyDelta": 0,
+   "lastAsked": "2025-03-19",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 2,
+     "lastAsked": "2022-01-05"
+    },
+    {
+     "name": "微软",
+     "value": 2,
+     "lastAsked": "2021-06-07"
+    },
+    {
+     "name": "腾讯",
+     "value": 2,
+     "lastAsked": "2025-03-19"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 2,
+     "lastAsked": "2021-08-09"
+    },
+    {
+     "name": "猿辅导",
+     "value": 1,
+     "lastAsked": "2020-08-08"
+    },
+    {
+     "name": "美团",
+     "value": 1,
+     "lastAsked": "2020-12-21"
+    },
+    {
+     "name": "虾皮",
+     "value": 1,
+     "lastAsked": "2021-07-11"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "74": {
+   "rank": 122,
+   "prevRank": 124,
+   "rankDelta": 2,
+   "value": 49,
+   "prevValue": 48,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-12-01",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 20,
+     "lastAsked": "2026-05-22"
+    },
+    {
+     "name": "腾讯",
+     "value": 9,
+     "lastAsked": "2024-07-11"
+    },
+    {
+     "name": "美团",
+     "value": 6,
+     "lastAsked": "2026-09-16"
+    },
+    {
+     "name": "猿辅导",
+     "value": 3,
+     "lastAsked": "2020-07-08"
+    },
+    {
+     "name": "华为",
+     "value": 2,
+     "lastAsked": "2022-09-29"
+    },
+    {
+     "name": "微软",
+     "value": 2,
+     "lastAsked": "2022-06-30"
+    },
+    {
+     "name": "快手",
+     "value": 2,
+     "lastAsked": "2023-09-26"
+    },
+    {
+     "name": "小米",
+     "value": 1,
+     "lastAsked": "2021-09-05"
+    },
+    {
+     "name": "拼多多",
+     "value": 1,
+     "lastAsked": "2026-08-13"
+    },
+    {
+     "name": "百度",
+     "value": 1,
+     "lastAsked": "2021-09-10"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 1,
+     "lastAsked": "2022-01-11"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "75": {
+   "rank": 124,
+   "prevRank": 122,
+   "rankDelta": -2,
+   "value": 49,
+   "prevValue": 49,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-04-20",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 13,
+     "lastAsked": "2026-04-20"
+    },
+    {
+     "name": "小米",
+     "value": 4,
+     "lastAsked": "2022-01-18"
+    },
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2023-05-08"
+    },
+    {
+     "name": "滴滴",
+     "value": 3,
+     "lastAsked": "2024-08-02"
+    },
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2023-04-13"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-03-20"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "76": {
+   "rank": 53,
+   "prevRank": 51,
+   "rankDelta": -2,
+   "value": 136,
+   "prevValue": 136,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-08-30",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 53,
+     "lastAsked": "2026-08-30"
+    },
+    {
+     "name": "腾讯",
+     "value": 19,
+     "lastAsked": "2026-08-18"
+    },
+    {
+     "name": "美团",
+     "value": 18,
+     "lastAsked": "2025-08-21"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 8,
+     "lastAsked": "2026-06-05"
+    },
+    {
+     "name": "快手",
+     "value": 7,
+     "lastAsked": "2026-04-23"
+    },
+    {
+     "name": "虾皮",
+     "value": 7,
+     "lastAsked": "2023-11-04"
+    },
+    {
+     "name": "百度",
+     "value": 6,
+     "lastAsked": "2026-05-18"
+    },
+    {
+     "name": "拼多多",
+     "value": 4,
+     "lastAsked": "2025-10-16"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2022-03-21"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2022-08-12"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "78": {
+   "rank": 58,
+   "prevRank": 58,
+   "rankDelta": 0,
+   "value": 108,
+   "prevValue": 108,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-08-27",
+   "companies": [
+    {
+     "name": "美团",
+     "value": 13,
+     "lastAsked": "2024-09-29"
+    },
+    {
+     "name": "百度",
+     "value": 10,
+     "lastAsked": "2026-07-10"
+    },
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2023-12-07"
+    },
+    {
+     "name": "小米",
+     "value": 3,
+     "lastAsked": "2026-08-27"
+    },
+    {
+     "name": "滴滴",
+     "value": 3,
+     "lastAsked": "2024-08-02"
+    },
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2022-06-22"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2024-07-25"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "79": {
+   "rank": 104,
+   "prevRank": 104,
+   "rankDelta": 0,
+   "value": 61,
+   "prevValue": 61,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-06-03",
+   "companies": [
+    {
+     "name": "bilibili",
+     "value": 1,
+     "lastAsked": "2024-04-23"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2025-04-29"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "82": {
+   "rank": 34,
+   "prevRank": 34,
+   "rankDelta": 0,
+   "value": 188,
+   "prevValue": 188,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-11-23",
+   "companies": [
+    {
+     "name": "美团",
+     "value": 77,
+     "lastAsked": "2026-05-13"
+    },
+    {
+     "name": "字节跳动",
+     "value": 49,
+     "lastAsked": "2026-08-06"
+    },
+    {
+     "name": "虾皮",
+     "value": 11,
+     "lastAsked": "2026-07-13"
+    },
+    {
+     "name": "快手",
+     "value": 10,
+     "lastAsked": "2026-05-11"
+    },
+    {
+     "name": "猿辅导",
+     "value": 5,
+     "lastAsked": "2023-04-28"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 5,
+     "lastAsked": "2026-11-23"
+    },
+    {
+     "name": "商汤",
+     "value": 4,
+     "lastAsked": "2022-06-13"
+    },
+    {
+     "name": "小米",
+     "value": 3,
+     "lastAsked": "2024-10-24"
+    },
+    {
+     "name": "拼多多",
+     "value": 3,
+     "lastAsked": "2025-06-22"
+    },
+    {
+     "name": "网易",
+     "value": 3,
+     "lastAsked": "2023-12-28"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2023-05-17"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "83": {
+   "rank": 97,
+   "prevRank": 97,
+   "rankDelta": 0,
+   "value": 69,
+   "prevValue": 69,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-04-23",
+   "companies": [
+    {
+     "name": "美团",
+     "value": 14,
+     "lastAsked": "2025-10-22"
+    },
+    {
+     "name": "猿辅导",
+     "value": 5,
+     "lastAsked": "2020-08-07"
+    },
+    {
+     "name": "京东",
+     "value": 2,
+     "lastAsked": "2021-07-22"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2022-07-22"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2021-08-28"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2025-09-20"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2024-09-23"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2023-05-17"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "84": {
+   "rank": 193,
+   "prevRank": 193,
+   "rankDelta": 0,
+   "value": 26,
+   "prevValue": 26,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-03-02",
+   "companies": [
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2025-06-05"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "88": {
+   "rank": 14,
+   "prevRank": 14,
+   "rankDelta": 0,
+   "value": 308,
+   "prevValue": 308,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-12-07",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 99,
+     "lastAsked": "2026-12-03"
+    },
+    {
+     "name": "美团",
+     "value": 94,
+     "lastAsked": "2026-04-21"
+    },
+    {
+     "name": "快手",
+     "value": 25,
+     "lastAsked": "2026-08-26"
+    },
+    {
+     "name": "虾皮",
+     "value": 16,
+     "lastAsked": "2026-04-07"
+    },
+    {
+     "name": "百度",
+     "value": 15,
+     "lastAsked": "2025-10-25"
+    },
+    {
+     "name": "腾讯",
+     "value": 15,
+     "lastAsked": "2026-04-16"
+    },
+    {
+     "name": "滴滴",
+     "value": 10,
+     "lastAsked": "2026-09-22"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 8,
+     "lastAsked": "2026-04-07"
+    },
+    {
+     "name": "小米",
+     "value": 6,
+     "lastAsked": "2022-09-02"
+    },
+    {
+     "name": "京东",
+     "value": 3,
+     "lastAsked": "2025-04-27"
+    },
+    {
+     "name": "猿辅导",
+     "value": 3,
+     "lastAsked": "2025-08-22"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2026-12-07"
+    },
+    {
+     "name": "商汤",
+     "value": 2,
+     "lastAsked": "2022-08-26"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2022-11-24"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-10-12"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "92": {
+   "rank": 20,
+   "prevRank": 20,
+   "rankDelta": 0,
+   "value": 276,
+   "prevValue": 276,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-12-01",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 80,
+     "lastAsked": "2026-05-13"
+    },
+    {
+     "name": "美团",
+     "value": 79,
+     "lastAsked": "2026-04-06"
+    },
+    {
+     "name": "快手",
+     "value": 42,
+     "lastAsked": "2026-12-01"
+    },
+    {
+     "name": "猿辅导",
+     "value": 15,
+     "lastAsked": "2026-01-05"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 9,
+     "lastAsked": "2025-11-19"
+    },
+    {
+     "name": "百度",
+     "value": 8,
+     "lastAsked": "2026-12-01"
+    },
+    {
+     "name": "滴滴",
+     "value": 7,
+     "lastAsked": "2026-03-24"
+    },
+    {
+     "name": "拼多多",
+     "value": 5,
+     "lastAsked": "2026-05-29"
+    },
+    {
+     "name": "bilibili",
+     "value": 4,
+     "lastAsked": "2026-07-01"
+    },
+    {
+     "name": "旷视",
+     "value": 3,
+     "lastAsked": "2023-09-04"
+    },
+    {
+     "name": "京东",
+     "value": 2,
+     "lastAsked": "2020-08-01"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2023-11-22"
+    },
+    {
+     "name": "小红书",
+     "value": 2,
+     "lastAsked": "2025-09-19"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "93": {
+   "rank": 35,
+   "prevRank": 35,
+   "rankDelta": 0,
+   "value": 188,
+   "prevValue": 188,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-15",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 63,
+     "lastAsked": "2026-09-07"
+    },
+    {
+     "name": "美团",
+     "value": 50,
+     "lastAsked": "2025-09-09"
+    },
+    {
+     "name": "腾讯",
+     "value": 23,
+     "lastAsked": "2026-04-30"
+    },
+    {
+     "name": "猿辅导",
+     "value": 8,
+     "lastAsked": "2025-05-17"
+    },
+    {
+     "name": "微软",
+     "value": 7,
+     "lastAsked": "2022-09-19"
+    },
+    {
+     "name": "小米",
+     "value": 5,
+     "lastAsked": "2026-09-15"
+    },
+    {
+     "name": "华为",
+     "value": 4,
+     "lastAsked": "2022-09-16"
+    },
+    {
+     "name": "拼多多",
+     "value": 4,
+     "lastAsked": "2024-04-01"
+    },
+    {
+     "name": "网易",
+     "value": 3,
+     "lastAsked": "2022-05-01"
+    },
+    {
+     "name": "亚马逊",
+     "value": 2,
+     "lastAsked": "2023-05-18"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2023-01-03"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-04-09"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2021-05-07"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "94": {
+   "rank": 47,
+   "prevRank": 47,
+   "rankDelta": 0,
+   "value": 144,
+   "prevValue": 144,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-05-21",
+   "companies": [
+    {
+     "name": "美团",
+     "value": 16,
+     "lastAsked": "2025-04-16"
+    },
+    {
+     "name": "百度",
+     "value": 12,
+     "lastAsked": "2023-02-23"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 11,
+     "lastAsked": "2026-05-07"
+    },
+    {
+     "name": "快手",
+     "value": 10,
+     "lastAsked": "2026-04-21"
+    },
+    {
+     "name": "微软",
+     "value": 8,
+     "lastAsked": "2022-03-09"
+    },
+    {
+     "name": "虾皮",
+     "value": 8,
+     "lastAsked": "2025-05-17"
+    },
+    {
+     "name": "京东",
+     "value": 5,
+     "lastAsked": "2024-04-16"
+    },
+    {
+     "name": "拼多多",
+     "value": 5,
+     "lastAsked": "2025-04-17"
+    },
+    {
+     "name": "猿辅导",
+     "value": 4,
+     "lastAsked": "2020-08-20"
+    },
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2024-05-11"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2021-11-30"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-03-09"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "98": {
+   "rank": 83,
+   "prevRank": 83,
+   "rankDelta": 0,
+   "value": 84,
+   "prevValue": 84,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-04-20",
+   "companies": [
+    {
+     "name": "微软",
+     "value": 11,
+     "lastAsked": "2026-02-13"
+    },
+    {
+     "name": "猿辅导",
+     "value": 8,
+     "lastAsked": "2020-08-15"
+    },
+    {
+     "name": "bilibili",
+     "value": 1,
+     "lastAsked": "2025-05-01"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "101": {
+   "rank": 66,
+   "prevRank": 69,
+   "rankDelta": 3,
+   "value": 98,
+   "prevValue": 97,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-10-22",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 64,
+     "lastAsked": "2026-10-22"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 5,
+     "lastAsked": "2026-07-13"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2022-07-16"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2022-03-23"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "102": {
+   "rank": 12,
+   "prevRank": 12,
+   "rankDelta": 0,
+   "value": 334,
+   "prevValue": 334,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-23",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 88,
+     "lastAsked": "2026-08-21"
+    },
+    {
+     "name": "美团",
+     "value": 84,
+     "lastAsked": "2026-09-15"
+    },
+    {
+     "name": "快手",
+     "value": 36,
+     "lastAsked": "2026-05-26"
+    },
+    {
+     "name": "腾讯",
+     "value": 22,
+     "lastAsked": "2026-05-28"
+    },
+    {
+     "name": "百度",
+     "value": 20,
+     "lastAsked": "2026-10-23"
+    },
+    {
+     "name": "虾皮",
+     "value": 17,
+     "lastAsked": "2026-04-01"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 15,
+     "lastAsked": "2025-08-07"
+    },
+    {
+     "name": "小米",
+     "value": 11,
+     "lastAsked": "2025-09-08"
+    },
+    {
+     "name": "bilibili",
+     "value": 6,
+     "lastAsked": "2026-09-03"
+    },
+    {
+     "name": "京东",
+     "value": 6,
+     "lastAsked": "2026-04-09"
+    },
+    {
+     "name": "滴滴",
+     "value": 6,
+     "lastAsked": "2026-04-27"
+    },
+    {
+     "name": "猿辅导",
+     "value": 5,
+     "lastAsked": "2024-03-06"
+    },
+    {
+     "name": "小红书",
+     "value": 4,
+     "lastAsked": "2026-07-29"
+    },
+    {
+     "name": "亚马逊",
+     "value": 3,
+     "lastAsked": "2024-05-29"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2026-01-09"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2024-04-15"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2021-03-17"
+    },
+    {
+     "name": "网易",
+     "value": 1,
+     "lastAsked": "2023-08-17"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "103": {
+   "rank": 21,
+   "prevRank": 21,
+   "rankDelta": 0,
+   "value": 273,
+   "prevValue": 273,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-12-18",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 190,
+     "lastAsked": "2026-12-18"
+    },
+    {
+     "name": "美团",
+     "value": 20,
+     "lastAsked": "2026-05-01"
+    },
+    {
+     "name": "快手",
+     "value": 13,
+     "lastAsked": "2024-08-27"
+    },
+    {
+     "name": "微软",
+     "value": 12,
+     "lastAsked": "2024-03-06"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 11,
+     "lastAsked": "2026-07-01"
+    },
+    {
+     "name": "百度",
+     "value": 7,
+     "lastAsked": "2025-05-08"
+    },
+    {
+     "name": "京东",
+     "value": 3,
+     "lastAsked": "2025-03-10"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2024-08-07"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2022-04-06"
+    },
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2022-06-22"
+    },
+    {
+     "name": "图森",
+     "value": 1,
+     "lastAsked": "2025-08-21"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "104": {
+   "rank": 72,
+   "prevRank": 71,
+   "rankDelta": -1,
+   "value": 92,
+   "prevValue": 92,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-14",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 13,
+     "lastAsked": "2026-04-02"
+    },
+    {
+     "name": "百度",
+     "value": 11,
+     "lastAsked": "2022-07-20"
+    },
+    {
+     "name": "快手",
+     "value": 7,
+     "lastAsked": "2026-05-07"
+    },
+    {
+     "name": "猿辅导",
+     "value": 4,
+     "lastAsked": "2020-08-15"
+    },
+    {
+     "name": "小米",
+     "value": 3,
+     "lastAsked": "2022-12-21"
+    },
+    {
+     "name": "拼多多",
+     "value": 3,
+     "lastAsked": "2026-05-08"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2021-08-17"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "105": {
+   "rank": 56,
+   "prevRank": 56,
+   "rankDelta": 0,
+   "value": 118,
+   "prevValue": 118,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-08",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 62,
+     "lastAsked": "2026-06-29"
+    },
+    {
+     "name": "虾皮",
+     "value": 6,
+     "lastAsked": "2024-03-07"
+    },
+    {
+     "name": "拼多多",
+     "value": 4,
+     "lastAsked": "2026-04-30"
+    },
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2024-11-28"
+    },
+    {
+     "name": "小红书",
+     "value": 2,
+     "lastAsked": "2026-10-08"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "108": {
+   "rank": 248,
+   "prevRank": 247,
+   "rankDelta": -1,
+   "value": 18,
+   "prevValue": 18,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-09",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 8,
+     "lastAsked": "2026-09-09"
+    },
+    {
+     "name": "微软",
+     "value": 2,
+     "lastAsked": "2022-01-21"
+    },
+    {
+     "name": "美团",
+     "value": 2,
+     "lastAsked": "2023-04-13"
+    },
+    {
+     "name": "腾讯",
+     "value": 2,
+     "lastAsked": "2025-04-10"
+    },
+    {
+     "name": "滴滴",
+     "value": 1,
+     "lastAsked": "2023-03-14"
+    },
+    {
+     "name": "猿辅导",
+     "value": 1,
+     "lastAsked": "2020-07-08"
+    },
+    {
+     "name": "百度",
+     "value": 1,
+     "lastAsked": "2025-10-25"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 1,
+     "lastAsked": "2023-08-25"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "110": {
+   "rank": 74,
+   "prevRank": 74,
+   "rankDelta": 0,
+   "value": 90,
+   "prevValue": 90,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-19",
+   "companies": [
+    {
+     "name": "快手",
+     "value": 10,
+     "lastAsked": "2026-08-06"
+    },
+    {
+     "name": "微软",
+     "value": 7,
+     "lastAsked": "2025-09-19"
+    },
+    {
+     "name": "猿辅导",
+     "value": 7,
+     "lastAsked": "2021-08-13"
+    },
+    {
+     "name": "虾皮",
+     "value": 4,
+     "lastAsked": "2021-04-16"
+    },
+    {
+     "name": "亚马逊",
+     "value": 2,
+     "lastAsked": "2020-09-21"
+    },
+    {
+     "name": "滴滴",
+     "value": 2,
+     "lastAsked": "2026-04-15"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "112": {
+   "rank": 93,
+   "prevRank": 93,
+   "rankDelta": 0,
+   "value": 72,
+   "prevValue": 72,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-04-14",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 15,
+     "lastAsked": "2026-02-06"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2022-03-01"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2022-07-22"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "113": {
+   "rank": 87,
+   "prevRank": 87,
+   "rankDelta": 0,
+   "value": 78,
+   "prevValue": 78,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-07-24",
+   "companies": [
+    {
+     "name": "猿辅导",
+     "value": 4,
+     "lastAsked": "2020-07-08"
+    },
+    {
+     "name": "京东",
+     "value": 2,
+     "lastAsked": "2020-08-06"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "114": {
+   "rank": 132,
+   "prevRank": 132,
+   "rankDelta": 0,
+   "value": 47,
+   "prevValue": 47,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-06-15",
+   "companies": [
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2024-01-24"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "118": {
+   "rank": 349,
+   "prevRank": 349,
+   "rankDelta": 0,
+   "value": 11,
+   "prevValue": 11,
+   "weeklyDelta": 0,
+   "lastAsked": "2025-09-03",
+   "companies": [
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2022-05-07"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "121": {
+   "rank": 18,
+   "prevRank": 18,
+   "rankDelta": 0,
+   "value": 284,
+   "prevValue": 282,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-12-14",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 150,
+     "lastAsked": "2026-12-14"
+    },
+    {
+     "name": "美团",
+     "value": 30,
+     "lastAsked": "2026-04-14"
+    },
+    {
+     "name": "腾讯",
+     "value": 29,
+     "lastAsked": "2026-04-07"
+    },
+    {
+     "name": "快手",
+     "value": 13,
+     "lastAsked": "2026-03-03"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 11,
+     "lastAsked": "2026-09-14"
+    },
+    {
+     "name": "百度",
+     "value": 10,
+     "lastAsked": "2024-07-31"
+    },
+    {
+     "name": "拼多多",
+     "value": 9,
+     "lastAsked": "2025-09-12"
+    },
+    {
+     "name": "微软",
+     "value": 8,
+     "lastAsked": "2022-05-28"
+    },
+    {
+     "name": "虾皮",
+     "value": 5,
+     "lastAsked": "2026-03-13"
+    },
+    {
+     "name": "京东",
+     "value": 4,
+     "lastAsked": "2026-07-15"
+    },
+    {
+     "name": "滴滴",
+     "value": 4,
+     "lastAsked": "2026-04-30"
+    },
+    {
+     "name": "小红书",
+     "value": 3,
+     "lastAsked": "2026-10-30"
+    },
+    {
+     "name": "亚马逊",
+     "value": 2,
+     "lastAsked": "2022-05-07"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2022-04-27"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2021-12-06"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "122": {
+   "rank": 73,
+   "prevRank": 73,
+   "rankDelta": 0,
+   "value": 91,
+   "prevValue": 91,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-06-04",
+   "companies": [
+    {
+     "name": "美团",
+     "value": 17,
+     "lastAsked": "2026-06-04"
+    },
+    {
+     "name": "快手",
+     "value": 9,
+     "lastAsked": "2026-04-14"
+    },
+    {
+     "name": "bilibili",
+     "value": 1,
+     "lastAsked": "2025-04-02"
+    },
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2022-05-07"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "124": {
+   "rank": 36,
+   "prevRank": 35,
+   "rankDelta": -1,
+   "value": 187,
+   "prevValue": 187,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-13",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 79,
+     "lastAsked": "2026-10-13"
+    },
+    {
+     "name": "美团",
+     "value": 48,
+     "lastAsked": "2026-04-13"
+    },
+    {
+     "name": "微软",
+     "value": 20,
+     "lastAsked": "2022-05-13"
+    },
+    {
+     "name": "快手",
+     "value": 7,
+     "lastAsked": "2026-06-18"
+    },
+    {
+     "name": "百度",
+     "value": 6,
+     "lastAsked": "2025-07-25"
+    },
+    {
+     "name": "拼多多",
+     "value": 5,
+     "lastAsked": "2026-03-23"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2025-08-28"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2021-08-25"
+    },
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2025-04-17"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "128": {
+   "rank": 65,
+   "prevRank": 66,
+   "rankDelta": 1,
+   "value": 98,
+   "prevValue": 97,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-11-20",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 15,
+     "lastAsked": "2026-03-11"
+    },
+    {
+     "name": "美团",
+     "value": 13,
+     "lastAsked": "2025-04-07"
+    },
+    {
+     "name": "快手",
+     "value": 8,
+     "lastAsked": "2025-12-17"
+    },
+    {
+     "name": "百度",
+     "value": 6,
+     "lastAsked": "2025-09-11"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 5,
+     "lastAsked": "2026-11-20"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "129": {
+   "rank": 63,
+   "prevRank": 63,
+   "rankDelta": 0,
+   "value": 100,
+   "prevValue": 100,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-04-22",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 59,
+     "lastAsked": "2026-04-10"
+    },
+    {
+     "name": "美团",
+     "value": 15,
+     "lastAsked": "2026-03-27"
+    },
+    {
+     "name": "网易",
+     "value": 5,
+     "lastAsked": "2026-04-22"
+    },
+    {
+     "name": "小米",
+     "value": 3,
+     "lastAsked": "2021-09-07"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "131": {
+   "rank": 286,
+   "prevRank": 285,
+   "rankDelta": -1,
+   "value": 15,
+   "prevValue": 15,
+   "weeklyDelta": 0,
+   "lastAsked": "2025-07-17",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 6,
+     "lastAsked": "2024-03-04"
+    },
+    {
+     "name": "腾讯",
+     "value": 4,
+     "lastAsked": "2024-08-23"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 3,
+     "lastAsked": "2025-07-17"
+    },
+    {
+     "name": "百度",
+     "value": 1,
+     "lastAsked": "2023-07-26"
+    },
+    {
+     "name": "美团",
+     "value": 1,
+     "lastAsked": "2022-04-14"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "136": {
+   "rank": 119,
+   "prevRank": 119,
+   "rankDelta": 0,
+   "value": 53,
+   "prevValue": 53,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-04-22",
+   "companies": [
+    {
+     "name": "虾皮",
+     "value": 6,
+     "lastAsked": "2021-09-06"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "138": {
+   "rank": 108,
+   "prevRank": 107,
+   "rankDelta": -1,
+   "value": 59,
+   "prevValue": 59,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-07",
+   "companies": [
+    {
+     "name": "微软",
+     "value": 7,
+     "lastAsked": "2025-07-10"
+    },
+    {
+     "name": "虾皮",
+     "value": 4,
+     "lastAsked": "2024-09-08"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "139": {
+   "rank": 92,
+   "prevRank": 92,
+   "rankDelta": 0,
+   "value": 72,
+   "prevValue": 72,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-15",
+   "companies": [
+    {
+     "name": "百度",
+     "value": 7,
+     "lastAsked": "2026-10-15"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "141": {
+   "rank": 26,
+   "prevRank": 26,
+   "rankDelta": 0,
+   "value": 259,
+   "prevValue": 259,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-28",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 84,
+     "lastAsked": "2026-09-28"
+    },
+    {
+     "name": "美团",
+     "value": 52,
+     "lastAsked": "2024-12-13"
+    },
+    {
+     "name": "百度",
+     "value": 25,
+     "lastAsked": "2026-09-09"
+    },
+    {
+     "name": "腾讯",
+     "value": 24,
+     "lastAsked": "2026-09-11"
+    },
+    {
+     "name": "快手",
+     "value": 16,
+     "lastAsked": "2024-08-19"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 15,
+     "lastAsked": "2026-05-18"
+    },
+    {
+     "name": "虾皮",
+     "value": 11,
+     "lastAsked": "2025-09-24"
+    },
+    {
+     "name": "微软",
+     "value": 8,
+     "lastAsked": "2022-09-22"
+    },
+    {
+     "name": "滴滴",
+     "value": 6,
+     "lastAsked": "2025-10-14"
+    },
+    {
+     "name": "猿辅导",
+     "value": 5,
+     "lastAsked": "2024-09-01"
+    },
+    {
+     "name": "小米",
+     "value": 4,
+     "lastAsked": "2023-02-04"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2026-04-23"
+    },
+    {
+     "name": "京东",
+     "value": 2,
+     "lastAsked": "2024-12-09"
+    },
+    {
+     "name": "网易",
+     "value": 1,
+     "lastAsked": "2024-11-15"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "142": {
+   "rank": 38,
+   "prevRank": 38,
+   "rankDelta": 0,
+   "value": 173,
+   "prevValue": 171,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-11-19",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 50,
+     "lastAsked": "2026-11-19"
+    },
+    {
+     "name": "美团",
+     "value": 36,
+     "lastAsked": "2025-04-08"
+    },
+    {
+     "name": "快手",
+     "value": 16,
+     "lastAsked": "2026-05-07"
+    },
+    {
+     "name": "百度",
+     "value": 13,
+     "lastAsked": "2026-03-03"
+    },
+    {
+     "name": "京东",
+     "value": 10,
+     "lastAsked": "2025-04-21"
+    },
+    {
+     "name": "微软",
+     "value": 7,
+     "lastAsked": "2026-09-17"
+    },
+    {
+     "name": "虾皮",
+     "value": 5,
+     "lastAsked": "2024-03-01"
+    },
+    {
+     "name": "商汤",
+     "value": 3,
+     "lastAsked": "2022-05-08"
+    },
+    {
+     "name": "小米",
+     "value": 3,
+     "lastAsked": "2022-09-13"
+    },
+    {
+     "name": "旷视",
+     "value": 3,
+     "lastAsked": "2025-09-04"
+    },
+    {
+     "name": "猿辅导",
+     "value": 3,
+     "lastAsked": "2021-02-22"
+    },
+    {
+     "name": "网易",
+     "value": 3,
+     "lastAsked": "2022-04-07"
+    },
+    {
+     "name": "小红书",
+     "value": 2,
+     "lastAsked": "2026-10-23"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "143": {
+   "rank": 25,
+   "prevRank": 25,
+   "rankDelta": 0,
+   "value": 260,
+   "prevValue": 260,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-11-20",
+   "companies": [
+    {
+     "name": "美团",
+     "value": 100,
+     "lastAsked": "2026-09-18"
+    },
+    {
+     "name": "字节跳动",
+     "value": 91,
+     "lastAsked": "2026-05-14"
+    },
+    {
+     "name": "快手",
+     "value": 11,
+     "lastAsked": "2026-05-27"
+    },
+    {
+     "name": "小米",
+     "value": 8,
+     "lastAsked": "2025-09-26"
+    },
+    {
+     "name": "虾皮",
+     "value": 7,
+     "lastAsked": "2026-11-20"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 7,
+     "lastAsked": "2025-12-03"
+    },
+    {
+     "name": "bilibili",
+     "value": 6,
+     "lastAsked": "2025-12-12"
+    },
+    {
+     "name": "滴滴",
+     "value": 5,
+     "lastAsked": "2026-04-17"
+    },
+    {
+     "name": "猿辅导",
+     "value": 5,
+     "lastAsked": "2025-04-12"
+    },
+    {
+     "name": "拼多多",
+     "value": 4,
+     "lastAsked": "2026-11-04"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2025-07-24"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "144": {
+   "rank": 84,
+   "prevRank": 84,
+   "rankDelta": 0,
+   "value": 84,
+   "prevValue": 84,
+   "weeklyDelta": 0,
+   "lastAsked": "2025-04-18",
+   "companies": [
+    {
+     "name": "美团",
+     "value": 17,
+     "lastAsked": "2023-04-18"
+    },
+    {
+     "name": "快手",
+     "value": 15,
+     "lastAsked": "2024-09-23"
+    },
+    {
+     "name": "虾皮",
+     "value": 6,
+     "lastAsked": "2022-03-11"
+    },
+    {
+     "name": "滴滴",
+     "value": 3,
+     "lastAsked": "2021-11-03"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "146": {
+   "rank": 2,
+   "prevRank": 2,
+   "rankDelta": 0,
+   "value": 973,
+   "prevValue": 969,
+   "weeklyDelta": 4,
+   "lastAsked": "2026-12-04",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 370,
+     "lastAsked": "2026-11-23"
+    },
+    {
+     "name": "腾讯",
+     "value": 194,
+     "lastAsked": "2026-10-20"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 99,
+     "lastAsked": "2026-09-18"
+    },
+    {
+     "name": "快手",
+     "value": 63,
+     "lastAsked": "2026-11-18"
+    },
+    {
+     "name": "美团",
+     "value": 47,
+     "lastAsked": "2026-04-13"
+    },
+    {
+     "name": "虾皮",
+     "value": 37,
+     "lastAsked": "2026-10-23"
+    },
+    {
+     "name": "百度",
+     "value": 34,
+     "lastAsked": "2026-11-04"
+    },
+    {
+     "name": "微软",
+     "value": 22,
+     "lastAsked": "2026-08-25"
+    },
+    {
+     "name": "拼多多",
+     "value": 21,
+     "lastAsked": "2026-08-11"
+    },
+    {
+     "name": "滴滴",
+     "value": 18,
+     "lastAsked": "2026-07-17"
+    },
+    {
+     "name": "小红书",
+     "value": 14,
+     "lastAsked": "2026-12-04"
+    },
+    {
+     "name": "京东",
+     "value": 10,
+     "lastAsked": "2025-08-28"
+    },
+    {
+     "name": "猿辅导",
+     "value": 8,
+     "lastAsked": "2022-04-23"
+    },
+    {
+     "name": "网易",
+     "value": 8,
+     "lastAsked": "2025-09-23"
+    },
+    {
+     "name": "亚马逊",
+     "value": 6,
+     "lastAsked": "2026-01-07"
+    },
+    {
+     "name": "华为",
+     "value": 6,
+     "lastAsked": "2025-05-09"
+    },
+    {
+     "name": "bilibili",
+     "value": 5,
+     "lastAsked": "2026-05-08"
+    },
+    {
+     "name": "小米",
+     "value": 3,
+     "lastAsked": "2025-05-28"
+    },
+    {
+     "name": "旷视",
+     "value": 3,
+     "lastAsked": "2023-08-03"
+    },
+    {
+     "name": "图森",
+     "value": 2,
+     "lastAsked": "2023-05-16"
+    },
+    {
+     "name": "携程",
+     "value": 2,
+     "lastAsked": "2022-11-15"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2023-04-18"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": true
+  },
+  "148": {
+   "rank": 46,
+   "prevRank": 46,
+   "rankDelta": 0,
+   "value": 149,
+   "prevValue": 149,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-28",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 70,
+     "lastAsked": "2026-09-28"
+    },
+    {
+     "name": "百度",
+     "value": 13,
+     "lastAsked": "2026-09-07"
+    },
+    {
+     "name": "快手",
+     "value": 10,
+     "lastAsked": "2024-04-08"
+    },
+    {
+     "name": "猿辅导",
+     "value": 10,
+     "lastAsked": "2021-08-13"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 6,
+     "lastAsked": "2025-05-07"
+    },
+    {
+     "name": "虾皮",
+     "value": 5,
+     "lastAsked": "2026-01-27"
+    },
+    {
+     "name": "拼多多",
+     "value": 3,
+     "lastAsked": "2024-04-22"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2024-09-04"
+    },
+    {
+     "name": "滴滴",
+     "value": 2,
+     "lastAsked": "2026-02-27"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2026-03-11"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2022-01-20"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-01-20"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2022-08-03"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "151": {
+   "rank": 59,
+   "prevRank": 59,
+   "rankDelta": 0,
+   "value": 107,
+   "prevValue": 107,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-07",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 17,
+     "lastAsked": "2026-04-15"
+    },
+    {
+     "name": "美团",
+     "value": 13,
+     "lastAsked": "2025-03-19"
+    },
+    {
+     "name": "微软",
+     "value": 11,
+     "lastAsked": "2023-02-09"
+    },
+    {
+     "name": "快手",
+     "value": 8,
+     "lastAsked": "2025-06-10"
+    },
+    {
+     "name": "百度",
+     "value": 6,
+     "lastAsked": "2026-04-02"
+    },
+    {
+     "name": "虾皮",
+     "value": 6,
+     "lastAsked": "2025-06-01"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 6,
+     "lastAsked": "2024-03-11"
+    },
+    {
+     "name": "滴滴",
+     "value": 4,
+     "lastAsked": "2026-07-22"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "152": {
+   "rank": 71,
+   "prevRank": 72,
+   "rankDelta": 1,
+   "value": 92,
+   "prevValue": 91,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-12-25",
+   "companies": [
+    {
+     "name": "虾皮",
+     "value": 11,
+     "lastAsked": "2026-12-25"
+    },
+    {
+     "name": "微软",
+     "value": 6,
+     "lastAsked": "2022-05-24"
+    },
+    {
+     "name": "百度",
+     "value": 6,
+     "lastAsked": "2026-08-25"
+    },
+    {
+     "name": "小米",
+     "value": 4,
+     "lastAsked": "2026-02-02"
+    },
+    {
+     "name": "商汤",
+     "value": 3,
+     "lastAsked": "2023-07-21"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2026-03-12"
+    },
+    {
+     "name": "小红书",
+     "value": 2,
+     "lastAsked": "2026-03-05"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "153": {
+   "rank": 107,
+   "prevRank": 106,
+   "rankDelta": -1,
+   "value": 59,
+   "prevValue": 59,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-19",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 22,
+     "lastAsked": "2026-10-19"
+    },
+    {
+     "name": "猿辅导",
+     "value": 3,
+     "lastAsked": "2021-08-13"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "155": {
+   "rank": 64,
+   "prevRank": 64,
+   "rankDelta": 0,
+   "value": 99,
+   "prevValue": 99,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-04-14",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 14,
+     "lastAsked": "2025-02-26"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 10,
+     "lastAsked": "2026-01-08"
+    },
+    {
+     "name": "快手",
+     "value": 8,
+     "lastAsked": "2024-05-06"
+    },
+    {
+     "name": "虾皮",
+     "value": 4,
+     "lastAsked": "2024-05-31"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "160": {
+   "rank": 32,
+   "prevRank": 31,
+   "rankDelta": -1,
+   "value": 203,
+   "prevValue": 203,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-18",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 116,
+     "lastAsked": "2026-09-18"
+    },
+    {
+     "name": "腾讯",
+     "value": 18,
+     "lastAsked": "2026-04-10"
+    },
+    {
+     "name": "虾皮",
+     "value": 13,
+     "lastAsked": "2021-08-21"
+    },
+    {
+     "name": "快手",
+     "value": 12,
+     "lastAsked": "2023-09-24"
+    },
+    {
+     "name": "百度",
+     "value": 12,
+     "lastAsked": "2025-11-04"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 7,
+     "lastAsked": "2025-04-23"
+    },
+    {
+     "name": "滴滴",
+     "value": 4,
+     "lastAsked": "2026-06-30"
+    },
+    {
+     "name": "猿辅导",
+     "value": 3,
+     "lastAsked": "2025-09-13"
+    },
+    {
+     "name": "携程",
+     "value": 2,
+     "lastAsked": "2022-04-02"
+    },
+    {
+     "name": "网易",
+     "value": 1,
+     "lastAsked": "2024-01-22"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "162": {
+   "rank": 86,
+   "prevRank": 86,
+   "rankDelta": 0,
+   "value": 80,
+   "prevValue": 80,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-04-19",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 49,
+     "lastAsked": "2026-04-19"
+    },
+    {
+     "name": "京东",
+     "value": 3,
+     "lastAsked": "2024-04-29"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2025-10-21"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2021-07-09"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "165": {
+   "rank": 39,
+   "prevRank": 39,
+   "rankDelta": 0,
+   "value": 167,
+   "prevValue": 167,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-06",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 71,
+     "lastAsked": "2026-04-23"
+    },
+    {
+     "name": "腾讯",
+     "value": 23,
+     "lastAsked": "2026-06-02"
+    },
+    {
+     "name": "美团",
+     "value": 21,
+     "lastAsked": "2026-03-31"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 14,
+     "lastAsked": "2025-07-14"
+    },
+    {
+     "name": "快手",
+     "value": 13,
+     "lastAsked": "2026-08-18"
+    },
+    {
+     "name": "百度",
+     "value": 7,
+     "lastAsked": "2026-06-17"
+    },
+    {
+     "name": "拼多多",
+     "value": 4,
+     "lastAsked": "2026-05-31"
+    },
+    {
+     "name": "猿辅导",
+     "value": 3,
+     "lastAsked": "2026-02-04"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2026-09-06"
+    },
+    {
+     "name": "京东",
+     "value": 2,
+     "lastAsked": "2025-06-13"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2025-09-10"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "169": {
+   "rank": 100,
+   "prevRank": 100,
+   "rankDelta": 0,
+   "value": 68,
+   "prevValue": 68,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-03-19",
+   "companies": [
+    {
+     "name": "阿里巴巴",
+     "value": 8,
+     "lastAsked": "2026-03-19"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2022-03-25"
+    },
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2022-05-07"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "179": {
+   "rank": 78,
+   "prevRank": 78,
+   "rankDelta": 0,
+   "value": 85,
+   "prevValue": 85,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-24",
+   "companies": [
+    {
+     "name": "阿里巴巴",
+     "value": 14,
+     "lastAsked": "2026-04-20"
+    },
+    {
+     "name": "虾皮",
+     "value": 6,
+     "lastAsked": "2021-09-12"
+    },
+    {
+     "name": "百度",
+     "value": 5,
+     "lastAsked": "2026-08-05"
+    },
+    {
+     "name": "猿辅导",
+     "value": 3,
+     "lastAsked": "2020-09-04"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2022-05-06"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "189": {
+   "rank": 167,
+   "prevRank": 167,
+   "rankDelta": 0,
+   "value": 34,
+   "prevValue": 34,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-05-16",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 13,
+     "lastAsked": "2026-05-16"
+    },
+    {
+     "name": "快手",
+     "value": 5,
+     "lastAsked": "2025-12-23"
+    },
+    {
+     "name": "腾讯",
+     "value": 5,
+     "lastAsked": "2021-04-26"
+    },
+    {
+     "name": "微软",
+     "value": 4,
+     "lastAsked": "2022-03-23"
+    },
+    {
+     "name": "猿辅导",
+     "value": 3,
+     "lastAsked": "2020-07-08"
+    },
+    {
+     "name": "小米",
+     "value": 1,
+     "lastAsked": "2022-09-30"
+    },
+    {
+     "name": "滴滴",
+     "value": 1,
+     "lastAsked": "2024-08-02"
+    },
+    {
+     "name": "美团",
+     "value": 1,
+     "lastAsked": "2021-09-16"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 1,
+     "lastAsked": "2022-03-07"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "198": {
+   "rank": 89,
+   "prevRank": 89,
+   "rankDelta": 0,
+   "value": 77,
+   "prevValue": 77,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-17",
+   "companies": [
+    {
+     "name": "华为",
+     "value": 4,
+     "lastAsked": "2025-03-25"
+    },
+    {
+     "name": "拼多多",
+     "value": 3,
+     "lastAsked": "2025-10-29"
+    },
+    {
+     "name": "京东",
+     "value": 2,
+     "lastAsked": "2021-09-19"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2026-07-16"
+    },
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2025-04-17"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2023-03-08"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "199": {
+   "rank": 41,
+   "prevRank": 40,
+   "rankDelta": -1,
+   "value": 161,
+   "prevValue": 161,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-05-28",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 90,
+     "lastAsked": "2026-05-08"
+    },
+    {
+     "name": "百度",
+     "value": 15,
+     "lastAsked": "2026-01-13"
+    },
+    {
+     "name": "快手",
+     "value": 13,
+     "lastAsked": "2026-04-07"
+    },
+    {
+     "name": "虾皮",
+     "value": 4,
+     "lastAsked": "2026-05-28"
+    },
+    {
+     "name": "滴滴",
+     "value": 3,
+     "lastAsked": "2023-10-20"
+    },
+    {
+     "name": "猿辅导",
+     "value": 3,
+     "lastAsked": "2020-09-19"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2025-02-27"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2021-11-24"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "200": {
+   "rank": 10,
+   "prevRank": 10,
+   "rankDelta": 0,
+   "value": 339,
+   "prevValue": 337,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-11-20",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 194,
+     "lastAsked": "2026-11-20"
+    },
+    {
+     "name": "快手",
+     "value": 18,
+     "lastAsked": "2026-10-29"
+    },
+    {
+     "name": "百度",
+     "value": 17,
+     "lastAsked": "2026-03-20"
+    },
+    {
+     "name": "腾讯",
+     "value": 15,
+     "lastAsked": "2026-03-25"
+    },
+    {
+     "name": "华为",
+     "value": 13,
+     "lastAsked": "2026-11-16"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 13,
+     "lastAsked": "2026-04-27"
+    },
+    {
+     "name": "猿辅导",
+     "value": 12,
+     "lastAsked": "2025-09-08"
+    },
+    {
+     "name": "微软",
+     "value": 10,
+     "lastAsked": "2025-12-22"
+    },
+    {
+     "name": "滴滴",
+     "value": 10,
+     "lastAsked": "2025-09-04"
+    },
+    {
+     "name": "虾皮",
+     "value": 7,
+     "lastAsked": "2026-10-23"
+    },
+    {
+     "name": "拼多多",
+     "value": 5,
+     "lastAsked": "2026-04-27"
+    },
+    {
+     "name": "bilibili",
+     "value": 3,
+     "lastAsked": "2024-09-10"
+    },
+    {
+     "name": "小米",
+     "value": 3,
+     "lastAsked": "2026-08-27"
+    },
+    {
+     "name": "小红书",
+     "value": 3,
+     "lastAsked": "2026-05-26"
+    },
+    {
+     "name": "亚马逊",
+     "value": 2,
+     "lastAsked": "2022-06-27"
+    },
+    {
+     "name": "商汤",
+     "value": 2,
+     "lastAsked": "2026-03-01"
+    },
+    {
+     "name": "图森",
+     "value": 1,
+     "lastAsked": "2021-07-17"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2021-07-20"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "206": {
+   "rank": 3,
+   "prevRank": 3,
+   "rankDelta": 0,
+   "value": 766,
+   "prevValue": 762,
+   "weeklyDelta": 4,
+   "lastAsked": "2026-12-18",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 246,
+     "lastAsked": "2026-12-18"
+    },
+    {
+     "name": "腾讯",
+     "value": 109,
+     "lastAsked": "2026-03-20"
+    },
+    {
+     "name": "美团",
+     "value": 104,
+     "lastAsked": "2026-10-12"
+    },
+    {
+     "name": "百度",
+     "value": 75,
+     "lastAsked": "2026-09-16"
+    },
+    {
+     "name": "快手",
+     "value": 54,
+     "lastAsked": "2026-05-26"
+    },
+    {
+     "name": "滴滴",
+     "value": 34,
+     "lastAsked": "2026-04-17"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 31,
+     "lastAsked": "2026-11-23"
+    },
+    {
+     "name": "微软",
+     "value": 25,
+     "lastAsked": "2026-04-21"
+    },
+    {
+     "name": "虾皮",
+     "value": 21,
+     "lastAsked": "2026-10-24"
+    },
+    {
+     "name": "小米",
+     "value": 17,
+     "lastAsked": "2024-12-09"
+    },
+    {
+     "name": "京东",
+     "value": 12,
+     "lastAsked": "2026-12-03"
+    },
+    {
+     "name": "拼多多",
+     "value": 12,
+     "lastAsked": "2026-09-01"
+    },
+    {
+     "name": "猿辅导",
+     "value": 7,
+     "lastAsked": "2022-04-02"
+    },
+    {
+     "name": "bilibili",
+     "value": 5,
+     "lastAsked": "2025-09-04"
+    },
+    {
+     "name": "小红书",
+     "value": 4,
+     "lastAsked": "2026-09-18"
+    },
+    {
+     "name": "网易",
+     "value": 4,
+     "lastAsked": "2026-04-09"
+    },
+    {
+     "name": "携程",
+     "value": 3,
+     "lastAsked": "2025-05-14"
+    },
+    {
+     "name": "亚马逊",
+     "value": 2,
+     "lastAsked": "2025-09-04"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": true
+  },
+  "207": {
+   "rank": 94,
+   "prevRank": 96,
+   "rankDelta": 2,
+   "value": 71,
+   "prevValue": 69,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-12-14",
+   "companies": [
+    {
+     "name": "微软",
+     "value": 14,
+     "lastAsked": "2022-03-17"
+    },
+    {
+     "name": "华为",
+     "value": 4,
+     "lastAsked": "2024-10-16"
+    },
+    {
+     "name": "小红书",
+     "value": 2,
+     "lastAsked": "2026-01-27"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2021-09-22"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2022-04-15"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "208": {
+   "rank": 140,
+   "prevRank": 138,
+   "rankDelta": -2,
+   "value": 43,
+   "prevValue": 43,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-12",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 18,
+     "lastAsked": "2026-10-12"
+    },
+    {
+     "name": "腾讯",
+     "value": 7,
+     "lastAsked": "2026-04-29"
+    },
+    {
+     "name": "微软",
+     "value": 4,
+     "lastAsked": "2022-04-22"
+    },
+    {
+     "name": "百度",
+     "value": 4,
+     "lastAsked": "2026-07-23"
+    },
+    {
+     "name": "快手",
+     "value": 2,
+     "lastAsked": "2021-07-19"
+    },
+    {
+     "name": "拼多多",
+     "value": 2,
+     "lastAsked": "2024-09-19"
+    },
+    {
+     "name": "虾皮",
+     "value": 2,
+     "lastAsked": "2026-01-20"
+    },
+    {
+     "name": "华为",
+     "value": 1,
+     "lastAsked": "2024-10-11"
+    },
+    {
+     "name": "猿辅导",
+     "value": 1,
+     "lastAsked": "2020-07-08"
+    },
+    {
+     "name": "美团",
+     "value": 1,
+     "lastAsked": "2021-04-17"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 1,
+     "lastAsked": "2021-04-25"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "209": {
+   "rank": 90,
+   "prevRank": 90,
+   "rankDelta": 0,
+   "value": 74,
+   "prevValue": 74,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-07-24",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 51,
+     "lastAsked": "2026-07-24"
+    },
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2025-06-05"
+    },
+    {
+     "name": "bilibili",
+     "value": 1,
+     "lastAsked": "2024-07-26"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-05-27"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "215": {
+   "rank": 4,
+   "prevRank": 4,
+   "rankDelta": 0,
+   "value": 610,
+   "prevValue": 608,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-12-25",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 206,
+     "lastAsked": "2026-10-26"
+    },
+    {
+     "name": "美团",
+     "value": 103,
+     "lastAsked": "2026-09-17"
+    },
+    {
+     "name": "腾讯",
+     "value": 62,
+     "lastAsked": "2026-07-09"
+    },
+    {
+     "name": "百度",
+     "value": 46,
+     "lastAsked": "2026-09-07"
+    },
+    {
+     "name": "快手",
+     "value": 34,
+     "lastAsked": "2026-05-10"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 34,
+     "lastAsked": "2026-04-28"
+    },
+    {
+     "name": "微软",
+     "value": 31,
+     "lastAsked": "2026-11-25"
+    },
+    {
+     "name": "拼多多",
+     "value": 16,
+     "lastAsked": "2026-06-23"
+    },
+    {
+     "name": "猿辅导",
+     "value": 15,
+     "lastAsked": "2022-12-26"
+    },
+    {
+     "name": "虾皮",
+     "value": 13,
+     "lastAsked": "2026-11-02"
+    },
+    {
+     "name": "滴滴",
+     "value": 11,
+     "lastAsked": "2026-09-15"
+    },
+    {
+     "name": "小米",
+     "value": 9,
+     "lastAsked": "2025-03-26"
+    },
+    {
+     "name": "京东",
+     "value": 7,
+     "lastAsked": "2023-09-15"
+    },
+    {
+     "name": "小红书",
+     "value": 6,
+     "lastAsked": "2026-12-25"
+    },
+    {
+     "name": "网易",
+     "value": 5,
+     "lastAsked": "2022-04-07"
+    },
+    {
+     "name": "bilibili",
+     "value": 4,
+     "lastAsked": "2026-03-17"
+    },
+    {
+     "name": "亚马逊",
+     "value": 2,
+     "lastAsked": "2025-03-21"
+    },
+    {
+     "name": "商汤",
+     "value": 2,
+     "lastAsked": "2022-01-12"
+    },
+    {
+     "name": "图森",
+     "value": 1,
+     "lastAsked": "2023-03-17"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2026-05-28"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2022-04-06"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "221": {
+   "rank": 75,
+   "prevRank": 75,
+   "rankDelta": 0,
+   "value": 89,
+   "prevValue": 89,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-11-06",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 72,
+     "lastAsked": "2026-11-06"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2025-05-23"
+    },
+    {
+     "name": "bilibili",
+     "value": 1,
+     "lastAsked": "2025-08-28"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "226": {
+   "rank": 99,
+   "prevRank": 99,
+   "rankDelta": 0,
+   "value": 68,
+   "prevValue": 68,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-03-30",
+   "companies": [
+    {
+     "name": "虾皮",
+     "value": 7,
+     "lastAsked": "2025-09-09"
+    },
+    {
+     "name": "拼多多",
+     "value": 4,
+     "lastAsked": "2025-06-29"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "227": {
+   "rank": 96,
+   "prevRank": 96,
+   "rankDelta": 0,
+   "value": 70,
+   "prevValue": 70,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-11-11",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 18,
+     "lastAsked": "2026-03-30"
+    },
+    {
+     "name": "华为",
+     "value": 12,
+     "lastAsked": "2025-05-15"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2025-05-21"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "230": {
+   "rank": 171,
+   "prevRank": 171,
+   "rankDelta": 0,
+   "value": 33,
+   "prevValue": 33,
+   "weeklyDelta": 0,
+   "lastAsked": "2024-04-10",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 23,
+     "lastAsked": "2024-04-10"
+    },
+    {
+     "name": "美团",
+     "value": 3,
+     "lastAsked": "2022-05-14"
+    },
+    {
+     "name": "快手",
+     "value": 2,
+     "lastAsked": "2021-03-30"
+    },
+    {
+     "name": "微软",
+     "value": 1,
+     "lastAsked": "2022-04-11"
+    },
+    {
+     "name": "猿辅导",
+     "value": 1,
+     "lastAsked": "2021-08-14"
+    },
+    {
+     "name": "百度",
+     "value": 1,
+     "lastAsked": "2023-08-30"
+    },
+    {
+     "name": "腾讯",
+     "value": 1,
+     "lastAsked": "2021-04-21"
+    },
+    {
+     "name": "虾皮",
+     "value": 1,
+     "lastAsked": "2021-04-12"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "232": {
+   "rank": 48,
+   "prevRank": 48,
+   "rankDelta": 0,
+   "value": 143,
+   "prevValue": 143,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-03-09",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 52,
+     "lastAsked": "2026-03-02"
+    },
+    {
+     "name": "美团",
+     "value": 24,
+     "lastAsked": "2024-09-16"
+    },
+    {
+     "name": "虾皮",
+     "value": 18,
+     "lastAsked": "2026-03-09"
+    },
+    {
+     "name": "百度",
+     "value": 8,
+     "lastAsked": "2025-09-11"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 7,
+     "lastAsked": "2023-07-10"
+    },
+    {
+     "name": "小米",
+     "value": 5,
+     "lastAsked": "2025-08-28"
+    },
+    {
+     "name": "小红书",
+     "value": 2,
+     "lastAsked": "2025-11-03"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2022-07-14"
+    },
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2025-03-24"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "234": {
+   "rank": 76,
+   "prevRank": 76,
+   "rankDelta": 0,
+   "value": 88,
+   "prevValue": 88,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-23",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 32,
+     "lastAsked": "2026-03-28"
+    },
+    {
+     "name": "猿辅导",
+     "value": 4,
+     "lastAsked": "2024-09-20"
+    },
+    {
+     "name": "滴滴",
+     "value": 2,
+     "lastAsked": "2026-01-26"
+    },
+    {
+     "name": "图森",
+     "value": 1,
+     "lastAsked": "2021-10-08"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "236": {
+   "rank": 22,
+   "prevRank": 20,
+   "rankDelta": -2,
+   "value": 273,
+   "prevValue": 272,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-11-22",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 134,
+     "lastAsked": "2026-10-15"
+    },
+    {
+     "name": "快手",
+     "value": 23,
+     "lastAsked": "2026-11-22"
+    },
+    {
+     "name": "微软",
+     "value": 21,
+     "lastAsked": "2022-12-23"
+    },
+    {
+     "name": "美团",
+     "value": 20,
+     "lastAsked": "2025-10-12"
+    },
+    {
+     "name": "腾讯",
+     "value": 17,
+     "lastAsked": "2025-05-13"
+    },
+    {
+     "name": "百度",
+     "value": 13,
+     "lastAsked": "2026-04-23"
+    },
+    {
+     "name": "猿辅导",
+     "value": 8,
+     "lastAsked": "2025-07-24"
+    },
+    {
+     "name": "虾皮",
+     "value": 8,
+     "lastAsked": "2026-07-06"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 7,
+     "lastAsked": "2024-10-15"
+    },
+    {
+     "name": "滴滴",
+     "value": 6,
+     "lastAsked": "2024-05-24"
+    },
+    {
+     "name": "小红书",
+     "value": 4,
+     "lastAsked": "2026-10-17"
+    },
+    {
+     "name": "亚马逊",
+     "value": 3,
+     "lastAsked": "2024-03-15"
+    },
+    {
+     "name": "小米",
+     "value": 3,
+     "lastAsked": "2025-09-02"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2023-04-12"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "238": {
+   "rank": 282,
+   "prevRank": 281,
+   "rankDelta": -1,
+   "value": 15,
+   "prevValue": 15,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-03-31",
+   "companies": [
+    {
+     "name": "京东",
+     "value": 1,
+     "lastAsked": "2026-03-31"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2025-07-25"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "239": {
+   "rank": 40,
+   "prevRank": 41,
+   "rankDelta": 1,
+   "value": 162,
+   "prevValue": 160,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-12-11",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 26,
+     "lastAsked": "2026-10-21"
+    },
+    {
+     "name": "美团",
+     "value": 17,
+     "lastAsked": "2026-04-09"
+    },
+    {
+     "name": "虾皮",
+     "value": 12,
+     "lastAsked": "2026-10-29"
+    },
+    {
+     "name": "快手",
+     "value": 11,
+     "lastAsked": "2026-06-18"
+    },
+    {
+     "name": "微软",
+     "value": 6,
+     "lastAsked": "2022-05-20"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 6,
+     "lastAsked": "2025-02-20"
+    },
+    {
+     "name": "华为",
+     "value": 5,
+     "lastAsked": "2026-04-17"
+    },
+    {
+     "name": "拼多多",
+     "value": 5,
+     "lastAsked": "2026-04-03"
+    },
+    {
+     "name": "猿辅导",
+     "value": 5,
+     "lastAsked": "2022-11-15"
+    },
+    {
+     "name": "小红书",
+     "value": 4,
+     "lastAsked": "2026-12-11"
+    },
+    {
+     "name": "滴滴",
+     "value": 3,
+     "lastAsked": "2025-03-28"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2025-08-28"
+    },
+    {
+     "name": "京东",
+     "value": 2,
+     "lastAsked": "2026-03-06"
+    },
+    {
+     "name": "商汤",
+     "value": 2,
+     "lastAsked": "2024-06-06"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2024-11-26"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2022-09-15"
+    },
+    {
+     "name": "图森",
+     "value": 1,
+     "lastAsked": "2021-08-29"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2024-09-02"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2021-11-23"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "240": {
+   "rank": 81,
+   "prevRank": 80,
+   "rankDelta": -1,
+   "value": 85,
+   "prevValue": 85,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-07-21",
+   "companies": [
+    {
+     "name": "微软",
+     "value": 7,
+     "lastAsked": "2022-04-09"
+    },
+    {
+     "name": "京东",
+     "value": 2,
+     "lastAsked": "2025-05-14"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-07-21"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "279": {
+   "rank": 204,
+   "prevRank": 204,
+   "rankDelta": 0,
+   "value": 24,
+   "prevValue": 24,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-03-20",
+   "companies": [
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2021-12-06"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "283": {
+   "rank": 98,
+   "prevRank": 98,
+   "rankDelta": 0,
+   "value": 68,
+   "prevValue": 68,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-09",
+   "companies": [
+    {
+     "name": "百度",
+     "value": 7,
+     "lastAsked": "2026-09-09"
+    },
+    {
+     "name": "虾皮",
+     "value": 5,
+     "lastAsked": "2025-10-29"
+    },
+    {
+     "name": "滴滴",
+     "value": 4,
+     "lastAsked": "2025-07-12"
+    },
+    {
+     "name": "小米",
+     "value": 2,
+     "lastAsked": "2022-05-06"
+    },
+    {
+     "name": "bilibili",
+     "value": 1,
+     "lastAsked": "2025-07-14"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2022-07-29"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "287": {
+   "rank": 151,
+   "prevRank": 150,
+   "rankDelta": -1,
+   "value": 39,
+   "prevValue": 39,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-30",
+   "companies": [
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2025-01-08"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "295": {
+   "rank": 154,
+   "prevRank": 154,
+   "rankDelta": 0,
+   "value": 38,
+   "prevValue": 38,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-27",
+   "companies": [
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2024-01-18"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "300": {
+   "rank": 19,
+   "prevRank": 19,
+   "rankDelta": 0,
+   "value": 278,
+   "prevValue": 276,
+   "weeklyDelta": 2,
+   "lastAsked": "2026-12-10",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 109,
+     "lastAsked": "2026-09-16"
+    },
+    {
+     "name": "腾讯",
+     "value": 51,
+     "lastAsked": "2026-10-29"
+    },
+    {
+     "name": "快手",
+     "value": 31,
+     "lastAsked": "2026-11-12"
+    },
+    {
+     "name": "美团",
+     "value": 18,
+     "lastAsked": "2026-03-21"
+    },
+    {
+     "name": "百度",
+     "value": 15,
+     "lastAsked": "2026-08-22"
+    },
+    {
+     "name": "滴滴",
+     "value": 9,
+     "lastAsked": "2026-07-26"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 9,
+     "lastAsked": "2026-12-10"
+    },
+    {
+     "name": "华为",
+     "value": 5,
+     "lastAsked": "2025-10-14"
+    },
+    {
+     "name": "拼多多",
+     "value": 5,
+     "lastAsked": "2026-08-09"
+    },
+    {
+     "name": "bilibili",
+     "value": 4,
+     "lastAsked": "2025-05-22"
+    },
+    {
+     "name": "图森",
+     "value": 4,
+     "lastAsked": "2025-05-17"
+    },
+    {
+     "name": "商汤",
+     "value": 3,
+     "lastAsked": "2024-09-19"
+    },
+    {
+     "name": "小红书",
+     "value": 3,
+     "lastAsked": "2026-02-03"
+    },
+    {
+     "name": "携程",
+     "value": 2,
+     "lastAsked": "2025-05-13"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "322": {
+   "rank": 51,
+   "prevRank": 50,
+   "rankDelta": -1,
+   "value": 136,
+   "prevValue": 136,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-11-02",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 60,
+     "lastAsked": "2026-11-02"
+    },
+    {
+     "name": "腾讯",
+     "value": 23,
+     "lastAsked": "2025-06-27"
+    },
+    {
+     "name": "华为",
+     "value": 7,
+     "lastAsked": "2025-09-24"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 6,
+     "lastAsked": "2026-03-13"
+    },
+    {
+     "name": "拼多多",
+     "value": 4,
+     "lastAsked": "2026-10-09"
+    },
+    {
+     "name": "滴滴",
+     "value": 4,
+     "lastAsked": "2026-02-03"
+    },
+    {
+     "name": "亚马逊",
+     "value": 2,
+     "lastAsked": "2022-06-27"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2026-09-26"
+    },
+    {
+     "name": "bilibili",
+     "value": 1,
+     "lastAsked": "2025-06-29"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2021-08-16"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "347": {
+   "rank": 131,
+   "prevRank": 131,
+   "rankDelta": 0,
+   "value": 47,
+   "prevValue": 47,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-23",
+   "companies": [
+    {
+     "name": "阿里巴巴",
+     "value": 5,
+     "lastAsked": "2026-09-02"
+    },
+    {
+     "name": "京东",
+     "value": 3,
+     "lastAsked": "2025-03-26"
+    },
+    {
+     "name": "小红书",
+     "value": 2,
+     "lastAsked": "2026-03-26"
+    },
+    {
+     "name": "旷视",
+     "value": 1,
+     "lastAsked": "2023-05-03"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "394": {
+   "rank": 61,
+   "prevRank": 61,
+   "rankDelta": 0,
+   "value": 103,
+   "prevValue": 103,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-11-03",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 58,
+     "lastAsked": "2026-08-20"
+    },
+    {
+     "name": "华为",
+     "value": 7,
+     "lastAsked": "2024-07-02"
+    },
+    {
+     "name": "拼多多",
+     "value": 5,
+     "lastAsked": "2025-07-17"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 5,
+     "lastAsked": "2026-06-01"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-03-18"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "415": {
+   "rank": 28,
+   "prevRank": 28,
+   "rankDelta": 0,
+   "value": 246,
+   "prevValue": 246,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-24",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 86,
+     "lastAsked": "2026-09-02"
+    },
+    {
+     "name": "腾讯",
+     "value": 46,
+     "lastAsked": "2026-04-15"
+    },
+    {
+     "name": "美团",
+     "value": 41,
+     "lastAsked": "2026-04-03"
+    },
+    {
+     "name": "快手",
+     "value": 19,
+     "lastAsked": "2026-03-23"
+    },
+    {
+     "name": "虾皮",
+     "value": 10,
+     "lastAsked": "2026-09-07"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 10,
+     "lastAsked": "2025-08-26"
+    },
+    {
+     "name": "滴滴",
+     "value": 8,
+     "lastAsked": "2026-09-24"
+    },
+    {
+     "name": "华为",
+     "value": 7,
+     "lastAsked": "2024-04-01"
+    },
+    {
+     "name": "微软",
+     "value": 6,
+     "lastAsked": "2022-04-21"
+    },
+    {
+     "name": "猿辅导",
+     "value": 4,
+     "lastAsked": "2023-09-29"
+    },
+    {
+     "name": "京东",
+     "value": 3,
+     "lastAsked": "2025-06-04"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2022-03-25"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "416": {
+   "rank": 176,
+   "prevRank": 176,
+   "rankDelta": 0,
+   "value": 31,
+   "prevValue": 31,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-07-14",
+   "companies": [
+    {
+     "name": "阿里巴巴",
+     "value": 6,
+     "lastAsked": "2026-02-05"
+    },
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2023-10-19"
+    },
+    {
+     "name": "拼多多",
+     "value": 3,
+     "lastAsked": "2025-09-03"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "437": {
+   "rank": 273,
+   "prevRank": 272,
+   "rankDelta": -1,
+   "value": 15,
+   "prevValue": 15,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-08",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 7,
+     "lastAsked": "2026-10-08"
+    },
+    {
+     "name": "微软",
+     "value": 2,
+     "lastAsked": "2022-05-24"
+    },
+    {
+     "name": "腾讯",
+     "value": 2,
+     "lastAsked": "2026-09-14"
+    },
+    {
+     "name": "快手",
+     "value": 1,
+     "lastAsked": "2021-03-21"
+    },
+    {
+     "name": "拼多多",
+     "value": 1,
+     "lastAsked": "2021-08-04"
+    },
+    {
+     "name": "猿辅导",
+     "value": 1,
+     "lastAsked": "2020-08-28"
+    },
+    {
+     "name": "网易",
+     "value": 1,
+     "lastAsked": "2021-04-10"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "438": {
+   "rank": 266,
+   "prevRank": 286,
+   "rankDelta": 20,
+   "value": 16,
+   "prevValue": 15,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-11-18",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 8,
+     "lastAsked": "2024-07-09"
+    },
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2023-05-05"
+    },
+    {
+     "name": "微软",
+     "value": 2,
+     "lastAsked": "2021-12-16"
+    },
+    {
+     "name": "百度",
+     "value": 2,
+     "lastAsked": "2025-04-23"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "470": {
+   "rank": 68,
+   "prevRank": 68,
+   "rankDelta": 0,
+   "value": 97,
+   "prevValue": 97,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-20",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 34,
+     "lastAsked": "2026-04-27"
+    },
+    {
+     "name": "京东",
+     "value": 1,
+     "lastAsked": "2026-04-28"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "543": {
+   "rank": 85,
+   "prevRank": 85,
+   "rankDelta": 0,
+   "value": 83,
+   "prevValue": 82,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-11-20",
+   "companies": [
+    {
+     "name": "阿里巴巴",
+     "value": 8,
+     "lastAsked": "2025-06-12"
+    },
+    {
+     "name": "微软",
+     "value": 7,
+     "lastAsked": "2022-01-27"
+    },
+    {
+     "name": "猿辅导",
+     "value": 6,
+     "lastAsked": "2021-08-14"
+    },
+    {
+     "name": "亚马逊",
+     "value": 2,
+     "lastAsked": "2022-06-27"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2024-10-10"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "560": {
+   "rank": 77,
+   "prevRank": 81,
+   "rankDelta": 4,
+   "value": 85,
+   "prevValue": 84,
+   "weeklyDelta": 1,
+   "lastAsked": "2026-12-07",
+   "companies": [
+    {
+     "name": "微软",
+     "value": 11,
+     "lastAsked": "2022-09-22"
+    },
+    {
+     "name": "滴滴",
+     "value": 5,
+     "lastAsked": "2026-07-21"
+    },
+    {
+     "name": "华为",
+     "value": 4,
+     "lastAsked": "2024-04-26"
+    },
+    {
+     "name": "网易",
+     "value": 2,
+     "lastAsked": "2022-05-28"
+    },
+    {
+     "name": "bilibili",
+     "value": 1,
+     "lastAsked": "2025-09-03"
+    },
+    {
+     "name": "亚马逊",
+     "value": 1,
+     "lastAsked": "2025-05-28"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "662": {
+   "rank": 82,
+   "prevRank": 82,
+   "rankDelta": 0,
+   "value": 84,
+   "prevValue": 84,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-07-18",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 54,
+     "lastAsked": "2026-07-18"
+    },
+    {
+     "name": "猿辅导",
+     "value": 6,
+     "lastAsked": "2021-03-30"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "695": {
+   "rank": 67,
+   "prevRank": 67,
+   "rankDelta": 0,
+   "value": 97,
+   "prevValue": 97,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-11-03",
+   "companies": [
+    {
+     "name": "猿辅导",
+     "value": 9,
+     "lastAsked": "2025-09-08"
+    },
+    {
+     "name": "拼多多",
+     "value": 4,
+     "lastAsked": "2024-11-17"
+    },
+    {
+     "name": "京东",
+     "value": 3,
+     "lastAsked": "2026-06-02"
+    },
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2026-11-03"
+    },
+    {
+     "name": "bilibili",
+     "value": 1,
+     "lastAsked": "2025-07-18"
+    },
+    {
+     "name": "网易",
+     "value": 1,
+     "lastAsked": "2025-02-17"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "704": {
+   "rank": 43,
+   "prevRank": 43,
+   "rankDelta": 0,
+   "value": 153,
+   "prevValue": 153,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-07-30",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 35,
+     "lastAsked": "2026-05-10"
+    },
+    {
+     "name": "美团",
+     "value": 33,
+     "lastAsked": "2026-03-25"
+    },
+    {
+     "name": "快手",
+     "value": 12,
+     "lastAsked": "2026-07-27"
+    },
+    {
+     "name": "虾皮",
+     "value": 12,
+     "lastAsked": "2026-04-09"
+    },
+    {
+     "name": "百度",
+     "value": 11,
+     "lastAsked": "2025-09-14"
+    },
+    {
+     "name": "滴滴",
+     "value": 4,
+     "lastAsked": "2025-07-29"
+    },
+    {
+     "name": "京东",
+     "value": 3,
+     "lastAsked": "2026-04-10"
+    },
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2025-03-24"
+    },
+    {
+     "name": "拼多多",
+     "value": 3,
+     "lastAsked": "2026-07-30"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-05-08"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "718": {
+   "rank": 95,
+   "prevRank": 95,
+   "rankDelta": 0,
+   "value": 71,
+   "prevValue": 71,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-09-18",
+   "companies": [
+    {
+     "name": "美团",
+     "value": 21,
+     "lastAsked": "2025-03-24"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "739": {
+   "rank": 101,
+   "prevRank": 101,
+   "rankDelta": 0,
+   "value": 65,
+   "prevValue": 65,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-11-12",
+   "companies": [
+    {
+     "name": "华为",
+     "value": 23,
+     "lastAsked": "2026-05-20"
+    },
+    {
+     "name": "bilibili",
+     "value": 2,
+     "lastAsked": "2025-06-23"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  },
+  "763": {
+   "rank": 218,
+   "prevRank": 218,
+   "rankDelta": 0,
+   "value": 22,
+   "prevValue": 22,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-01-13",
+   "companies": [
+    {
+     "name": "京东",
+     "value": 1,
+     "lastAsked": "2026-01-13"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "912": {
+   "rank": 9,
+   "prevRank": 9,
+   "rankDelta": 0,
+   "value": 361,
+   "prevValue": 361,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-11-19",
+   "companies": [
+    {
+     "name": "腾讯",
+     "value": 67,
+     "lastAsked": "2026-09-03"
+    },
+    {
+     "name": "字节跳动",
+     "value": 65,
+     "lastAsked": "2026-06-02"
+    },
+    {
+     "name": "美团",
+     "value": 60,
+     "lastAsked": "2025-04-27"
+    },
+    {
+     "name": "百度",
+     "value": 34,
+     "lastAsked": "2026-08-24"
+    },
+    {
+     "name": "快手",
+     "value": 28,
+     "lastAsked": "2026-04-01"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 18,
+     "lastAsked": "2026-06-09"
+    },
+    {
+     "name": "滴滴",
+     "value": 17,
+     "lastAsked": "2026-04-30"
+    },
+    {
+     "name": "京东",
+     "value": 16,
+     "lastAsked": "2026-08-06"
+    },
+    {
+     "name": "虾皮",
+     "value": 14,
+     "lastAsked": "2025-12-27"
+    },
+    {
+     "name": "拼多多",
+     "value": 9,
+     "lastAsked": "2026-11-19"
+    },
+    {
+     "name": "商汤",
+     "value": 7,
+     "lastAsked": "2024-09-12"
+    },
+    {
+     "name": "bilibili",
+     "value": 6,
+     "lastAsked": "2025-09-02"
+    },
+    {
+     "name": "小米",
+     "value": 5,
+     "lastAsked": "2026-01-13"
+    },
+    {
+     "name": "网易",
+     "value": 4,
+     "lastAsked": "2023-02-27"
+    },
+    {
+     "name": "华为",
+     "value": 3,
+     "lastAsked": "2025-04-07"
+    },
+    {
+     "name": "小红书",
+     "value": 3,
+     "lastAsked": "2026-07-04"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "blazing",
+   "heatLabel": "必刷爆热",
+   "rising": false
+  },
+  "994": {
+   "rank": 280,
+   "prevRank": 279,
+   "rankDelta": -1,
+   "value": 15,
+   "prevValue": 15,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-04-21",
+   "companies": [
+    {
+     "name": "华为",
+     "value": 4,
+     "lastAsked": "2023-04-27"
+    },
+    {
+     "name": "小红书",
+     "value": 1,
+     "lastAsked": "2026-03-18"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "cool",
+   "heatLabel": "低频",
+   "rising": false
+  },
+  "1143": {
+   "rank": 31,
+   "prevRank": 30,
+   "rankDelta": -1,
+   "value": 203,
+   "prevValue": 203,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-10-27",
+   "companies": [
+    {
+     "name": "字节跳动",
+     "value": 62,
+     "lastAsked": "2026-10-27"
+    },
+    {
+     "name": "腾讯",
+     "value": 29,
+     "lastAsked": "2025-07-18"
+    },
+    {
+     "name": "美团",
+     "value": 23,
+     "lastAsked": "2025-09-11"
+    },
+    {
+     "name": "快手",
+     "value": 22,
+     "lastAsked": "2026-08-20"
+    },
+    {
+     "name": "百度",
+     "value": 20,
+     "lastAsked": "2026-03-12"
+    },
+    {
+     "name": "阿里巴巴",
+     "value": 11,
+     "lastAsked": "2026-09-16"
+    },
+    {
+     "name": "滴滴",
+     "value": 7,
+     "lastAsked": "2026-04-21"
+    },
+    {
+     "name": "华为",
+     "value": 5,
+     "lastAsked": "2025-03-27"
+    },
+    {
+     "name": "小米",
+     "value": 5,
+     "lastAsked": "2024-03-21"
+    },
+    {
+     "name": "小红书",
+     "value": 5,
+     "lastAsked": "2026-04-28"
+    },
+    {
+     "name": "拼多多",
+     "value": 3,
+     "lastAsked": "2026-10-09"
+    },
+    {
+     "name": "网易",
+     "value": 3,
+     "lastAsked": "2026-09-09"
+    },
+    {
+     "name": "京东",
+     "value": 1,
+     "lastAsked": "2026-03-18"
+    },
+    {
+     "name": "商汤",
+     "value": 1,
+     "lastAsked": "2021-09-28"
+    },
+    {
+     "name": "携程",
+     "value": 1,
+     "lastAsked": "2024-07-29"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "hot",
+   "heatLabel": "近期高频",
+   "rising": false
+  },
+  "100294": {
+   "rank": 62,
+   "prevRank": 62,
+   "rankDelta": 0,
+   "value": 103,
+   "prevValue": 103,
+   "weeklyDelta": 0,
+   "lastAsked": "2026-08-04",
+   "companies": [
+    {
+     "name": "美团",
+     "value": 19,
+     "lastAsked": "2025-03-18"
+    },
+    {
+     "name": "百度",
+     "value": 6,
+     "lastAsked": "2023-07-04"
+    },
+    {
+     "name": "虾皮",
+     "value": 6,
+     "lastAsked": "2021-10-23"
+    },
+    {
+     "name": "猿辅导",
+     "value": 5,
+     "lastAsked": "2022-09-02"
+    },
+    {
+     "name": "京东",
+     "value": 2,
+     "lastAsked": "2020-07-20"
+    }
+   ],
+   "updatedAt": "2026-12-26T16:04:53+00:00",
+   "heatLevel": "warm",
+   "heatLabel": "常考",
+   "rising": false
+  }
+ },
+ "weeklyHistory": [
+  {
+   "weekKey": "2026-W52",
+   "capturedAt": "2026-12-26T16:04:53+00:00",
+   "topMovers": [
+    {
+     "id": 3,
+     "weeklyDelta": 6,
+     "rankDelta": 0,
+     "value": 1235,
+     "rank": 1,
+     "heatLevel": "blazing"
+    },
+    {
+     "id": 146,
+     "weeklyDelta": 4,
+     "rankDelta": 0,
+     "value": 973,
+     "rank": 2,
+     "heatLevel": "blazing"
+    },
+    {
+     "id": 206,
+     "weeklyDelta": 4,
+     "rankDelta": 0,
+     "value": 766,
+     "rank": 3,
+     "heatLevel": "blazing"
+    },
+    {
+     "id": 42,
+     "weeklyDelta": 2,
+     "rankDelta": 2,
+     "value": 203,
+     "rank": 30,
+     "heatLevel": "hot"
+    },
+    {
+     "id": 207,
+     "weeklyDelta": 2,
+     "rankDelta": 2,
+     "value": 71,
+     "rank": 94,
+     "heatLevel": "warm"
+    },
+    {
+     "id": 239,
+     "weeklyDelta": 2,
+     "rankDelta": 1,
+     "value": 162,
+     "rank": 40,
+     "heatLevel": "hot"
+    },
+    {
+     "id": 22,
+     "weeklyDelta": 2,
+     "rankDelta": 1,
+     "value": 154,
+     "rank": 42,
+     "heatLevel": "hot"
+    },
+    {
+     "id": 215,
+     "weeklyDelta": 2,
+     "rankDelta": 0,
+     "value": 610,
+     "rank": 4,
+     "heatLevel": "blazing"
+    },
+    {
+     "id": 25,
+     "weeklyDelta": 2,
+     "rankDelta": 0,
+     "value": 543,
+     "rank": 5,
+     "heatLevel": "blazing"
+    },
+    {
+     "id": 200,
+     "weeklyDelta": 2,
+     "rankDelta": 0,
+     "value": 339,
+     "rank": 10,
+     "heatLevel": "blazing"
+    },
+    {
+     "id": 33,
+     "weeklyDelta": 2,
+     "rankDelta": 0,
+     "value": 325,
+     "rank": 13,
+     "heatLevel": "blazing"
+    },
+    {
+     "id": 1,
+     "weeklyDelta": 2,
+     "rankDelta": 0,
+     "value": 308,
+     "rank": 15,
+     "heatLevel": "blazing"
+    },
+    {
+     "id": 20,
+     "weeklyDelta": 2,
+     "rankDelta": 0,
+     "value": 303,
+     "rank": 17,
+     "heatLevel": "blazing"
+    },
+    {
+     "id": 121,
+     "weeklyDelta": 2,
+     "rankDelta": 0,
+     "value": 284,
+     "rank": 18,
+     "heatLevel": "blazing"
+    },
+    {
+     "id": 300,
+     "weeklyDelta": 2,
+     "rankDelta": 0,
+     "value": 278,
+     "rank": 19,
+     "heatLevel": "blazing"
+    }
+   ],
+   "enteredTop100": [],
+   "droppedTop100": []
+  }
+ ]
+}

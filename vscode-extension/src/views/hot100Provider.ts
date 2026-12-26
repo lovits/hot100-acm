@@ -5,10 +5,11 @@
  */
 
 import * as vscode from 'vscode';
-import { catalogById, catalog, CatalogProblem, Filters, defaultFilters, matches, frequency } from '../enhanced/catalog';
+import { catalogById, catalog, CatalogProblem, Filters, SortMode, defaultFilters, matches, frequency, collectionLabels, canonicalIdOf } from '../enhanced/catalog';
+import { computeHeat, HEAT_EMOJIS, HEAT_LABELS } from '../enhanced/frequency';
 import { PlanState, emptyPlan, dayTasks, recordResult, intervalsOf } from '../enhanced/studyPlan';
 import { LeetCodeApi, Question } from '../core/leetcodeApi';
-import { HOT_100_LIST, CATEGORIES, Hot100Question, HOT_100_IDS, ID_TO_SLUG, categoryLabel } from '../data/hot100Data';
+import { ALL_PROBLEMS_LIST, ALL_SLUG_TO_ID, CATEGORIES, Hot100Question, categoryLabel } from '../data/hot100Data';
 import { computeProgressStats, progressPercent, matchesStatusFilter, ProgressStats, StatusFilter, STATUS_FILTER_LABELS, QuestionStatus } from '../utils/progressStats';
 import { WrongEntry, addWrongEntry, removeWrongEntry, formatFailedAt, failureCountOf, nextReviewAt, isReviewDue, sortWrongByReview } from '../utils/wrongQueue';
 import { DifficultyLevel, DIFFICULTY_LABELS, DIFFICULTY_ZH, buildDifficultyGroups, isDifficultyLevel } from '../utils/difficultyGroups';
@@ -42,9 +43,8 @@ function dailyGoal(): number {
 }
 
 // titleSlug → frontendQuestionId 映射（用于判题结果按 slug 更新本地状态）
-const SLUG_TO_ID: Map<string, string> = new Map(
-    [...ID_TO_SLUG.entries()].map(([id, slug]) => [slug, id] as [string, string])
-);
+// 反向映射（titleSlug → frontendQuestionId）：直接复用全量映射
+const SLUG_TO_ID: Map<string, string> = ALL_SLUG_TO_ID;
 
 /** 状态归一化：宽入参是有意为之（globalState 历史值/接口脏数据统一按未做处理，有单测覆盖） */
 function statusOf(status: QuestionStatus | string | null | undefined): QuestionStatus {
@@ -129,8 +129,8 @@ const cached = store?.get<WrongEntry[]>(WRONG_STORE_KEY, []);
         this._onDidChangeTreeData.fire();
     }
 
-    async setQuestionOrder(mode: GroupByMode|'frequency'|'id'): Promise<void> {
-        await this.setEnhancedFilters({...this.enhancedFilters,sort:mode==='frequency'||mode==='id'?mode:'topic'});
+    async setQuestionOrder(mode: GroupByMode|SortMode): Promise<void> {
+        await this.setEnhancedFilters({...this.enhancedFilters,sort:mode==='frequency'||mode==='id'||mode==='rising'?mode:'topic'});
         this.setGroupBy(mode==='difficulty'?'difficulty':'category');
     }
 
@@ -149,16 +149,21 @@ const cached = store?.get<WrongEntry[]>(WRONG_STORE_KEY, []);
         const rows=catalog.filter(p=>matches(p,f,due.includes(String(p.id))) && matchesStatusFilter(this.effectiveStatus(String(p.id)),this.filter));
         if (f.due && f.sort === 'topic') return rows.sort((a,b)=>due.indexOf(String(a.id))-due.indexOf(String(b.id)));
         if(f.sort==='id')return rows.sort((a,b)=>a.id-b.id);
+        if(f.sort==='rising')return rows.sort((a,b)=>(b.freq.weeklyDelta||0)-(a.freq.weeklyDelta||0)||(b.freq.rankDelta||0)-(a.freq.rankDelta||0)||frequency(b,f.company)-frequency(a,f.company)||a.id-b.id);
         return f.sort==='frequency'?rows.sort((a,b)=>frequency(b,f.company)-frequency(a,f.company)||a.id-b.id):rows;
     }
     private filteredQuestions(category?:string): Hot100Question[] {
         const ids=new Set(this.filteredCatalog().map(p=>String(p.id)));
         if (this.enhancedFilters.due) {
-            const byId = new Map(HOT_100_LIST.map(q => [q.frontendQuestionId,q]));
+            const byId = new Map(ALL_PROBLEMS_LIST.map(q => [q.frontendQuestionId,q]));
             return [...ids].map(id => byId.get(id)).filter((q): q is Hot100Question => !!q && (!category || q.category === category));
         }
-        const rows=HOT_100_LIST.filter(q=>ids.has(q.frontendQuestionId) && (!category||q.category===category));
+        const rows=ALL_PROBLEMS_LIST.filter(q=>ids.has(q.frontendQuestionId) && (!category||q.category===category));
         if(this.enhancedFilters.sort==='id')return rows.sort((a,b)=>Number(a.frontendQuestionId)-Number(b.frontendQuestionId));
+        if(this.enhancedFilters.sort==='rising')return rows.sort((a,b)=>{
+            const pa=catalogById.get(a.frontendQuestionId),pb=catalogById.get(b.frontendQuestionId);
+            return (pb?.freq.weeklyDelta||0)-(pa?.freq.weeklyDelta||0)||(pb?.freq.rankDelta||0)-(pa?.freq.rankDelta||0)||(pb?frequency(pb,this.enhancedFilters.company):0)-(pa?frequency(pa,this.enhancedFilters.company):0);
+        });
         return this.enhancedFilters.sort==='frequency'?rows.sort((a,b)=>frequency(catalogById.get(b.frontendQuestionId)!,this.enhancedFilters.company)-frequency(catalogById.get(a.frontendQuestionId)!,this.enhancedFilters.company)):rows;
     }
     async recordLocalResult(id:string,ok:boolean): Promise<void> {
@@ -214,7 +219,7 @@ const cached = store?.get<WrongEntry[]>(WRONG_STORE_KEY, []);
 	 * 打卡/每日目标统计等 Hot 100 专属功能不记录它。
 	 */
 	recordJudgeResult(titleSlug: string, opts: { solved: boolean; reason?: string; recordWrong?: boolean }): void {
-		const id = SLUG_TO_ID.get(titleSlug);
+		const id = ALL_SLUG_TO_ID.get(titleSlug);
         const alreadySolved=id?this.isSolved(id):false;
 		if (id) {
 			const cur = statusOf(this.questionStatusMap.get(id));
@@ -223,7 +228,7 @@ const cached = store?.get<WrongEntry[]>(WRONG_STORE_KEY, []);
 		if (opts.recordWrong) {
 			const entry: WrongEntry = {
 				titleSlug,
-				title: HOT_100_LIST.find(q => q.titleSlug === titleSlug)?.titleCn || titleSlug,
+				title: ALL_PROBLEMS_LIST.find(q => q.titleSlug === titleSlug)?.titleCn || titleSlug,
 				failedAt: Date.now(),
 				reason: opts.reason || '未通过'
 			};
@@ -291,14 +296,28 @@ const cached = store?.get<WrongEntry[]>(WRONG_STORE_KEY, []);
 
         // 顶层：进度 + 刷题统计 + 错题回顾 + 分类（或难度分组）
         if (!element) {
+            const f=this.enhancedFilters;
+            const collectionPool = f.collection
+                ? ALL_PROBLEMS_LIST.filter(q => {
+                    const p = catalogById.get(q.frontendQuestionId);
+                    if (!p) return false;
+                    if (f.collection === 'both') return p.collections.includes('hot100') && p.collections.includes('codetop100');
+                    return p.collections.includes(f.collection as 'hot100'|'codetop100');
+                })
+                : ALL_PROBLEMS_LIST;
             const totalStats = computeProgressStats(
-                HOT_100_LIST.map(q => this.effectiveStatus(q.frontendQuestionId))
+                collectionPool.map(q => this.effectiveStatus(q.frontendQuestionId))
             );
             const nodes: TreeNode[] = [new ProgressItem(totalStats, this.filter), new StatsItem(), new DailyItem(pickDailyQuestion(localDateStr()))];
+            const weeklyRow = new StatsRowItem('每周 CodeTop 频次', new vscode.ThemeIcon('pulse'));
+            weeklyRow.command = { command: 'hot100Pro.codetopWeeklyReport', title: '查看每周 CodeTop 频次' };
+            nodes.push(weeklyRow);
             const usage=new StatsRowItem('运行与提交说明',new vscode.ThemeIcon('file-text'));
             usage.command={command:'hot100Pro.usageGuide',title:'运行与提交说明'};nodes.push(usage);
-            const f=this.enhancedFilters;
-            const filterRow=new StatsRowItem(`筛选：${[f.difficulty,f.topic,f.tag,f.company,f.search,f.due?'待复习':'',f.sort==='frequency'?'高频优先':f.sort==='id'?'按题号':''].filter(Boolean).join(' · ')||(this.flatResults?'全部题目 · 无筛选':'全部题目 · 按'+(this.groupBy==='category'?'专题':'难度')+'分组')}`,new vscode.ThemeIcon('filter'));
+            const colLabel = f.collection === 'hot100' ? 'Hot 100' : f.collection === 'codetop100' ? 'CodeTop 100' : f.collection === 'both' ? '双榜重合' : '';
+            const heatLabel = f.heat === 'rising' ? '本周飙升' : f.heat ? `${HEAT_EMOJIS[f.heat]} ${HEAT_LABELS[f.heat]}` : '';
+            const sortLabel = f.sort === 'frequency' ? '高频优先' : f.sort === 'rising' ? '本周飙升' : f.sort === 'id' ? '按题号' : '';
+            const filterRow=new StatsRowItem(`筛选：${[colLabel,heatLabel,f.difficulty,f.topic,f.tag,f.company,f.search,f.due?'待复习':'',sortLabel].filter(Boolean).join(' · ')||(this.flatResults?'全部题目 · 无筛选':'全部题目 · 按'+(this.groupBy==='category'?'专题':'难度')+'分组')}`,new vscode.ThemeIcon('filter'));
             filterRow.command={command:'hot100Pro.filter',title:'筛选题库'};nodes.splice(1,0,filterRow);
             if (this.wrongList.length > 0) {
                 nodes.push(new WrongCategoryItem(this.wrongList.length));
@@ -306,7 +325,7 @@ const cached = store?.get<WrongEntry[]>(WRONG_STORE_KEY, []);
             if (this.favoriteIds.size > 0) {
                 nodes.push(new FavoriteItem(this.favoriteIds.size));
             }
-            if (this.flatResults || f.sort !== 'topic' || f.topic || f.tag || f.company || f.difficulty || f.search || f.due || this.filter !== 'all') {
+            if (this.flatResults || f.sort !== 'topic' || f.collection || f.heat || f.topic || f.tag || f.company || f.difficulty || f.search || f.due || this.filter !== 'all') {
                 nodes.push(...this.ordered().map(q=>this.toQuestionItem(q)));
                 return nodes;
             }
@@ -426,7 +445,7 @@ const cached = store?.get<WrongEntry[]>(WRONG_STORE_KEY, []);
     /** 刷题统计子节点：总进度 / 难度 / 分类 / 连续打卡 / 今日目标 */
     private buildStatsRows(): StatsRowItem[] {
         const stats: StudyStats = computeStudyStats(
-            HOT_100_LIST,
+            ALL_PROBLEMS_LIST,
             q => this.effectiveStatus(q.frontendQuestionId),
             [...this.solvedDates],
             localDateStr(),
@@ -474,20 +493,19 @@ const cached = store?.get<WrongEntry[]>(WRONG_STORE_KEY, []);
                 return;
             }
 
-            // 构建状态映射
+            // 构建状态映射（兼容 LCR 140 / 100294 / slug 映射）
             for (const q of allQuestions) {
-                if (HOT_100_IDS.has(q.frontendQuestionId)) {
-                    // leetcode.cn 列表接口的状态是大写枚举（AC/TRIED/NOT_STARTED），
-                    // 与 question 详情接口的小写 status（ac/notac/null）不同，统一归一化
+                const cid = canonicalIdOf(q.frontendQuestionId) || canonicalIdOf(q.titleSlug);
+                if (cid) {
                     const raw = q.status;
                     this.questionStatusMap.set(
-                        q.frontendQuestionId,
+                        cid,
                         raw === 'AC' ? 'ac' : raw === 'TRIED' ? 'notac' : null
                     );
                     if (q.difficulty) {
-                        this.questionDifficultyMap.set(q.frontendQuestionId, q.difficulty);
+                        this.questionDifficultyMap.set(cid, q.difficulty);
                     }
-                    this.questionMetaMap.set(q.frontendQuestionId, {
+                    this.questionMetaMap.set(cid, {
                         paidOnly: q.paidOnly === true,
                         acRate: q.acRate
                     });
@@ -556,7 +574,7 @@ export class WrongItem extends vscode.TreeItem {
         this.description = `${failMsg} · ${ts} · ${entry.reason}`;
         this.tooltip = `${entry.titleSlug}\n${failMsg}，${dueText}\n失败时间：${ts} · ${entry.reason}\n点击重新打开题目`;
         this.iconPath = new vscode.ThemeIcon('warning', new vscode.ThemeColor('testing.iconFailed'));
-        const q = HOT_100_LIST.find(x => x.titleSlug === entry.titleSlug);
+        const q = ALL_PROBLEMS_LIST.find(x => x.titleSlug === entry.titleSlug);
         if (q) {
             this.command = {
                 command: 'hot100Pro.openProblem',
@@ -697,7 +715,8 @@ export class QuestionItem extends vscode.TreeItem {
         // 难度与题号一起放在中括号里，如 [1 · 简单]；标签缺省时显式传空串表示不显示
         const tag = labelTag !== undefined ? labelTag : difficultyZh;
         const marks = `${meta.paidOnly ? '🔒' : ''}${meta.isFavorite ? '⭐' : ''}`;
-        const label = `${marks}[${hot100Question.frontendQuestionId}${tag ? ' · ' + tag : ''}] ${hot100Question.titleCn}`;
+        const displayId = hot100Question.displayId || hot100Question.frontendQuestionId;
+        const label = `${marks}[${displayId}${tag ? ' · ' + tag : ''}] ${hot100Question.titleCn}`;
         super(label, vscode.TreeItemCollapsibleState.None);
 
         // 构建Question对象
@@ -709,11 +728,26 @@ export class QuestionItem extends vscode.TreeItem {
             status: status
         };
 
-        // 行内仅保留题号、难度与中文题名，标签和考察次数放在悬浮提示中。
-        const p=catalogById.get(hot100Question.frontendQuestionId);
-        const company=meta.company||'';
-        this.tooltip=p?`${p.topicTags.join(' · ')}\n${company||'总计'}考察 ${frequency(p,company)} 次\n${meta.localPassed?'本机评测已通过':''}`:'';
-        this.description = '';
+        const p = catalogById.get(hot100Question.frontendQuestionId);
+        const company = meta.company || '';
+        const heat = p ? computeHeat(p.freq, p.freq?.updatedAt) : undefined;
+        const colLabels = p ? collectionLabels(p) : ['Hot 100'];
+        const deltaText = heat
+            ? (heat.weeklyDelta > 0 ? ` · ${heat.rising ? '📈' : '▲'}本周+${heat.weeklyDelta}次` : ' · 本周+0次')
+            : '';
+        this.description = heat ? `${heat.heatEmoji} ${heat.heatLabel}${deltaText}` : '';
+        this.tooltip = p
+            ? [
+                p.codetopAlias ? `别名：${p.codetopAlias}` : '',
+                `题单：${colLabels.join(' · ')}`,
+                `热度：${heat!.heatEmoji} ${heat!.heatLabel}${heat!.rising ? '（本周飙升）' : ''}`,
+                `${company || '总计'}考察 ${frequency(p, company)} 次`,
+                `本周新增考察：${heat!.weeklyDelta > 0 ? '+' : ''}${heat!.weeklyDelta} 次`,
+                p.freq.lastAsked ? `最近考察：${p.freq.lastAsked}` : '',
+                p.topicTags.join(' · '),
+                meta.localPassed ? '本机评测已通过' : ''
+            ].filter(Boolean).join('\n')
+            : '';
 
         // 状态图标
         if (status === 'ac') {

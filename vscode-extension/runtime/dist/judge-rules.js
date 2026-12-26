@@ -22,7 +22,28 @@ function balancedBST(values, input){
   return visit(root)>=0&&key(inorder)===key(input);
 }
 
+function isPeakIndex(nums, idx){
+  if(!Array.isArray(nums)||!nums.length||!Number.isInteger(idx)||idx<0||idx>=nums.length)return false;
+  return (idx===0||nums[idx]>nums[idx-1])&&(idx===nums.length-1||nums[idx]>nums[idx+1]);
+}
+
+function validRand10(values, n){
+  if(!Number.isInteger(n)||n<0||!Array.isArray(values)||values.length!==n)return false;
+  const counts=new Array(11).fill(0);
+  for(const v of values){
+    if(!Number.isInteger(v)||v<1||v>10)return false;
+    counts[v]++;
+  }
+  if(n>=2000){
+    const lo=Math.floor(n*0.06),hi=Math.ceil(n*0.14);
+    for(let k=1;k<=10;k++)if(counts[k]<lo||counts[k]>hi)return false;
+  }
+  return true;
+}
+
 function compareCoreResult(rule, got, expected, args){
+  if(rule==='peak-index')return isPeakIndex(args[0], got);
+  if(rule==='rand10')return validRand10(got, args[0]);
   if(rule==='palindrome')return typeof got==='string'&&typeof expected==='string'&&got.length===expected.length&&args[0].includes(got)&&got===Array.from(got).reverse().join('');
   if(rule==='balanced-bst')return balancedBST(got,args[0]);
   if(!Array.isArray(got)||!Array.isArray(expected))return false;
@@ -37,6 +58,20 @@ function compareCoreResult(rule, got, expected, args){
 
 function compareACMOutput(rule, got, expected, input){
   if(!got.trim()&&!expected.trim())return true;
+  if(rule==='peak-index'){
+    const raw=got.trim();
+    if(!/^-?\d+$/.test(raw))return false;
+    const lines=input.trim().split(/\r?\n/);
+    const nums=(lines[1]||'').trim()?lines[1].trim().split(/\s+/).map(Number):[];
+    return isPeakIndex(nums, Number(raw));
+  }
+  if(rule==='rand10'){
+    const n=Number(input.trim().split(/\s+/)[0]);
+    const raw=got.trim();
+    const toks=raw?raw.split(/\s+/):[];
+    if(!toks.every(t=>/^-?\d+$/.test(t)))return false;
+    return validRand10(toks.map(Number), n);
+  }
   if(rule==='palindrome')return compareCoreResult(rule,got.trim(),expected.trim(),[input.replace(/\r?\n$/, '')]);
   if(rule==='balanced-bst'){
     const tree=got.trim().split(/\s+/).map(v=>v==='null'?null:Number(v));

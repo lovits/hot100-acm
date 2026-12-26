@@ -15,7 +15,7 @@ import { loginWithBrowser, pickChromiumChannel, detectDefaultBrowser } from './c
 import { spawnSync } from 'child_process';
 import { Hot100Provider } from './views/hot100Provider';
 import { StatusFilter } from './utils/progressStats';
-import { Hot100Question, HOT_100_LIST, categoryLabel } from './data/hot100Data';
+import { Hot100Question, ALL_PROBLEMS_LIST, canonicalIdFromAny, categoryLabel } from './data/hot100Data';
 import { DIFFICULTY_ZH, isDifficultyLevel } from './utils/difficultyGroups';
 import { nextQuestion } from './utils/questionOrder';
 import { pickDailyQuestion } from './utils/dailyQuestion';
@@ -436,7 +436,7 @@ async function resolveProblemFromFile(
  * 与 openProblem 的命名口径一致——曾因回退内部 questionId 写出与打开不一致的第二个文件。
  */
 function solutionFileStem(problem: { titleSlug: string; questionId?: string; questionFrontendId?: string }): string {
-	const hotq = HOT_100_LIST.find(q => q.titleSlug === problem.titleSlug);
+	const hotq = ALL_PROBLEMS_LIST.find(q => q.titleSlug === problem.titleSlug);
 	const idPart = hotq?.frontendQuestionId || problem.questionFrontendId || (problem.questionId ? String(problem.questionId) : '0');
 	// 接口字段进文件名前白名单清洗（防 `../` 路径穿越）；正常题号/slug 恒等不变
 	return `${sanitizePathSegment(idPart, '0')}_${sanitizePathSegment(problem.titleSlug, 'problem')}`;
@@ -736,12 +736,13 @@ export async function activate(context: vscode.ExtensionContext) {
 	// 统一侧栏分组与排序入口，筛选条件保持不变。
 	context.subscriptions.push(vscode.commands.registerCommand('hot100Pro.setGroupBy', async () => {
         const sort=hot100Provider.enhancedFilters.sort;
-        const current=sort==='id'?'按题号':sort==='frequency'?'高频优先':hot100Provider.currentGroupBy==='difficulty'?'按难度':'按专题';
-        const groups: {label:string;description:string;value:'category'|'difficulty'|'frequency'|'id'}[] = [
+        const current=sort==='id'?'按题号':sort==='frequency'?'高频优先':sort==='rising'?'本周飙升':hot100Provider.currentGroupBy==='difficulty'?'按难度':'按专题';
+        const groups: {label:string;description:string;value:'category'|'difficulty'|'frequency'|'rising'|'id'}[] = [
             {label:'按专题',description:'官网专题：哈希 / 链表 / 动态规划等',value:'category'},
             {label:'按难度',description:'简单 / 中等 / 困难，同难度按题号升序',value:'difficulty'},
             {label:'按题号',description:'题号从小到大排列',value:'id'},
-            {label:'高频优先',description:hot100Provider.enhancedFilters.company?`按${hot100Provider.enhancedFilters.company}考察次数降序`:'按总考察次数降序',value:'frequency'}
+            {label:'高频优先',description:hot100Provider.enhancedFilters.company?`按${hot100Provider.enhancedFilters.company}考察次数降序`:'按总考察次数降序',value:'frequency'},
+            {label:'本周飙升',description:'按本周 CodeTop 新增考察次数与排名升幅排序',value:'rising'}
         ];
         const pick=await vscode.window.showQuickPick(groups,{title:`侧栏分组方式（当前：${current}）`});
         if(pick)await hot100Provider.setQuestionOrder(pick.value);
@@ -750,13 +751,13 @@ export async function activate(context: vscode.ExtensionContext) {
 	// 搜索题目：题号/中文名/英文名/分类模糊检索，回车打开
 	context.subscriptions.push(vscode.commands.registerCommand('hot100Pro.searchProblem', async () => {
 		const items = hot100Provider.allWithMeta().map(m => ({
-			label: `${m.paidOnly ? '🔒' : ''}${m.isFavorite ? '⭐' : ''}[${m.q.frontendQuestionId} · ${m.difficulty ? DIFFICULTY_ZH[m.difficulty] : ''}] ${m.q.titleCn}`,
-			description: `${m.q.titleEn} · ${categoryLabel(m.q.category)}`,
+			label: `${m.paidOnly ? '🔒' : ''}${m.isFavorite ? '⭐' : ''}[${m.q.displayId || m.q.frontendQuestionId} · ${m.difficulty ? DIFFICULTY_ZH[m.difficulty] : ''}] ${m.q.titleCn}`,
+			description: `${m.q.codetopAlias ? m.q.codetopAlias + ' · ' : ''}${m.q.titleEn} · ${categoryLabel(m.q.category)}`,
 			detail: m.status === 'ac' ? '已解决' : m.status === 'notac' ? '尝试过' : '未做',
 			q: m.q
 		}));
 		const pick = await vscode.window.showQuickPick(items, {
-			title: '搜索 Hot 100 题目',
+			title: `搜索题库（共 ${ALL_PROBLEMS_LIST.length} 题）`,
 			placeHolder: '输入题号 / 中文名 / 英文名 / 分类（如 两数之和、two-sum、哈希）',
 			matchOnDescription: true,
 			matchOnDetail: true
@@ -769,7 +770,7 @@ export async function activate(context: vscode.ExtensionContext) {
 	// 随机抽题：全部 / 未做优先 / 按难度 / 随机错题
 	context.subscriptions.push(vscode.commands.registerCommand('hot100Pro.randomProblem', async () => {
 		const MODES = [
-			{ label: '随机一题（全部 100 题）', value: 'all' },
+			{ label: `随机一题（当前题库 ${ALL_PROBLEMS_LIST.length} 题）`, value: 'all' },
 			{ label: '随机一题（未做优先）', value: 'not_started' },
 			{ label: '随机简单题', value: 'EASY' },
 			{ label: '随机中等题', value: 'MEDIUM' },
@@ -792,7 +793,7 @@ export async function activate(context: vscode.ExtensionContext) {
 				due = wrongs;
 			}
 			const entry = due[Math.floor(Math.random() * due.length)];
-			const q = HOT_100_LIST.find(x => x.titleSlug === entry.titleSlug);
+			const q = ALL_PROBLEMS_LIST.find(x => x.titleSlug === entry.titleSlug);
 			if (!q) {
 				return;
 			}
@@ -945,7 +946,7 @@ export async function activate(context: vscode.ExtensionContext) {
 				if (!problem) {
 					return;
 				}
-				id = HOT_100_LIST.find(q => q.titleSlug === problem.titleSlug)?.frontendQuestionId;
+				id = ALL_PROBLEMS_LIST.find(q => q.titleSlug === problem.titleSlug)?.frontendQuestionId;
 			}
 		}
 		if (!id) {
@@ -953,7 +954,7 @@ export async function activate(context: vscode.ExtensionContext) {
 			return;
 		}
 		const fav = hot100Provider.toggleFavorite(id);
-		const q = HOT_100_LIST.find(x => x.frontendQuestionId === id);
+		const q = ALL_PROBLEMS_LIST.find(x => x.frontendQuestionId === id);
 		vscode.window.showInformationMessage(`${q ? q.titleCn : '题目'}${fav ? ' ⭐ 已收藏' : ' 已取消收藏'}`);
 	}));
 
@@ -976,7 +977,7 @@ export async function activate(context: vscode.ExtensionContext) {
 			if (!problem) {
 				return;
 			}
-			const q = HOT_100_LIST.find(x => x.titleSlug === problem.titleSlug);
+			const q = ALL_PROBLEMS_LIST.find(x => x.titleSlug === problem.titleSlug);
 			frontendQuestionId = q?.frontendQuestionId;
 			titleSlug = problem.titleSlug;
 			difficulty = q?.difficulty || '';
@@ -1002,7 +1003,7 @@ export async function activate(context: vscode.ExtensionContext) {
 				exists = false;
 			}
 			if (!exists) {
-				const q = HOT_100_LIST.find(x => x.titleSlug === titleSlug);
+				const q = ALL_PROBLEMS_LIST.find(x => x.titleSlug === titleSlug);
 				const diffZh = isDifficultyLevel(difficulty) ? DIFFICULTY_ZH[difficulty] : difficulty || '';
 				const heading = q ? `${q.frontendQuestionId}. ${q.titleCn}（${diffZh}）` : titleSlug;
 				const template = `# ${heading}\n\n<!-- 思路、复杂度、踩坑记录 -->\n\n## 思路\n\n\n## 复杂度\n\n- 时间：\n- 空间：\n\n## 备注\n\n`;
@@ -1037,10 +1038,10 @@ export async function activate(context: vscode.ExtensionContext) {
 			}
 			return;
 		}
-		const q = HOT_100_LIST.find(x => x.titleSlug === entry.titleSlug);
+		const q = ALL_PROBLEMS_LIST.find(x => x.titleSlug === entry.titleSlug);
 			if (!q) {
-				// 不在 Hot 100 的条目不计入"今日已复习"（此前先记后判，错题被标已复习却永远打不开）
-				vscode.window.showWarningMessage(`错题「${entry.title}」不在 Hot 100 列表中，无法直接打开`);
+				// 不在题库中的条目不计入"今日已复习"（此前先记后判，错题被标已复习却永远打不开）
+				vscode.window.showWarningMessage(`错题「${entry.title}」不在当前题库列表中，无法直接打开`);
 				return;
 			}
 			// "今日已复习"在成功打开后才记录（此前先记录后打开，中途失败会误标）
@@ -1534,7 +1535,8 @@ export async function activate(context: vscode.ExtensionContext) {
                 const selectedLanguage=await selectLanguage(q.codeSnippets||[]);
                 if(!selectedLanguage)return;
                 const langSlug=selectedLanguage.langSlug;
-                if(enhancements.mode(String(q.questionFrontendId))==='core' && HOT_100_LIST.some(p=>p.frontendQuestionId===String(q.questionFrontendId))){
+                const cid = canonicalIdFromAny(q.questionFrontendId) || canonicalIdFromAny(q.titleSlug);
+                if(cid && enhancements.mode(cid)==='core'){
                     const candidate=vscode.Uri.file(`${workspaceFolder}/leetcode/${solutionFileStem(q)}.${getExtension(langSlug)}`);
                     try{await vscode.workspace.fs.stat(candidate);}catch(e){
                         if(!(e instanceof vscode.FileSystemError && e.code==='FileNotFound'))throw e;

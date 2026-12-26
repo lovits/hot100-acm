@@ -3,7 +3,9 @@ import * as path from 'path';
 import * as fs from 'fs';
 import { Hot100Provider } from '../views/hot100Provider';
 import { LeetCodeApi } from '../core/leetcodeApi';
-import { catalog, catalogById, Filters } from './catalog';
+import { catalog, catalogById, resolveCatalogProblem, Filters } from './catalog';
+import { CodetopSyncService, renderWeeklyReportHtml } from './codetopSync';
+import { HEAT_EMOJIS, HEAT_LABELS } from './frequency';
 import { dayTasks, emptyPlan, intervalsOf, recordResult, replan, PlanState, addDays } from './studyPlan';
 import { localDateStr } from '../utils/studyStats';
 import { tryBeginJudge, releaseJudge } from '../judgeFeedback';
@@ -23,6 +25,9 @@ export class Enhancements {
     private output=vscode.window.createOutputChannel('Hot100 本机评测');
     private planPanel?: vscode.WebviewPanel;
     private usagePanel?: vscode.WebviewPanel;
+    private codetopPanel?: vscode.WebviewPanel;
+    private codetopFilters: { collection?: string; heat?: string; company?: string } = {};
+    readonly codetopSync: CodetopSyncService;
     readonly casePanel:CasePanel;
     private caseQuestions=new Map<string,any>();
     private tests:Record<string,Record<string,any[]>>;
@@ -33,6 +38,9 @@ export class Enhancements {
     private changingEditor=false;
     readonly changed=new vscode.EventEmitter<string>();
     constructor(private context:vscode.ExtensionContext, private provider:Hot100Provider, private api:LeetCodeApi) {
+        this.codetopSync=new CodetopSyncService(context);
+        context.subscriptions.push(this.codetopSync.onUpdated(()=>{provider.rerender();if(this.codetopPanel)this.renderCodetopPanel();}));
+        void this.codetopSync.autoCheck();
         this.tests=JSON.parse(fs.readFileSync(path.join(context.extensionPath,'data/tests.json'),'utf8'));
         this.casePanel=new CasePanel(context,()=>this.caseData(),async(data,cases:InputCase[])=>{
             if(data.acm){
@@ -68,6 +76,8 @@ export class Enhancements {
         }));
         const command=(name:string,handler:(...args:any[])=>unknown)=>context.subscriptions.push(vscode.commands.registerCommand('hot100Pro.'+name,async(...args)=>{try{return await handler(...args);}catch(e){vscode.window.showErrorMessage(String(e));}}));
         command('usageGuide',()=>this.showUsageGuide());
+        command('codetopWeeklyReport',()=>this.showCodetopReport());
+        command('refreshCodetop',()=>this.refreshCodetop());
         command('filter',()=>this.chooseFilter()); command('clearFilters',()=>provider.clearEnhancedFilters());
         command('resetPlan',()=>this.resetPlan());command('studyPlan',()=>this.showPlan());command('configurePlan',()=>this.configurePlan());command('includeSolved',()=>this.includeSolved());
         command('localRun',()=>this.runLocal(true));command('localSubmit',()=>this.runLocal(true));command('localCustom',()=>this.casePanel.open());command('testCases',()=>this.casePanel.open());command('caseRunAll',()=>this.casePanel.run(true));
@@ -104,7 +114,8 @@ export class Enhancements {
         return Math.max(vscode.ViewColumn.Two,match?.viewColumn||editor?.viewColumn||vscode.ViewColumn.Two);
     }
     async prepare(q:any,root:string,forceMode?:'core'|'acm',forceLanguage?:string,blankTemplate?:boolean) {
-        const id=String(q.questionFrontendId),p=catalogById.get(id);if(!p)return undefined;
+        const p=resolveCatalogProblem(String(q.questionFrontendId))||resolveCatalogProblem(q.titleSlug);if(!p)return undefined;
+        const id=String(p.id);
         this.caseQuestions.set(id,q);
         const mode=forceMode||this.mode(id),language=normalizeLangSlug(forceLanguage||this.language(id));
         const ext=getExtension(language);if(ext==='txt')throw Error('请选择题目支持的编程语言。');
@@ -140,7 +151,8 @@ export class Enhancements {
         this.switching=next.then(()=>undefined,()=>undefined);return next;
     }
     private async activateCode(q:any,mode:'acm'|'core',language?:string,rootFolder?:string,blank?:boolean) {
-        const id=String(q.questionFrontendId),prior=this.context.workspaceState.get<any>('currentProblem');
+        const p=resolveCatalogProblem(String(q.questionFrontendId))||resolveCatalogProblem(q.titleSlug);
+        const id=p?String(p.id):String(q.questionFrontendId),prior=this.context.workspaceState.get<any>('currentProblem');
         const root=prior?.filePath?vscode.workspace.getWorkspaceFolder(vscode.Uri.file(prior.filePath))?.uri.fsPath:undefined;
         const folder=rootFolder||root||vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
         if(!folder)throw Error('请先打开用于保存代码的工作区文件夹。');
@@ -222,11 +234,35 @@ export class Enhancements {
     }
     async chooseFilter() {
         const f=this.provider.enhancedFilters;
-        const choice=await vscode.window.showQuickPick(['专题','算法标签','公司','难度','完成状态','搜索','仅待复习','清空筛选'],{title:'筛选题库（条件组合生效）'});if(!choice)return;
+        const choice=await vscode.window.showQuickPick(['题单（Hot 100 / CodeTop 100）','热度标签','专题','算法标签','公司','难度','完成状态','搜索','仅待复习','清空筛选'],{title:'筛选题库（条件组合生效）'});if(!choice)return;
         if(choice==='清空筛选'){await this.provider.clearEnhancedFilters();return;}
         if(choice==='完成状态'){await vscode.commands.executeCommand('hot100Pro.setStatusFilter');return;}
-        if(choice==='搜索'){const value=await vscode.window.showInputBox({title:'搜索题号、题名或标签',value:f.search});if(value!==undefined)await this.provider.setEnhancedFilters({...f,search:value});return;}
+        if(choice==='搜索'){const value=await vscode.window.showInputBox({title:'搜索题号、题名、别名或标签',value:f.search});if(value!==undefined)await this.provider.setEnhancedFilters({...f,search:value});return;}
         if(choice==='仅待复习'){await this.provider.setEnhancedFilters({...f,due:!f.due});return;}
+        if(choice==='题单（Hot 100 / CodeTop 100）'){
+            const picks=[
+                {label:'全部题库',value:''},
+                {label:'LeetCode Hot 100',value:'hot100'},
+                {label:'CodeTop 100',value:'codetop100'},
+                {label:'双榜重合（Hot 100 ∩ CodeTop 100）',value:'both'}
+            ];
+            const picked=await vscode.window.showQuickPick(picks,{title:'按题单筛选'});
+            if(picked)await this.provider.setEnhancedFilters({...f,collection:picked.value as Filters['collection']});
+            return;
+        }
+        if(choice==='热度标签'){
+            const picks=[
+                {label:'全部热度',value:''},
+                {label:`${HEAT_EMOJIS.blazing} ${HEAT_LABELS.blazing}`,value:'blazing'},
+                {label:`${HEAT_EMOJIS.hot} ${HEAT_LABELS.hot}`,value:'hot'},
+                {label:'📈 本周飙升',value:'rising'},
+                {label:`${HEAT_EMOJIS.warm} ${HEAT_LABELS.warm}`,value:'warm'},
+                {label:`${HEAT_EMOJIS.cool} ${HEAT_LABELS.cool}`,value:'cool'}
+            ];
+            const picked=await vscode.window.showQuickPick(picks,{title:'按热度筛选'});
+            if(picked)await this.provider.setEnhancedFilters({...f,heat:picked.value as Filters['heat']});
+            return;
+        }
         const keys:Record<string,keyof Filters>={'专题':'topic','算法标签':'tag','公司':'company','难度':'difficulty'};const key=keys[choice];
         const values=choice==='专题'?[...new Set(catalog.map(p=>p.topic))]:choice==='算法标签'?[...new Set(catalog.flatMap(p=>p.topicTags))]:choice==='公司'?[...new Set(catalog.flatMap(p=>p.freq.companies.map(c=>c.name)))]:['简单','中等','困难'];
         const selected=await vscode.window.showQuickPick(['全部',...values],{title:choice});if(selected===undefined)return;
@@ -274,7 +310,51 @@ export class Enhancements {
         this.planPanel.webview.html=renderStudyCalendar({state:this.state,today,goal,limit,intervals:this.intervals,company:this.provider.enhancedFilters.company});
     }
 
-    async openId(id:string){const p=catalogById.get(id);if(p)await vscode.commands.executeCommand('hot100Pro.openProblem',{frontendQuestionId:id,titleSlug:p.url.split('/').filter(Boolean).at(-1),title:p.title});}
+    async refreshCodetop(mode?: 'snapshot' | 'live') {
+        const selected = mode || (await vscode.window.showQuickPick([
+            { label: '拉取 GitHub 每周快照（推荐）', description: '稳定快速，包含本周增量与公司频次', value: 'snapshot' as const },
+            { label: '直连 CodeTop 实时更新', description: '直接查询 codetop.cc 最新全局频次', value: 'live' as const }
+        ], { title: '刷新 CodeTop 题目频次' }))?.value;
+        if (!selected) return;
+        const snap = await vscode.window.withProgress({
+            location: vscode.ProgressLocation.Notification,
+            title: selected === 'live' ? '正在直连 CodeTop 拉取最新频次…' : '正在拉取每周 CodeTop 频次快照…'
+        }, () => selected === 'live' ? this.codetopSync.refreshLiveFromCodetop() : this.codetopSync.refreshFromSnapshot());
+        vscode.window.showInformationMessage(`CodeTop 频次已更新（${snap.weekKey}，共 ${snap.trackedCount || catalog.length} 题）。`);
+    }
+    private renderCodetopPanel() {
+        if (!this.codetopPanel) return;
+        this.codetopPanel.webview.html = renderWeeklyReportHtml(
+            this.codetopSync.currentSnapshot,
+            this.codetopSync.currentSourceLabel,
+            catalog,
+            this.codetopFilters
+        );
+    }
+    showCodetopReport() {
+        if (!this.codetopPanel) {
+            this.codetopPanel = vscode.window.createWebviewPanel('hot100Pro.codetopReport', '每周 CodeTop 频次', vscode.ViewColumn.Active, { enableScripts: true, localResourceRoots: [] });
+            this.context.subscriptions.push(this.codetopPanel);
+            this.codetopPanel.onDidDispose(() => this.codetopPanel = undefined);
+            this.codetopPanel.webview.onDidReceiveMessage(async m => {
+                try {
+                    if (m?.type === 'open' && m.id) await this.openId(String(m.id));
+                    else if (m?.type === 'refreshSnapshot') await this.refreshCodetop('snapshot');
+                    else if (m?.type === 'refreshLive') await this.refreshCodetop('live');
+                    else if (m?.type === 'filter') {
+                        this.codetopFilters = { collection: m.collection || '', heat: m.heat || '', company: m.company || '' };
+                        this.renderCodetopPanel();
+                    }
+                } catch (e) {
+                    vscode.window.showErrorMessage(String(e));
+                }
+            });
+        } else {
+            this.codetopPanel.reveal();
+        }
+        this.renderCodetopPanel();
+    }
+    async openId(id:string){const p=resolveCatalogProblem(id);if(p)await vscode.commands.executeCommand('hot100Pro.openProblem',{frontendQuestionId:String(p.id),titleSlug:p.url.split('/').filter(Boolean).at(-1),title:p.title});}
     async getQuestion(slug:string){
         try{return await this.api.getQuestionContent(slug);}catch(e){const p=catalog.find(p=>p.url.split('/').filter(Boolean).at(-1)===slug);if(!p)throw e;return{data:{question:{questionId:String(p.id),questionFrontendId:String(p.id),title:p.title,translatedTitle:p.title,titleSlug:slug,difficulty:p.difficulty,translatedContent:p.officialHtml,codeSnippets:Object.entries(p.officialTemplates).map(([langSlug,code])=>({langSlug,lang:langSlug,code})),topicTags:p.topicTags.map(name=>({name,translatedName:name}))}}};}
     }

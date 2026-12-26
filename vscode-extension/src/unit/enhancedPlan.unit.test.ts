@@ -42,7 +42,7 @@ test('interval validation and dates cross months and years',()=>{
 test('topic/company/difficulty/status-independent tags compose as an intersection and frequencies match company',()=>{
  const p=catalogById.get('1')!;assert.ok(matches(p,{...defaultFilters,company:'字节跳动',difficulty:'简单',tag:'哈希表'}));
  assert.ok(!matches(p,{...defaultFilters,difficulty:'困难'}));assert.ok(!matches(p,{...defaultFilters,company:'不存在的公司'}));
- assert.equal(frequency(p,'字节跳动'),127);assert.equal(frequency(p),306);assert.equal(catalog.length,100);
+ assert.equal(frequency(p,'字节跳动'),p.freq.companies.find(c=>c.name==='字节跳动')?.value);assert.equal(frequency(p),p.freq.value);assert.ok(frequency(p)>=306);assert.equal(catalog.length,133);
 });
 test('legacy solved problems without dates start review, never inflate new-question goals',()=>{
  const state=recordResult(emptyPlan(),'1',true,'2026-11-17',defaultIntervals,'test',true);

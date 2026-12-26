@@ -199,5 +199,5 @@ async function runCode({ language, code, input }) {
   }
 }
 
-module.exports = { runProcess, commandExists, checkCode, runCode, DEFAULT_TIMEOUT_MS };
+module.exports = { runProcess, commandExists, checkCode, runCode, compileArgsFor, DEFAULT_TIMEOUT_MS };
 

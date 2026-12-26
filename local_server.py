@@ -4,6 +4,7 @@ from http.client import HTTPException
 from pathlib import Path
 from urllib.parse import urlsplit
 import argparse
+import datetime as dt
 import hashlib
 import json
 import logging
@@ -13,10 +14,180 @@ import shutil
 import threading
 import sys
 import subprocess
+import urllib.request
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sync_transport import SyncTransport
 from leetcode_session import LeetCodeSession
 from native_judge.clangd_completion import ClangdSession
+
+CODETOP_SNAPSHOT_URL = 'https://raw.githubusercontent.com/lovits/hot100-acm/main/data/codetop-frequency.json'
+CODETOP_SPECIAL_IDS = {'补充题4': 912, '剑指 Offer 22': 100294}
+CODETOP_HEAT_LABELS = {'blazing': '必刷爆热', 'hot': '近期高频', 'warm': '常考', 'cool': '低频'}
+
+
+def _parse_iso_utc(raw):
+    if not raw or not isinstance(raw, str):
+        return None
+    try:
+        parsed = dt.datetime.fromisoformat(raw.replace('Z', '+00:00'))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=dt.timezone.utc)
+        return parsed.astimezone(dt.timezone.utc)
+    except ValueError:
+        return None
+
+
+def load_codetop_frequency(data_dir):
+    bundled_path = ROOT / 'dist/training/data/codetop-frequency.json'
+    cache_path = Path(data_dir) / 'codetop-frequency.json'
+    bundled = json.loads(bundled_path.read_text('utf-8')) if bundled_path.exists() else None
+    cached = None
+    if cache_path.exists():
+        try:
+            obj = json.loads(cache_path.read_text('utf-8'))
+            if isinstance(obj, dict) and isinstance(obj.get('problems'), dict):
+                cached = obj
+        except (OSError, ValueError):
+            cached = None
+    b_ts = _parse_iso_utc((bundled or {}).get('capturedAt'))
+    c_ts = _parse_iso_utc((cached or {}).get('capturedAt'))
+    if cached and (not b_ts or (c_ts and c_ts >= b_ts)):
+        snap, src = cached, 'cache'
+    elif bundled:
+        snap, src = bundled, 'bundled'
+    else:
+        return {'snapshot': None, 'sourceType': 'none', 'stale': True, 'ageDays': None}
+    ts = _parse_iso_utc(snap.get('capturedAt'))
+    age_days = round((dt.datetime.now(dt.timezone.utc) - ts).total_seconds() / 86400.0, 2) if ts else None
+    return {'snapshot': snap, 'sourceType': src, 'stale': age_days is None or age_days >= 7, 'ageDays': age_days}
+
+
+def _codetop_canonical_id(raw_id):
+    raw = str(raw_id or '').strip()
+    if raw in CODETOP_SPECIAL_IDS:
+        return CODETOP_SPECIAL_IDS[raw]
+    if raw.isdigit():
+        return int(raw)
+    return None
+
+
+def _compute_codetop_heat(value, rank, last_asked, weekly_delta, now_utc):
+    days_ago = 9999
+    if last_asked:
+        try:
+            last_d = dt.date.fromisoformat(last_asked[:10])
+            cap_d = now_utc.astimezone(dt.timezone(dt.timedelta(hours=8))).date()
+            days_ago = (cap_d - last_d).days
+        except ValueError:
+            days_ago = 9999
+    if value >= 300 or (0 < rank <= 20):
+        level = 'blazing'
+    elif value >= 120 or (value >= 80 and days_ago <= 45):
+        level = 'hot'
+    elif value >= 40:
+        level = 'warm'
+    else:
+        level = 'cool'
+    return {'heatLevel': level, 'heatLabel': CODETOP_HEAT_LABELS[level], 'rising': weekly_delta >= 3}
+
+
+def _fetch_json_url(url, timeout=15):
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 Hot100ACM'})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode('utf-8'))
+
+
+def refresh_codetop_frequency(data_dir, mode='snapshot'):
+    cache_path = Path(data_dir) / 'codetop-frequency.json'
+    current = load_codetop_frequency(data_dir).get('snapshot')
+    if mode == 'snapshot':
+        snap = _fetch_json_url(CODETOP_SNAPSHOT_URL, timeout=15)
+        if not isinstance(snap, dict) or not isinstance(snap.get('problems'), dict):
+            raise ValueError('周快照格式无效')
+    elif mode == 'live':
+        tr_problems = json.loads((ROOT / 'dist/training/data/problems.json').read_text('utf-8'))
+        tracked = {int(p['id']) for p in tr_problems}
+        global_items = {}
+        top100_ids = []
+        global_count = 0
+        for page in range(1, 26):
+            data = _fetch_json_url(f'https://codetop.cc/api/questions/?page={page}&ordering=-frequency', timeout=12)
+            if page == 1:
+                global_count = int(data.get('count') or 0)
+            rows = data.get('list') or []
+            if not rows:
+                break
+            for offset, item in enumerate(rows, start=1):
+                rank = (page - 1) * 20 + offset
+                lc = item.get('leetcode') or {}
+                cid = _codetop_canonical_id(lc.get('frontend_question_id'))
+                if rank <= 100 and cid is not None and cid not in top100_ids:
+                    top100_ids.append(cid)
+                if cid is not None and cid in tracked and cid not in global_items:
+                    raw_time = item.get('time') or ''
+                    parsed_t = _parse_iso_utc(raw_time)
+                    last_asked = parsed_t.astimezone(dt.timezone(dt.timedelta(hours=8))).strftime('%Y-%m-%d') if parsed_t else raw_time[:10]
+                    global_items[cid] = {'rank': rank, 'value': int(item.get('value') or 0), 'lastAsked': last_asked}
+            if page >= 5 and tracked.issubset(global_items.keys()):
+                break
+        now_utc = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+        captured_at = now_utc.isoformat()
+        iso = now_utc.astimezone(dt.timezone(dt.timedelta(hours=8))).isocalendar()
+        week_key = f'{iso.year}-W{iso.week:02d}'
+        prev_map = (current or {}).get('problems') or {}
+        problems_out = {}
+        same_week = bool(current and current.get('weekKey') == week_key)
+        for pid in sorted(tracked):
+            key = str(pid)
+            prev = prev_map.get(key) or {}
+            cur = global_items.get(pid)
+            rank = cur['rank'] if cur else int(prev.get('rank') or 999)
+            value = cur['value'] if cur else int(prev.get('value') or 0)
+            last_asked = (cur or {}).get('lastAsked') or prev.get('lastAsked', '')
+            base_val = prev.get('prevValue') if same_week else prev.get('value')
+            base_rank = prev.get('prevRank') if same_week else prev.get('rank')
+            has_prev = base_val is not None and int(base_val or 0) > 0
+            prev_val = int(base_val) if has_prev else value
+            prev_rank = int(base_rank) if (has_prev and base_rank is not None) else rank
+            delta = value - prev_val
+            rank_delta = (prev_rank - rank) if (prev_rank < 999 and rank < 999) else 0
+            problems_out[key] = {
+                'rank': rank, 'prevRank': prev_rank, 'rankDelta': rank_delta,
+                'value': value, 'prevValue': prev_val, 'weeklyDelta': delta,
+                'lastAsked': last_asked, 'companies': prev.get('companies') or [],
+                'updatedAt': captured_at,
+                **_compute_codetop_heat(value, rank, last_asked, delta, now_utc),
+            }
+        top_movers = sorted(
+            [{'id': int(k), 'weeklyDelta': v['weeklyDelta'], 'rankDelta': v['rankDelta'], 'value': v['value'], 'rank': v['rank'], 'heatLevel': v['heatLevel']}
+             for k, v in problems_out.items() if v['weeklyDelta'] > 0 or v['rankDelta'] > 0],
+            key=lambda x: (-x['weeklyDelta'], -x['rankDelta'], -x['value'])
+        )[:15]
+        prev_top = [int(x) for x in ((current or {}).get('top100Ids') or [])]
+        history = [h for h in ((current or {}).get('weeklyHistory') or []) if h.get('weekKey') != week_key]
+        history.insert(0, {
+            'weekKey': week_key, 'capturedAt': captured_at, 'topMovers': top_movers,
+            'enteredTop100': [x for x in top100_ids if prev_top and x not in prev_top],
+            'droppedTop100': [x for x in prev_top if top100_ids and x not in top100_ids],
+        })
+        snap = {
+            'schemaVersion': 1, 'weekKey': week_key, 'capturedAt': captured_at,
+            'previousCapturedAt': (current or {}).get('capturedAt'),
+            'source': 'https://codetop.cc/api/questions/',
+            'companiesSource': 'https://codetop.cc/api/companies/',
+            'globalCount': global_count,
+            'companyCount': (current or {}).get('companyCount', 0),
+            'trackedCount': len(tracked), 'top100Ids': top100_ids,
+            'problems': problems_out, 'weeklyHistory': history[:12],
+        }
+    else:
+        raise ValueError('不支持的刷新模式')
+
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = cache_path.with_suffix('.json.tmp')
+    tmp.write_text(json.dumps(snap, ensure_ascii=False, indent=1), 'utf-8')
+    os.replace(tmp, cache_path)
+    return {'snapshot': snap, 'sourceType': 'cache', 'stale': False, 'ageDays': 0}
 
 APP_ID = 'hot100-acm-local-v2'
 ROOT = Path(__file__).resolve().parent
@@ -25,7 +196,7 @@ DEFAULT_DATA = (Path.home() / 'Library/Application Support' if sys.platform == '
 
 def instance_id():
     digest = hashlib.sha256(os.path.normcase(str(ROOT)).encode('utf-8'))
-    for name in ('local_server.py', 'sync_transport.py', 'leetcode_session.py', 'leetcode_browser.cjs', 'dist/index.html', 'dist/app.js', 'dist/local.js', 'dist/code-hints.js', 'dist/practice.js', 'dist/test-workspace.js', 'dist/study-ui.js', 'dist/study-plan.js', 'dist/sync-core.js', 'dist/sync-controller.js', 'dist/training/index.html', 'dist/training/app.js', 'native_judge/judge.js', 'native_judge/runner.js', 'native_judge/clangd_completion.py'):
+    for name in ('local_server.py', 'sync_transport.py', 'leetcode_session.py', 'leetcode_browser.cjs', 'dist/index.html', 'dist/app.js', 'dist/local.js', 'dist/codetop-ui.js', 'dist/code-hints.js', 'dist/practice.js', 'dist/test-workspace.js', 'dist/study-ui.js', 'dist/study-plan.js', 'dist/sync-core.js', 'dist/sync-controller.js', 'dist/training/index.html', 'dist/training/app.js', 'native_judge/judge.js', 'native_judge/runner.js', 'native_judge/clangd_completion.py'):
         digest.update((ROOT / name).read_bytes())
     return digest.hexdigest()
 
@@ -390,6 +561,8 @@ def _make_server(port, data_dir, leases):
                         return self.reply(500, {'error': '同步配置无法读取'})
                 if path == '/api/leetcode/status':
                     return self.reply(200, leetcode.status())
+                if path == '/api/codetop/frequency':
+                    return self.reply(200, load_codetop_frequency(store.directory))
                 return self.reply(404, {'error': '没有这个接口'})
             if path in ('/', '/index.html', '/training', '/training/', '/training/index.html'):
                 filename = ROOT / 'dist' / ('training/index.html' if path.startswith('/training') else 'index.html')
@@ -543,6 +716,16 @@ def _make_server(port, data_dir, leases):
                 except (OSError, ValueError, subprocess.SubprocessError) as exc:
                     logging.exception('Local judge failed')
                     return self.reply(500, {'ok': False, 'error': str(exc)})
+            if path == '/api/codetop/refresh':
+                try:
+                    size = int(self.headers.get('Content-Length', '0'))
+                    payload = json.loads(self.rfile.read(size)) if size > 0 else {}
+                    mode = str(payload.get('mode') or 'snapshot')
+                    return self.reply(200, refresh_codetop_frequency(store.directory, mode))
+                except (ValueError, TypeError) as exc:
+                    return self.reply(400, {'error': str(exc)})
+                except (OSError, HTTPException) as exc:
+                    return self.reply(502, {'error': f'更新 CodeTop 频次失败：{exc}'})
             if path == '/api/shutdown':
                 self.reply(200, {'ok': True})
                 threading.Thread(target=self.server.shutdown, daemon=True).start()

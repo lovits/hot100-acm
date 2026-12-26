@@ -3,7 +3,7 @@
   "publisher": "lovits",
   "displayName": "Hot100 ACM",
   "description": "在 VS Code 中练习 Hot100：ACM 与核心代码模式、题库组合筛选、本机测试、收藏笔记与间隔复习。",
-  "version": "0.2.90",
+  "version": "0.2.91",
   "icon": "resources/taffy-marketplace.png",
   "engines": {
     "vscode": "^1.107.0",
@@ -206,6 +206,16 @@
       {
         "command": "hot100Pro.caseRunAll",
         "title": "Hot100 ACM: 运行全部测试用例"
+      },
+      {
+        "command": "hot100Pro.codetopWeeklyReport",
+        "title": "Hot100 ACM: 查看每周 CodeTop 频次",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "hot100Pro.refreshCodetop",
+        "title": "Hot100 ACM: 刷新 CodeTop 频次",
+        "icon": "$(sync)"
       }
     ],
     "viewsContainers": {
@@ -372,6 +382,23 @@
           "type": "string",
           "default": "",
           "description": "留空时读取 VS Code 当前环境或编译配置，最后回退系统 PATH。"
+        },
+        "hot100Pro.codetopAutoSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "启动时自动检查 CodeTop 频次快照，超过同步间隔（默认 7 天）自动在后台拉取更新。"
+        },
+        "hot100Pro.codetopSyncIntervalDays": {
+          "type": "integer",
+          "default": 7,
+          "minimum": 1,
+          "maximum": 90,
+          "description": "CodeTop 周频次自动检查间隔（天）。"
+        },
+        "hot100Pro.codetopSnapshotUrl": {
+          "type": "string",
+          "default": "https://raw.githubusercontent.com/lovits/hot100-acm/main/data/codetop-frequency.json",
+          "description": "每周 CodeTop 频次快照 JSON 地址（默认使用 GitHub Actions 定期产出的快照）。"
         }
       }
     },

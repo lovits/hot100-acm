@@ -226,7 +226,7 @@ pickProblem=function(id){
   loadingCode=true;current=p;state.last=p.id;editor.switchProblem(p);loadingCode=false;
   solutionQuery='';solutionTopic='不限';
   bottomTab='input';loadCases();results=null;
-  $('#category-label').textContent=p.category;$('#problem-index').textContent=`${p.order} / 100`;
+  $('#category-label').textContent=p.category;$('#problem-index').textContent=`${p.order} / ${problems.length}`;
   $('#prev').disabled=false;$('#next').disabled=false;expanded.add(p.category);
   renderList();renderContent();renderTest();$('#result-dot').textContent='';$('#runtime-state').innerHTML='<i></i> 准备就绪';persist();
 };
@@ -239,9 +239,13 @@ paths.company='<rect x="3" y="5" width="10" height="8" rx="1.5"/><path d="M6 5V3
 function relatedMetadata(p){
   const freq=trainingIndex.get(p.id)?.freq;
   const companies=freq?.companies||[];
+  const heat=freq&&typeof heatMeta==='function'?heatMeta(freq,codetopSnapshot?.capturedAt):null;
   const chips=(items)=>items.filter(v=>typeof v==='string'&&v.trim()).map(v=>`<span class="topic-chip">${esc(v)}</span>`).join('');
   return `<div class="problem-meta"><div class="tags">${difficultyBadge(p)}
-    ${freq?`<span class="tag" title="CodeTop 最近考察：${esc(freq.lastAsked||'未知')}">🔥 考察 ${esc(freq.value)} 次</span>`:''}
+    ${p.codetopAlias?`<span class="tag">${esc(p.codetopAlias)}</span>`:''}
+    ${heat?`<span class="tag heat-chip heat-${heat.heatLevel}" title="${esc(typeof heatRuleTooltip==='function'?heatRuleTooltip(heat,freq):'CodeTop 最近考察：'+(freq?.lastAsked||'未知'))}">${heat.heatEmoji} ${esc(heat.heatLabel)}</span>`:''}
+    ${heat?(heat.weeklyDelta>0?`<span class="tag ct-delta-tag" title="相对上一周快照新增 ${heat.weeklyDelta} 次考察${heat.rising?'（≥ 3 次触发「本周飙升」）':''}">${heat.rising?'📈 本周飙升':'▲ 本周新增'} +${heat.weeklyDelta} 次</span>`:`<span class="tag ct-delta-zero" title="相对上一周快照本周新增考察 0 次">本周新增 0 次</span>`):''}
+    ${freq?`<span class="tag" title="CodeTop 最近考察：${esc(freq.lastAsked||'未知')}">考察 ${esc(freq.value)} 次</span>`:''}
     <button type="button" class="tag meta-button" data-meta="topics" aria-expanded="false">${icon('tag')}相关标签</button>
     <button type="button" class="tag meta-button companies" data-meta="companies" aria-expanded="false">${icon('company')}相关企业</button>
     <button class="tag hint-link" data-show-hint>${icon('bulb')}提示</button>
@@ -256,7 +260,7 @@ document.addEventListener('click',e=>{
   for(const other of group.querySelectorAll('[data-meta]'))other.setAttribute('aria-expanded',String(open && other===button));
   for(const other of group.querySelectorAll('[data-values]'))other.hidden=!(open && other===panel);
 });
-titleHTML=function(){return `<div class="problem-title-line"><h1><span class="title-id">${current.id}.</span> ${esc(current.title)}</h1><button type="button" class="icon-btn" id="favorite">${icon('star')}</button>${state.accepted.includes(current.id)?`<span class="sp-solved-wrap"><button type="button" class="solved-badge" id="sp-solved" aria-expanded="false">${icon('check')}已解答</button><button type="button" class="sp-reset-one" id="sp-reset-one" hidden>重置</button></span>`:''}</div>${relatedMetadata(current)}`;};
+titleHTML=function(){return `<div class="problem-title-line"><h1><span class="title-id">${esc(current.displayId||current.id)}.</span> ${esc(current.title)}</h1><button type="button" class="icon-btn" id="favorite">${icon('star')}</button>${state.accepted.includes(current.id)?`<span class="sp-solved-wrap"><button type="button" class="solved-badge" id="sp-solved" aria-expanded="false">${icon('check')}已解答</button><button type="button" class="sp-reset-one" id="sp-reset-one" hidden>重置</button></span>`:''}</div>${relatedMetadata(current)}`;};
 function descriptionHTML(){
   return `${titleHTML()}<p class="statement">${esc(current.statement)}</p><h3>输入格式</h3><p class="format-text">${esc(current.input)}</p><h3>输出格式</h3><p class="format-text">${esc(current.output)}</p>${current.tests.slice(0,current.sampleCount).map((test,i)=>`<div class="example"><div class="example-head"><strong>示例 ${i+1}：</strong><button class="text-btn" data-use-case="${i}">用作测试 ${icon('arrow')}</button></div><div class="example-content"><div><label>输入：</label><pre>${esc(test.input)}</pre></div><div><label>输出：</label><pre>${esc(test.output)}</pre></div></div></div>`).join('')}<h3>提示：</h3><div class="constraints">${esc(current.constraints)}</div><details class="hint"><summary>${icon('bulb')}提示 1 ${icon('down')}</summary><p>${esc(current.idea[0])}</p></details>`;
 }
@@ -348,7 +352,8 @@ function topicTagsHTML(problem,withNumber=true){
   const tags=[...new Set((problem.topicTags||[]).filter(tag=>typeof tag==='string'&&tag.trim()))];
   const freq=trainingIndex.get(problem.id)?.freq,company=$('#drawer-company').value;
   const count=company?freq?.companies.find(c=>c.name===company)?.value:freq?.value;
-  return `<span class="topic-tags">${withNumber?`<span class="topic-chip"># ${problem.id}</span>`:''}${count!=null?`<span class="topic-chip frequency-chip" title="CodeTop${company?' · '+esc(company):' · 全部公司'}">${company?esc(company)+' · ':''}考察 ${esc(count)} 次</span>`:''}${tags.slice(0,3).map(tag=>`<span class="topic-chip">${esc(tag)}</span>`).join('')}${tags.length>3?`<span class="topic-chip topic-overflow" tabindex="0" title="${esc(tags.slice(3).join('、'))}">${tags.length-3}+<span class="topic-popover">${tags.slice(3).map(tag=>`<span class="topic-chip">${esc(tag)}</span>`).join('')}</span></span>`:''}</span>`;
+  const heat=freq&&typeof heatMeta==='function'?heatMeta(freq,codetopSnapshot?.capturedAt):null;
+  return `<span class="topic-tags">${withNumber?`<span class="topic-chip"># ${esc(problem.displayId||problem.id)}</span>`:''}${heat?`<span class="topic-chip heat-chip heat-${heat.heatLevel}" title="${esc(typeof heatRuleTooltip==='function'?heatRuleTooltip(heat,freq):'')}">${heat.heatEmoji} ${esc(heat.heatLabel)}</span>`:''}${heat?(heat.weeklyDelta>0?`<span class="topic-chip ct-delta-tag" title="相对上一周快照本周新增考察 ${heat.weeklyDelta} 次${heat.rising?'（≥ 3 次触发「本周飙升」）':''}">${heat.rising?'📈 本周飙升':'▲ 本周新增'} +${heat.weeklyDelta} 次</span>`:`<span class="topic-chip ct-delta-zero" title="相对上一周快照本周新增考察 0 次">本周新增 0 次</span>`):''}${count!=null?`<span class="topic-chip frequency-chip" title="CodeTop${company?' · '+esc(company):' · 全部公司'}">${company?esc(company)+' · ':''}考察 ${esc(count)} 次</span>`:''}${tags.slice(0,3).map(tag=>`<span class="topic-chip">${esc(tag)}</span>`).join('')}${tags.length>3?`<span class="topic-chip topic-overflow" tabindex="0" title="${esc(tags.slice(3).join('、'))}">${tags.length-3}+<span class="topic-popover">${tags.slice(3).map(tag=>`<span class="topic-chip">${esc(tag)}</span>`).join('')}</span></span>`:''}</span>`;
 }
 const trainingIndex = new Map();
 async function loadTrainingIndex(){
@@ -370,20 +375,43 @@ window.addEventListener('pageshow',e=>{if(e.persisted) location.reload();});
 function catalogRow(problem,directory=false){
   const selected=directory&&problem.id===current?.id;
   const done=state.accepted.includes(problem.id);
-  const inside=`<span class="catalog-status ${done?'accepted':''}">${done?icon('check'):''}</span><span class="catalog-question"><span class="catalog-headline"><span class="catalog-name">${directory?problem.id+'. ':''}${esc(problem.title)}</span>${state.favorites.includes(problem.id)?icon('star'):''}${difficultyBadge(problem)}</span>${state.showTopicTags!==false?topicTagsHTML(problem,!directory):''}</span>`;
+  const inside=`<span class="catalog-status ${done?'accepted':''}">${done?icon('check'):''}</span><span class="catalog-question"><span class="catalog-headline"><span class="catalog-name">${directory?esc(problem.displayId||problem.id)+'. ':''}${esc(problem.title)}</span>${state.favorites.includes(problem.id)?icon('star'):''}${difficultyBadge(problem)}</span>${state.showTopicTags!==false?topicTagsHTML(problem,!directory):''}</span>`;
   return directory?`<button class="problem-row directory-row ${selected?'selected':''}" data-problem="${problem.id}" ${selected?'aria-current="true"':''}>${inside}</button>`:`<a class="catalog-row" href="#/problems/${problem.id}/description">${inside}</a>`;
 }
 renderList=function(){
   if(!document.body.classList.contains('sidebar-open'))return;
-  const filtered=problems.filter(p=>(!$('#drawer-company').value||trainingIndex.get(p.id)?.freq?.companies?.some(c=>c.name===$('#drawer-company').value))&&(!query||`${p.title} ${p.id} ${p.category} ${(p.topicTags||[]).join(' ')}`.toLowerCase().includes(query.toLowerCase()))&&(!filterDifficulty||p.difficulty===filterDifficulty)&&(!categoryFilter||p.category===categoryFilter)&&(!filterStatus||(filterStatus==='done'?state.accepted.includes(p.id):filterStatus==='todo'?!state.accepted.includes(p.id):state.favorites.includes(p.id))));
+  const collectionFilter=$('#drawer-collection')?.value||'';
+  const heatFilter=$('#drawer-heat')?.value||'';
+  const filtered=problems.filter(p=>{
+    const cols=p.collections||['hot100'];
+    if(collectionFilter==='hot100'&&!cols.includes('hot100'))return false;
+    if(collectionFilter==='codetop100'&&!cols.includes('codetop100'))return false;
+    if(collectionFilter==='both'&&!(cols.includes('hot100')&&cols.includes('codetop100')))return false;
+    const freq=trainingIndex.get(p.id)?.freq;
+    if(heatFilter){
+      const meta=typeof heatMeta==='function'?heatMeta(freq,codetopSnapshot?.capturedAt):null;
+      if(heatFilter==='rising'&&!meta?.rising)return false;
+      if(heatFilter!=='rising'&&meta?.heatLevel!==heatFilter)return false;
+    }
+    const needle=query.toLowerCase();
+    const hay=`${p.title} ${p.id} ${p.displayId||''} ${p.codetopAlias||''} ${(p.aliases||[]).join(' ')} ${p.category} ${(p.topicTags||[]).join(' ')}`.toLowerCase();
+    return (! $('#drawer-company').value||freq?.companies?.some(c=>c.name===$('#drawer-company').value))
+      &&(!needle||hay.includes(needle))
+      &&(!filterDifficulty||p.difficulty===filterDifficulty)
+      &&(!categoryFilter||p.category===categoryFilter)
+      &&(!filterStatus||(filterStatus==='done'?state.accepted.includes(p.id):filterStatus==='todo'?!state.accepted.includes(p.id):state.favorites.includes(p.id)));
+  });
   $('#list-label').innerHTML=`${esc(categoryFilter||'全部题目')} <b>${filtered.length}</b>`;
-  $('#clear-filter').hidden=!(query||filterDifficulty||filterStatus||categoryFilter||$('#drawer-company').value||$('#drawer-sort').value!=='hot');
+  $('#clear-filter').hidden=!(query||filterDifficulty||filterStatus||categoryFilter||collectionFilter||heatFilter||$('#drawer-company').value||$('#drawer-sort').value!=='hot');
   const categories=[...new Set(filtered.map(p=>p.category))];
   $('#problem-list').innerHTML=categories.map(category=>`<section class="directory-group"><h3>${esc(category)}</h3>${filtered.filter(p=>p.category===category).map(p=>catalogRow(p,true)).join('')}</section>`).join('')||'<div class="empty-list">没有找到符合条件的题目</div>';
   const sort=$('#drawer-sort').value;
   if(sort!=='topic'&&filtered.length)$('#problem-list').innerHTML=sortedProblems(filtered,sort).map(p=>catalogRow(p,true)).join('');
-  $('#solved-count').textContent=state.accepted.length;
-  $('#progress-fill').style.width=state.accepted.length+'%';
+  const pool=collectionFilter?problems.filter(p=>{const cols=p.collections||['hot100'];return collectionFilter==='both'?cols.includes('hot100')&&cols.includes('codetop100'):cols.includes(collectionFilter);}):problems;
+  const solvedInPool=pool.filter(p=>state.accepted.includes(p.id)).length;
+  $('#solved-count').textContent=solvedInPool;
+  if($('#total-count'))$('#total-count').textContent=pool.length;
+  $('#progress-fill').style.width=(pool.length?Math.round(solvedInPool/pool.length*100):0)+'%';
   $('#drawer-show-tags').checked=state.showTopicTags!==false;
 };
 function setTopicTags(show){
@@ -395,11 +423,13 @@ function sortedProblems(rows,sort){
   const levels=['简单','中等','困难'];
   const company=$('#drawer-company').value;
   const rank=p=>company?-(trainingIndex.get(p.id)?.freq?.companies.find(c=>c.name===company)?.value||0):(trainingIndex.get(p.id)?.freq?.rank??Infinity);
-  return rows.slice().sort((a,b)=>(sort==='hot'?rank(a)-rank(b):sort==='difficulty'?levels.indexOf(a.difficulty)-levels.indexOf(b.difficulty):0)||a.id-b.id);
+  const delta=p=>-(trainingIndex.get(p.id)?.freq?.weeklyDelta||0);
+  const rDelta=p=>-(trainingIndex.get(p.id)?.freq?.rankDelta||0);
+  return rows.slice().sort((a,b)=>(sort==='hot'?rank(a)-rank(b):sort==='rising'?(delta(a)-delta(b)||rDelta(a)-rDelta(b)||rank(a)-rank(b)):sort==='difficulty'?levels.indexOf(a.difficulty)-levels.indexOf(b.difficulty):0)||a.id-b.id);
 }
 progress=function(){
   saveCode();
-  modal('学习进度与本地备份',`<div class="stats-grid"><div class="stat"><b>${state.accepted.length}</b><span>已通过 / 100</span></div><div class="stat"><b>${state.favorites.length}</b><span>已收藏</span></div><div class="stat"><b>${Object.values(state.history).flat().length}</b><span>提交记录</span></div></div><p>代码、进度、笔记和记录自动保存到电脑。更新网站文件不会覆盖这些数据。</p><p class="data-path">进度文件　<code>${esc(session.directory)}${session.directory.includes('\\')?'\\':'/'}learning.json</code></p><div class="solution-actions"><button class="button" id="change-directory">更改保存位置</button><button class="button submit" id="export-v2">导出完整备份</button><button class="button" id="import-v2">导入旧版 / 本地备份</button></div><input id="import-file-v2" type="file" accept=".json" hidden><p class="small muted">在线版记录需先在原网址导出 JSON，再在此导入。导入会合并提交记录，原有同题代码保留恢复副本。</p><details><summary>代码恢复副本（${state.conflicts.length}）</summary>${state.conflicts.slice().reverse().map((c,i)=>`<div class="recovery-row"><span>${c.id} · ${c.key==='notes'?'笔记':'代码'} · ${new Date(c.time).toLocaleString('zh-CN')}</span><button class="text-btn" data-recovery="${state.conflicts.length-1-i}">下载副本</button></div>`).join('')||'<p class="muted">暂无副本</p>'}</details>`);
+  modal('学习进度与本地备份',`<div class="stats-grid"><div class="stat"><b>${state.accepted.length}</b><span>已通过 / ${problems.length}</span></div><div class="stat"><b>${state.favorites.length}</b><span>已收藏</span></div><div class="stat"><b>${Object.values(state.history).flat().length}</b><span>提交记录</span></div></div><p>代码、进度、笔记和记录自动保存到电脑。更新网站文件不会覆盖这些数据。</p><p class="data-path">进度文件　<code>${esc(session.directory)}${session.directory.includes('\\')?'\\':'/'}learning.json</code></p><div class="solution-actions"><button class="button" id="change-directory">更改保存位置</button><button class="button submit" id="export-v2">导出完整备份</button><button class="button" id="import-v2">导入旧版 / 本地备份</button></div><input id="import-file-v2" type="file" accept=".json" hidden><p class="small muted">在线版记录需先在原网址导出 JSON，再在此导入。导入会合并提交记录，原有同题代码保留恢复副本。</p><details><summary>代码恢复副本（${state.conflicts.length}）</summary>${state.conflicts.slice().reverse().map((c,i)=>`<div class="recovery-row"><span>${c.id} · ${c.key==='notes'?'笔记':'代码'} · ${new Date(c.time).toLocaleString('zh-CN')}</span><button class="text-btn" data-recovery="${state.conflicts.length-1-i}">下载副本</button></div>`).join('')||'<p class="muted">暂无副本</p>'}</details>`);
   $('#change-directory').onclick=storageSettings;
   $('#export-v2').onclick=()=>{const {cloudSync,pendingCloudReset,storageNamespace,...backup}=state;download('hot100-acm-backup.json',JSON.stringify({app:KEY,schemaVersion:2,...backup},null,2),'application/json');};
   $('#import-v2').onclick=()=>$('#import-file-v2').click();
@@ -422,13 +452,15 @@ async function boot(){
   document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))document.body.classList.add('keyboard-navigation');});
   document.addEventListener('pointerdown',()=>document.body.classList.remove('keyboard-navigation'));
 
-  const [problemResponse]=await Promise.all([fetch('problems.json'),loadSession(),loadTrainingIndex(),loadAuthorLibrary()]);await init(problemResponse);bindPractice();mergeTrainingProgress();installStudyUI();installCloudSync();installLeetCode();
+  const [problemResponse,,, , codetopData]=await Promise.all([fetch('problems.json'),loadSession(),loadTrainingIndex(),loadAuthorLibrary(),typeof fetchCodetopFrequency==='function'?fetchCodetopFrequency():Promise.resolve(null)]);await init(problemResponse);bindPractice();mergeTrainingProgress();if(codetopData){if(codetopData.sourceType)codetopSourceType=codetopData.sourceType;if(codetopData.snapshot&&typeof applyCodetopSnapshot==='function')applyCodetopSnapshot(codetopData.snapshot);if(typeof scheduleCodetopRefreshIfStale==='function')scheduleCodetopRefreshIfStale(codetopData);}if(typeof installCodetopUI==='function')installCodetopUI();installStudyUI();installCloudSync();installLeetCode();
   for(const category of new Set(problems.map(p=>p.category)))$('#drawer-category').add(new Option(category,category));
   for(const company of [...new Set([...trainingIndex.values()].flatMap(p=>(p.freq?.companies||[]).map(c=>c.name)))].sort((a,b)=>a.localeCompare(b,'zh-CN')))$('#drawer-company').add(new Option(company,company));
   $('#drawer-category').onchange=e=>{categoryFilter=e.target.value;renderList();};
   $('#drawer-company').onchange=$('#drawer-sort').onchange=renderList;
+  if($('#drawer-collection'))$('#drawer-collection').onchange=renderList;
+  if($('#drawer-heat'))$('#drawer-heat').onchange=renderList;
   const clear=$('#clear-filter').onclick;
-  $('#clear-filter').onclick=()=>{$('#drawer-company').value=$('#drawer-category').value='';$('#drawer-sort').value='hot';clear();};
+  $('#clear-filter').onclick=()=>{if($('#drawer-collection'))$('#drawer-collection').value='';if($('#drawer-heat'))$('#drawer-heat').value='';$('#drawer-company').value=$('#drawer-category').value='';$('#drawer-sort').value='hot';clear();};
   installFilterMenus();
   // Keep the editor mounted while changing only the left content panel.
   $('.top-right').prepend($('#timer'));
@@ -444,6 +476,7 @@ async function boot(){
   $('#sidebar').inert=true;$('#sidebar').setAttribute('aria-label','题库抽屉');
   $('#nav-problems').onclick=()=>document.body.classList.contains('sidebar-open')?closeDrawer():openDrawer();
   $('#drawer-show-tags').onchange=e=>setTopicTags(e.target.checked);
+  if($('#drawer-heat-rules'))$('#drawer-heat-rules').onclick=()=>{if(typeof openHeatRulesModal==='function')openHeatRulesModal();};
   $('#sidebar-toggle').onclick=closeDrawer;$('#drawer-backdrop').onclick=closeDrawer;
   $('#collapse-tests').onclick=()=>{const collapsed=document.body.classList.toggle('tests-collapsed');state.testsCollapsed=collapsed;$('#collapse-tests').setAttribute('aria-expanded',String(!collapsed));persist();};
   document.body.classList.toggle('tests-collapsed',!!state.testsCollapsed);

@@ -74,6 +74,11 @@ function arrayPrint(type,v,size='rs',cols='rc',depth=0){
  const i='h'+depth;return `putchar('[');for(int ${i}=0;${i}<${size};${i}++){if(${i})putchar(',');${arrayPrint(type.slice(0,-2),v+'['+i+']',cols+'['+i+']',cols,depth+1)}}putchar(']');`;
 }
 function buildCDriver(p,code,tests){
+ if(p.core.kind==='rand10'){
+  const rand7='static uint64_t _hot100_rng_state = 20261226ULL;\nstatic int rand7(void){ _hot100_rng_state = _hot100_rng_state * 6364136223846793005ULL + 1442695040888963407ULL; return (int)(((_hot100_rng_state >> 32) % 7ULL) + 1ULL); }\n';
+  const cases=tests.map((test,ci)=>`case ${ci}:{int n=${Number(test.args[0])};printf("{\\"got\\":[");for(int i=0;i<n;i++){if(i)putchar(',');printf("%d",${p.core.method}());}printf("]}");break;}`);
+  return header+'\n'+rand7+'\n'+code+'\n'+output+'\nint main(int argc,char**argv){if(argc!=2)return 2;switch(atoi(argv[1])){'+cases.join('\n')+'default:return 2;}return 0;}';
+ }
  const sigs=signatures(p.officialTemplates.c);if(!sigs.length)throw Error('Missing C signature '+p.id);
  const cases=tests.map((test,ci)=>{
   const lines=[`case ${ci}:{int rs=0;int*rc=NULL;`],shared={};

@@ -217,9 +217,35 @@ def _to_json(v):
 function buildPythonDriver({ core, code, cases }) {
   const lines = [];
   lines.push(PY_PREAMBLE);
+  if (core.kind === 'rand10') {
+    lines.push('\nimport random as _hot100_random\n_hot100_rng = _hot100_random.Random(20261226)\ndef rand7():\n    return _hot100_rng.randint(1, 7)\n');
+  }
   lines.push('\n# ===== 用户代码 =====\n');
   lines.push(code);
   lines.push('\n# ===== 评测驱动 =====\n');
+
+  if (core.kind === 'rand10') {
+    lines.push(`CASES = ${pyLiteral(cases)}\n`);
+    lines.push(`
+def main():
+    result = []
+    method = getattr(Solution(), ${JSON.stringify(core.method)}) if "Solution" in globals() else ${core.method}
+    for c in CASES:
+        entry = {'args': c.get('args', [])}
+        try:
+            n = int(c['args'][0])
+            got = [int(method()) for _ in range(n)]
+            entry['expected'] = c['expected']
+            entry['got'] = got
+            entry['ok'] = True
+        except Exception as e:
+            entry.update({'ok': False, 'error': '%s: %s' % (type(e).__name__, e)})
+        result.append(entry)
+    print(json.dumps(result, ensure_ascii=False))
+main()
+`);
+    return lines.join('\n');
+  }
 
   if (core.kind === 'ops') {
     lines.push(`CASES = ${pyLiteral(cases)}\n`);
@@ -704,9 +730,45 @@ function cppReturnCanon(returnsType, valueExpr) {
 function buildCppDriver({ core, code, cases }) {
   const parts = [];
   parts.push(CPP_PREAMBLE);
+  if (core.kind === 'rand10') {
+    parts.push(`\nstatic uint64_t _hot100_rng_state = 20261226ULL;\nstatic int rand7() {\n    _hot100_rng_state = _hot100_rng_state * 6364136223846793005ULL + 1442695040888963407ULL;\n    return (int)(((_hot100_rng_state >> 32) % 7ULL) + 1ULL);\n}\n`);
+  }
   parts.push('\n// ===== 用户代码 =====\n');
   parts.push(code);
   parts.push('\n// ===== 评测驱动 =====\n');
+
+  if (core.kind === 'rand10') {
+    parts.push(`
+int main(int argc, char** argv) {
+    if (argc < 2) { cerr << "missing cases file"; return 1; }
+    ifstream in(argv[1]);
+    string s((istreambuf_iterator<char>(in)), istreambuf_iterator<char>());
+    size_t idx = 0;
+    JVal root = parseJson(s, idx);
+    cout << "[";
+    for (size_t ci = 0; ci < root.arr.size(); ci++) {
+        const auto& c = root.arr[ci];
+        if (ci) cout << ",";
+        try {
+            int n = (int)c.arr[0].arr[0].num;
+            ${core.className} _sol;
+            Canon got; got.t = Canon::ARR;
+            for (int i = 0; i < n; i++) {
+                Canon v; v.t = Canon::NUM; v.num = _sol.${core.method}();
+                got.arr.push_back(v);
+            }
+            cout << "{\\"ok\\":true,\\"got\\":" << toJson(got) << "}";
+        } catch (const exception& ex) {
+            Canon error; error.t = Canon::STR; error.str = ex.what();
+            cout << "{\\"ok\\":false,\\"error\\":" << toJson(error) << "}";
+        }
+    }
+    cout << "]\\n";
+    return 0;
+}
+`);
+    return parts.join('\n');
+  }
 
   if (core.kind === 'ops') {
     const cls = core.className;

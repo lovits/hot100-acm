@@ -5,11 +5,15 @@
 
 export interface Hot100Question {
     category: string;           // 分类（中英文）
-    frontendQuestionId: string; // 题目序号
+    frontendQuestionId: string; // 题目序号（内部规范数字 ID）
     difficulty: string;         // 难度（EASY/MEDIUM/HARD，与列表 API 枚举一致）
     titleSlug: string;          // 题目slug（用于API查询）
     titleCn: string;            // 中文标题
     titleEn: string;            // 英文标题
+    displayId?: string;         // 展示题号（如 "LCR 140"）
+    codetopAlias?: string;      // CodeTop 别名（如 "补充题4 · 手撕快速排序"）
+    aliases?: string[];         // 可搜索别名
+    collections?: Array<'hot100' | 'codetop100'>;
 }
 
 // 分类顺序（保持CSV中的顺序）
@@ -333,5 +337,64 @@ export function getQuestionCategory(frontendQuestionId: string): string | undefi
  * 根据题目ID获取titleSlug
  */
 export function getTitleSlug(frontendQuestionId: string): string | undefined {
-    return ID_TO_SLUG.get(frontendQuestionId);
+    return ALL_ID_TO_SLUG.get(frontendQuestionId);
+}
+
+/**
+ * CodeTop 100 补充的 33 道非 Hot 100 题目（与 Hot 100 重合 67 题，去重后总计 133 题）
+ */
+export const CODETOP_100_EXTRA_LIST: Hot100Question[] = [
+    { category: "数组 (Array)", frontendQuestionId: "912", displayId: "912", codetopAlias: "补充题4 · 手撕快速排序", aliases: ["补充题4", "手撕快速排序", "912"], difficulty: "MEDIUM", titleSlug: "sort-an-array", titleCn: "排序数组", titleEn: "Sort an Array", collections: ["codetop100"] },
+    { category: "双指针 (Two Pointers)", frontendQuestionId: "88", difficulty: "EASY", titleSlug: "merge-sorted-array", titleCn: "合并两个有序数组", titleEn: "Merge Sorted Array", collections: ["codetop100"] },
+    { category: "链表 (Linked List)", frontendQuestionId: "92", difficulty: "MEDIUM", titleSlug: "reverse-linked-list-ii", titleCn: "反转链表 II", titleEn: "Reverse Linked List II", collections: ["codetop100"] },
+    { category: "二叉树 (Binary Tree)", frontendQuestionId: "103", difficulty: "MEDIUM", titleSlug: "binary-tree-zigzag-level-order-traversal", titleCn: "二叉树的锯齿形层序遍历", titleEn: "Binary Tree Zigzag Level Order Traversal", collections: ["codetop100"] },
+    { category: "链表 (Linked List)", frontendQuestionId: "143", difficulty: "MEDIUM", titleSlug: "reorder-list", titleCn: "重排链表", titleEn: "Reorder List", collections: ["codetop100"] },
+    { category: "双指针 (Two Pointers)", frontendQuestionId: "415", difficulty: "EASY", titleSlug: "add-strings", titleCn: "字符串相加", titleEn: "Add Strings", collections: ["codetop100"] },
+    { category: "链表 (Linked List)", frontendQuestionId: "82", difficulty: "MEDIUM", titleSlug: "remove-duplicates-from-sorted-list-ii", titleCn: "删除排序链表中的重复元素 II", titleEn: "Remove Duplicates from Sorted List II", collections: ["codetop100"] },
+    { category: "回溯 (Backtracking)", frontendQuestionId: "93", difficulty: "MEDIUM", titleSlug: "restore-ip-addresses", titleCn: "复原 IP 地址", titleEn: "Restore IP Addresses", collections: ["codetop100"] },
+    { category: "双指针 (Two Pointers)", frontendQuestionId: "165", difficulty: "MEDIUM", titleSlug: "compare-version-numbers", titleCn: "比较版本号", titleEn: "Compare Version Numbers", collections: ["codetop100"] },
+    { category: "二分查找 (Binary Search)", frontendQuestionId: "704", difficulty: "EASY", titleSlug: "binary-search", titleCn: "二分查找", titleEn: "Binary Search", collections: ["codetop100"] },
+    { category: "二分查找 (Binary Search)", frontendQuestionId: "69", difficulty: "EASY", titleSlug: "sqrtx", titleCn: "x 的平方根", titleEn: "Sqrt(x)", collections: ["codetop100"] },
+    { category: "栈 (Stack)", frontendQuestionId: "232", difficulty: "EASY", titleSlug: "implement-queue-using-stacks", titleCn: "用栈实现队列", titleEn: "Implement Queue using Stacks", collections: ["codetop100"] },
+    { category: "数组 (Array)", frontendQuestionId: "43", difficulty: "MEDIUM", titleSlug: "multiply-strings", titleCn: "字符串相乘", titleEn: "Multiply Strings", collections: ["codetop100"] },
+    { category: "技巧 (Bit Manipulation / Math)", frontendQuestionId: "8", difficulty: "MEDIUM", titleSlug: "string-to-integer-atoi", titleCn: "字符串转换整数 (atoi)", titleEn: "String to Integer (atoi)", collections: ["codetop100"] },
+    { category: "双指针 (Two Pointers)", frontendQuestionId: "151", difficulty: "MEDIUM", titleSlug: "reverse-words-in-a-string", titleCn: "反转字符串中的单词", titleEn: "Reverse Words in a String", collections: ["codetop100"] },
+    { category: "链表 (Linked List)", frontendQuestionId: "100294", displayId: "LCR 140", codetopAlias: "剑指 Offer 22 · 链表中倒数第k个节点", aliases: ["剑指 Offer 22", "LCR 140", "链表中倒数第k个节点", "100294"], difficulty: "EASY", titleSlug: "lian-biao-zhong-dao-shu-di-kge-jie-dian-lcof", titleCn: "训练计划 II", titleEn: "Training Plan II", collections: ["codetop100"] },
+    { category: "二叉树 (Binary Tree)", frontendQuestionId: "129", difficulty: "MEDIUM", titleSlug: "sum-root-to-leaf-numbers", titleCn: "求根节点到叶节点数字之和", titleEn: "Sum Root to Leaf Numbers", collections: ["codetop100"] },
+    { category: "图论 (Graph)", frontendQuestionId: "695", difficulty: "MEDIUM", titleSlug: "max-area-of-island", titleCn: "岛屿的最大面积", titleEn: "Max Area of Island", collections: ["codetop100"] },
+    { category: "技巧 (Bit Manipulation / Math)", frontendQuestionId: "470", difficulty: "MEDIUM", titleSlug: "implement-rand10-using-rand7", titleCn: "用 Rand7() 实现 Rand10()", titleEn: "Implement Rand10() Using Rand7()", collections: ["codetop100"] },
+    { category: "贪心 (Greedy)", frontendQuestionId: "122", difficulty: "MEDIUM", titleSlug: "best-time-to-buy-and-sell-stock-ii", titleCn: "买卖股票的最佳时机 II", titleEn: "Best Time to Buy and Sell Stock II", collections: ["codetop100"] },
+    { category: "二叉树 (Binary Tree)", frontendQuestionId: "110", difficulty: "EASY", titleSlug: "balanced-binary-tree", titleCn: "平衡二叉树", titleEn: "Balanced Binary Tree", collections: ["codetop100"] },
+    { category: "多维动态规划 (Multi-dimensional DP)", frontendQuestionId: "221", difficulty: "MEDIUM", titleSlug: "maximal-square", titleCn: "最大正方形", titleEn: "Maximal Square", collections: ["codetop100"] },
+    { category: "贪心 (Greedy)", frontendQuestionId: "179", difficulty: "MEDIUM", titleSlug: "largest-number", titleCn: "最大数", titleEn: "Largest Number", collections: ["codetop100"] },
+    { category: "数组 (Array)", frontendQuestionId: "14", difficulty: "EASY", titleSlug: "longest-common-prefix", titleCn: "最长公共前缀", titleEn: "Longest Common Prefix", collections: ["codetop100"] },
+    { category: "二叉树 (Binary Tree)", frontendQuestionId: "662", difficulty: "MEDIUM", titleSlug: "maximum-width-of-binary-tree", titleCn: "二叉树最大宽度", titleEn: "Maximum Width of Binary Tree", collections: ["codetop100"] },
+    { category: "二叉树 (Binary Tree)", frontendQuestionId: "144", difficulty: "EASY", titleSlug: "binary-tree-preorder-traversal", titleCn: "二叉树的前序遍历", titleEn: "Binary Tree Preorder Traversal", collections: ["codetop100"] },
+    { category: "二分查找 (Binary Search)", frontendQuestionId: "162", difficulty: "MEDIUM", titleSlug: "find-peak-element", titleCn: "寻找峰值", titleEn: "Find Peak Element", collections: ["codetop100"] },
+    { category: "二叉树 (Binary Tree)", frontendQuestionId: "113", difficulty: "MEDIUM", titleSlug: "path-sum-ii", titleCn: "路径总和 II", titleEn: "Path Sum II", collections: ["codetop100"] },
+    { category: "滑动窗口 (Sliding Window)", frontendQuestionId: "209", difficulty: "MEDIUM", titleSlug: "minimum-size-subarray-sum", titleCn: "长度最小的子数组", titleEn: "Minimum Size Subarray Sum", collections: ["codetop100"] },
+    { category: "二叉树 (Binary Tree)", frontendQuestionId: "112", difficulty: "EASY", titleSlug: "path-sum", titleCn: "路径总和", titleEn: "Path Sum", collections: ["codetop100"] },
+    { category: "多维动态规划 (Multi-dimensional DP)", frontendQuestionId: "718", difficulty: "MEDIUM", titleSlug: "maximum-length-of-repeated-subarray", titleCn: "最长重复子数组", titleEn: "Maximum Length of Repeated Subarray", collections: ["codetop100"] },
+    { category: "栈 (Stack)", frontendQuestionId: "227", difficulty: "MEDIUM", titleSlug: "basic-calculator-ii", titleCn: "基本计算器 II", titleEn: "Basic Calculator II", collections: ["codetop100"] },
+    { category: "链表 (Linked List)", frontendQuestionId: "83", difficulty: "EASY", titleSlug: "remove-duplicates-from-sorted-list", titleCn: "删除排序链表中的重复元素", titleEn: "Remove Duplicates from Sorted List", collections: ["codetop100"] },
+];
+
+export const ALL_PROBLEMS_LIST: Hot100Question[] = [...HOT_100_LIST, ...CODETOP_100_EXTRA_LIST];
+export const ALL_PROBLEM_IDS: Set<string> = new Set(ALL_PROBLEMS_LIST.map(q => q.frontendQuestionId));
+export const ALL_ID_TO_SLUG: Map<string, string> = new Map(ALL_PROBLEMS_LIST.map(q => [q.frontendQuestionId, q.titleSlug]));
+export const ALL_SLUG_TO_ID: Map<string, string> = new Map(ALL_PROBLEMS_LIST.map(q => [q.titleSlug, q.frontendQuestionId]));
+export const DISPLAY_ID_TO_CANONICAL_ID: Map<string, string> = new Map([
+    ["LCR 140", "100294"],
+    ["剑指 Offer 22", "100294"],
+    ["补充题4", "912"],
+]);
+
+export function canonicalIdFromAny(value: string | number | undefined): string | undefined {
+    if (value === undefined || value === null) return undefined;
+    const raw = String(value).trim();
+    if (!raw) return undefined;
+    if (ALL_PROBLEM_IDS.has(raw)) return raw;
+    if (DISPLAY_ID_TO_CANONICAL_ID.has(raw)) return DISPLAY_ID_TO_CANONICAL_ID.get(raw);
+    if (ALL_SLUG_TO_ID.has(raw)) return ALL_SLUG_TO_ID.get(raw);
+    return undefined;
 }
