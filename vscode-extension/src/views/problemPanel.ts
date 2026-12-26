@@ -1163,7 +1163,10 @@ export const generatePanelHtml = (
 								background: var(--vscode-tab-inactiveBackground);
 							}
 
-						.enhanced-modes{display:flex;flex-wrap:wrap;margin-left:auto;gap:4px;align-items:center}.tabs{flex-wrap:wrap}.enhanced-modes .tab{font-size:13px;padding:8px 10px}.enhanced-modes .tab:focus-visible{outline:1px solid var(--vscode-focusBorder)}
+						.enhanced-modes{display:flex;flex-wrap:wrap;margin-left:auto;gap:4px;align-items:center}.tabs{flex-wrap:wrap}
+                        .enhanced-modes button{font:14px/20px var(--vscode-font-family,system-ui);padding:4px 8px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--vscode-foreground);white-space:nowrap;cursor:pointer}
+                        .enhanced-modes button:hover{background:var(--vscode-list-hoverBackground);border-color:var(--vscode-panel-border)}
+                        .enhanced-modes button:focus-visible{outline:1px solid var(--vscode-focusBorder)}
 #problem-tab{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;font-size:max(15px,var(--vscode-font-size,15px));line-height:1.8}#problem-tab h1{font-size:24px;line-height:1.45;font-weight:650}#problem-tab h2,#problem-tab h3{font-size:16px;line-height:1.5}#problem-tab .problem-content{font-size:inherit;line-height:1.8}.problem-title-link{border:0;padding:0;font:inherit;text-align:left;cursor:pointer}.problem-title-link,.problem-title-link:link,.problem-title-link:visited,.problem-title-link:hover,.problem-title-link:focus,.problem-title-link:active{color:inherit;text-decoration:none;background:transparent}.problem-title-link:focus-visible{outline:1px solid var(--vscode-focusBorder);outline-offset:4px}.tag-chips{display:inline-flex;vertical-align:middle;margin-right:7px}.problem-meta-controls{display:inline-flex;gap:7px;flex-wrap:wrap;align-items:center}.meta-toggle{font:inherit;color:inherit;cursor:pointer;min-height:28px;padding:3px 10px}.meta-toggle:hover,.meta-toggle[aria-expanded="true"]{background:var(--vscode-list-hoverBackground)}.companies-toggle{color:var(--vscode-editorWarning-foreground,#e6b65d)}.metadata-panel{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px;font-size:13px}.metadata-panel[hidden]{display:none}.hint-panel{display:block}.hint-panel p{margin:4px 0 10px}.problem-meta-controls .tag-chip{font-size:13px}
 #problem-tab .problem-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0 20px}#problem-tab .tag-chips,#problem-tab .problem-meta-controls{display:contents}#problem-tab .tag-chips>.tag-chip,#problem-tab .problem-meta-controls>.tag-chip{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:34px;min-height:34px;padding:0 12px;font-size:13px;line-height:20px;border-radius:999px;white-space:nowrap}
 </style>
@@ -1200,6 +1203,9 @@ const vscode = acquireVsCodeApi();
 document.querySelector('[data-problem-url]')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();vscode.postMessage({type:'openExternal',url:e.currentTarget.dataset.problemUrl});});
 document.querySelectorAll('[data-problem-meta]').forEach(button=>button.addEventListener('click',()=>{const panel=document.getElementById(button.dataset.problemMeta);if(panel){panel.hidden=!panel.hidden;button.setAttribute('aria-expanded',String(!panel.hidden));}}));
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>vscode.postMessage({type:'setMode',mode:b.dataset.mode})));
+document.querySelector('[data-template]')?.addEventListener('click', event => {
+    vscode.postMessage({type:'setTemplate', template:event.currentTarget.dataset.template});
+});
 document.querySelector('[data-local-language]')?.addEventListener('click',()=>vscode.postMessage({type:'localLanguage'}));
 document.querySelectorAll('[data-local-run]').forEach(b=>b.addEventListener('click',()=>vscode.postMessage({type:'localRun',all:b.dataset.localRun==='all'})));
 									// 重建页已内嵌题解内容（不论当前显示哪页）：视为已加载，

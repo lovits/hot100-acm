@@ -1,7 +1,7 @@
 import {normalizeLangSlug} from '../utils/languageUtils';
 
 // Preserve Pro's complete language list; core mode uses official snippets.
-export function acmTemplate(language: string): string {
+export function acmTemplate(language: string, blank = false): string {
     const templates: Record<string,string> = {
         python3: 'import sys\n\ndef solve():\n    # 读取输入，计算并输出结果\n    pass\n\nif __name__ == "__main__":\n    solve()\n',
         cpp: '#include "bits/stdc++.h"\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // 读取输入，计算并输出结果\n    return 0;\n}\n',
@@ -18,7 +18,27 @@ export function acmTemplate(language: string): string {
         scala: 'object Main {\n    def main(args: Array[String]): Unit = {\n        // 读取输入，计算并输出结果\n    }\n}\n',
         php: '<?php\n$input = file_get_contents("php://stdin");\n// 读取输入，计算并输出结果\n'
     };
-    const template=templates[normalizeLangSlug(language)];
+    const slug = normalizeLangSlug(language);
+    if (blank) {
+        const starters: Record<string, string> = {
+            java: 'import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        // TODO\n    }\n}\n',
+            javascript: '// 在这里读入、处理并输出\n',
+            typescript: '// 在这里读入、处理并输出\n',
+            go: 'package main\n\nfunc main() {\n    // TODO\n}\n',
+            rust: 'fn main() {\n    // TODO\n}\n',
+            ruby: '# 在这里读入、处理并输出\n',
+            php: '<?php\n// 在这里读入、处理并输出\n'
+        };
+        if (starters[slug]) return starters[slug];
+    }
+    const input: Record<string, string> = {
+        c: '#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    char line[4096];\n    while (fgets(line, sizeof line, stdin)) {\n        // 处理读入的内容\n    }\n    return 0;\n}\n',
+        kotlin: 'fun main() {\n    val input = System.`in`.bufferedReader().readText()\n    // 解析 input 并输出结果\n}\n',
+        swift: 'import Foundation\n\nlet input = String(decoding: FileHandle.standardInput.readDataToEndOfFile(), as: UTF8.self)\n// 解析 input 并输出结果\n',
+        scala: 'object Main {\n    def main(args: Array[String]): Unit = {\n        val input = scala.io.Source.stdin.mkString\n        // 解析 input 并输出结果\n    }\n}\n',
+        csharp: 'using System;\n\nclass Program {\n    static void Main() {\n        string input = Console.In.ReadToEnd();\n        // 解析 input 并输出结果\n    }\n}\n'
+    };
+    const template = blank ? templates[slug] : input[slug] ?? templates[slug];
     if(!template)throw Error(`未找到 ${language} 的 ACM 模板。`);
     return template;
 }

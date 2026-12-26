@@ -28,6 +28,7 @@ export class Enhancements {
     private tests:Record<string,Record<string,any[]>>;
     private files=new Map<string,string>();
     private codeColumns=new Map<string,vscode.ViewColumn>();
+    private readonly positions = new Map<string, vscode.Selection[]>();
     private switching=Promise.resolve();
     private changingEditor=false;
     readonly changed=new vscode.EventEmitter<string>();
@@ -48,9 +49,20 @@ export class Enhancements {
             if(!editor||this.changingEditor)return;const file=editor.document.uri.fsPath,id=path.basename(file).match(/^(\d+)[_.-]/)?.[1];
             const lang=langSlugOfExtension(path.extname(file).slice(1));
             if(!id||!lang||!catalogById.has(id))return;
+            const workspace = vscode.workspace.getWorkspaceFolder(editor.document.uri);
+            if (!workspace || !file.startsWith(path.join(workspace.uri.fsPath, 'leetcode') + path.sep)) return;
             const mode=file.replace(/\\/g,'/').includes('/acm/')||path.basename(file).includes('-acm.')?'acm':'core';
             this.codeColumns.set(id,editor.viewColumn||vscode.ViewColumn.One);
-            const different=this.mode(id)!==mode||this.language(id)!==lang;
+            const blank = file.replace(/\\/g,'/').includes('/acm/blank/');
+            this.files.set(`${id}:${mode}:${lang}`,file);
+            const templateChanged = mode === 'acm' && blank !== this.isBlank(id);
+            if (templateChanged) await this.rememberTemplate(id, blank);
+            const prior = this.context.workspaceState.get<any>('currentProblem');
+            if (String(prior?.questionFrontendId) === id && prior.filePath !== file) {
+                await this.context.workspaceState.update('currentProblem', {...prior, filePath:file, lang});
+                void this.casePanel.refresh();
+            }
+            const different=templateChanged||this.mode(id)!==mode||this.language(id)!==lang;
             if(different){await context.globalState.update('enhancedModes',{...this.modeMap,[id]:mode});await this.rememberLanguage(id,lang);this.changed.fire(id);}
             await vscode.commands.executeCommand('setContext','hot100Pro.acmActive',mode==='acm');
         }));
@@ -60,12 +72,20 @@ export class Enhancements {
         command('resetPlan',()=>this.resetPlan());command('studyPlan',()=>this.showPlan());command('configurePlan',()=>this.configurePlan());command('includeSolved',()=>this.includeSolved());
         command('localRun',()=>this.runLocal(true));command('localSubmit',()=>this.runLocal(true));command('localCustom',()=>this.casePanel.open());command('testCases',()=>this.casePanel.open());command('caseRunAll',()=>this.casePanel.run(true));
         command('open',async()=>{await vscode.commands.executeCommand('workbench.view.extension.hot100-pro-enhanced');const p=catalog[0];return vscode.commands.executeCommand('hot100Pro.openProblem',{frontendQuestionId:String(p.id),titleSlug:p.url.split('/').filter(Boolean).at(-1),title:p.title});});
-        command('confirmReview',async(id:string)=>{if(!catalogById.has(String(id)))return;const choice=await vscode.window.showWarningMessage('确认已独立完成这道题的复习？','确认完成');if(choice==='确认完成')await this.record(String(id),true,'manual');});
+        command('confirmReview',async(id:string)=>{if(!dayTasks(this.state,localDateStr(),[],0,this.reviewLimit).reviewIds.includes(String(id)))return;const choice=await vscode.window.showWarningMessage('确认已独立完成这道题的复习？','确认完成');if(choice==='确认完成')await this.record(String(id),true,'manual');});
         context.subscriptions.push(vscode.workspace.onDidChangeConfiguration(e=>{if(e.affectsConfiguration('hot100Pro')){provider.rerender();if(this.planPanel)this.showPlan();}}));
+    }
+    private isBlank(id:string) {
+        return this.context.globalState.get<Record<string, boolean>>('blankACM', {})[id] === true;
+    }
+    private async rememberTemplate(id:string, blank:boolean) {
+        const preferences = this.context.globalState.get<Record<string, boolean>>('blankACM', {});
+        await this.context.globalState.update('blankACM', {...preferences, [id]:blank});
     }
     get modeMap():Record<string,string>{return this.context.globalState.get('enhancedModes',{});}
     mode(id:string):'acm'|'core'{return this.modeMap[id]==='core'?'core':'acm';}
     get state():PlanState{return this.context.globalState.get('enhancedPlan',emptyPlan());}
+    get reviewLimit():number {return vscode.workspace.getConfiguration('hot100Pro').get<number>('reviewLimit',20);}
     get intervals():number[]{return intervalsOf(vscode.workspace.getConfiguration('hot100Pro').get('reviewIntervals'));}
     language(id:string):string {return this.context.globalState.get<Record<string,string>>('enhancedLanguages',{})[id]||this.context.globalState.get('enhancedLanguage','python3');}
     private async rememberLanguage(id:string,language:string) {
@@ -83,51 +103,62 @@ export class Enhancements {
         const editor=vscode.window.visibleTextEditors.find(e=>e.document.uri.fsPath===prior?.filePath);
         return Math.max(vscode.ViewColumn.Two,match?.viewColumn||editor?.viewColumn||vscode.ViewColumn.Two);
     }
-    async prepare(q:any,root:string,forceMode?:'core'|'acm',forceLanguage?:string) {
+    async prepare(q:any,root:string,forceMode?:'core'|'acm',forceLanguage?:string,blankTemplate?:boolean) {
         const id=String(q.questionFrontendId),p=catalogById.get(id);if(!p)return undefined;
         this.caseQuestions.set(id,q);
         const mode=forceMode||this.mode(id),language=normalizeLangSlug(forceLanguage||this.language(id));
         const ext=getExtension(language);if(ext==='txt')throw Error('请选择题目支持的编程语言。');
         const snippet=q.codeSnippets?.find((s:any)=>normalizeLangSlug(s.langSlug)===language)?.code||p.officialTemplates[language];
         if(mode==='core'&&!snippet)throw Error(`该题没有 ${language} 的官方模板，请重新选择语言。`);
-        const folder=vscode.Uri.file(path.join(root,'leetcode',mode==='acm'?'acm':''));await vscode.workspace.fs.createDirectory(folder);
+        const blank = mode === 'acm' && (blankTemplate ?? this.isBlank(id));
+        const folder = vscode.Uri.file(path.join(root, 'leetcode', mode === 'acm' ? 'acm' : '', blank ? 'blank' : ''));
+        await vscode.workspace.fs.createDirectory(folder);
         const uri=vscode.Uri.joinPath(folder,`${id}_${p.url.split('/').filter(Boolean).at(-1)}.${ext}`);
-        try{await vscode.workspace.fs.stat(uri);}catch(e){if(!(e instanceof vscode.FileSystemError && e.code==='FileNotFound'))throw e;
-            const text=mode==='core'?(language==='c'?header+'\n':'')+coreEditorSource(snippet,language):p.acm.template[language]||acmTemplate(language);
-            await vscode.workspace.fs.writeFile(uri,Buffer.from(text));
+        if (language === 'cpp') {
+            const includeFolder = vscode.Uri.joinPath(folder, 'bits');
+            await vscode.workspace.fs.createDirectory(includeFolder);
+            const bundled = path.join(this.context.extensionPath,'runtime/native_judge/include/bits/stdc++.h');
+            await this.createOnce(path.join(includeFolder.fsPath, 'stdc++.h'), await fs.promises.readFile(bundled));
         }
-        if(language==='cpp') {
-            const includeFolder=vscode.Uri.joinPath(folder,'bits'),includeFile=vscode.Uri.joinPath(includeFolder,'stdc++.h');
-            try{await vscode.workspace.fs.stat(includeFile);}catch(e){
-                if(!(e instanceof vscode.FileSystemError && e.code==='FileNotFound'))throw e;
-                await vscode.workspace.fs.createDirectory(includeFolder);
-                await vscode.workspace.fs.writeFile(includeFile,await vscode.workspace.fs.readFile(vscode.Uri.file(path.join(this.context.extensionPath,'runtime/native_judge/include/bits/stdc++.h'))));
-            }
-
-            const doc=await vscode.workspace.openTextDocument(uri),source=doc.getText(),updated=cppEditorSource(source,mode==='core');
-            if(updated!==source) {
-                const edit=new vscode.WorkspaceEdit();
-                edit.replace(uri,new vscode.Range(doc.positionAt(0),doc.positionAt(source.length)),updated);
-                if(!await vscode.workspace.applyEdit(edit))throw Error('无法补齐 C++ 头文件，请重试。');
-            }
-        }
+        let text = mode === 'core'
+            ? (language === 'c' ? header + '\n' : '') + coreEditorSource(snippet, language)
+            : blank ? acmTemplate(language, true) : p.acm.template[language] || acmTemplate(language);
+        if (language === 'cpp') text = cppEditorSource(text, mode === 'core');
+        await this.createOnce(uri.fsPath, text);
         this.files.set(`${id}:${mode}:${language}`,uri.fsPath);
         return {filePath:uri.fsPath,language,mode};
     }
-    switchMode(q:any,mode:'acm'|'core',language?:string,rootFolder?:string) {
-        const next=this.switching.then(()=>this.activateCode(q,mode,language,rootFolder));
+    private async createOnce(file:string, contents:string | Buffer) {
+        try {
+            await fs.promises.writeFile(file, contents, {flag:'wx'});
+        } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
+        }
+    }
+    switchMode(q:any,mode:'acm'|'core',language?:string,rootFolder?:string,blank?:boolean) {
+        const next=this.switching.then(()=>this.activateCode(q,mode,language,rootFolder,blank));
         this.switching=next.then(()=>undefined,()=>undefined);return next;
     }
-    private async activateCode(q:any,mode:'acm'|'core',language?:string,rootFolder?:string) {
+    private async activateCode(q:any,mode:'acm'|'core',language?:string,rootFolder?:string,blank?:boolean) {
         const id=String(q.questionFrontendId),prior=this.context.workspaceState.get<any>('currentProblem');
         const root=prior?.filePath?vscode.workspace.getWorkspaceFolder(vscode.Uri.file(prior.filePath))?.uri.fsPath:undefined;
         const folder=rootFolder||root||vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
         if(!folder)throw Error('请先打开用于保存代码的工作区文件夹。');
-        const column=this.codeColumn(id),selected=await this.prepare(q,folder,mode,language);if(!selected)return;
+        const column=this.codeColumn(id),selected=await this.prepare(q,folder,mode,language,blank);if(!selected)return;
         this.changingEditor=true;
         try {
             const doc=await vscode.workspace.openTextDocument(vscode.Uri.file(selected.filePath));
-            await vscode.window.showTextDocument(doc,{viewColumn:column,preview:false});
+            const previous = vscode.window.visibleTextEditors.find(e => e.viewColumn === column);
+            if (previous && previous.document !== doc && previous.document.uri.fsPath === prior?.filePath) {
+                this.positions.set(previous.document.uri.toString(), [...previous.selections]);
+            }
+            const target = await vscode.window.showTextDocument(doc,{viewColumn:column,preview:false});
+            const positions = this.positions.get(doc.uri.toString());
+            if (previous?.document !== doc && positions?.length) {
+                target.selections = positions;
+                target.revealRange(positions[0], vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+            }
+            if (mode === 'acm' && blank !== undefined) await this.rememberTemplate(id, blank);
             this.codeColumns.set(id,column);
             await this.context.globalState.update('enhancedModes',{...this.modeMap,[id]:mode});
             await this.rememberLanguage(id,selected.language);
@@ -137,12 +168,15 @@ export class Enhancements {
             void this.casePanel.refresh();
         } finally {this.changingEditor=false;}
     }
-    async chooseLanguage(q:any){
+    async chooseLanguage(q:any,rootFolder?:string){
         const choice=await selectLanguage(q.codeSnippets||[]);
-        if(choice)await this.switchMode(q,this.mode(String(q.questionFrontendId)),choice.langSlug);
+        if(choice)await this.switchMode(q,this.mode(String(q.questionFrontendId)),choice.langSlug,rootFolder);
+    }
+    refreshPlan() {
+        if (this.planPanel) this.showPlan();
     }
     async record(id:string,ok:boolean,source:'test'|'manual'='test',alreadySolved=false) {
-        await this.context.globalState.update('enhancedPlan',recordResult(this.state,id,ok,localDateStr(),this.intervals,source,alreadySolved));
+        await this.context.globalState.update('enhancedPlan',recordResult(this.state,id,ok,localDateStr(),this.intervals,source,alreadySolved,this.reviewLimit));
         this.provider.rerender();if(this.planPanel)this.showPlan();
     }
     async runLocal(all:boolean,expectedId?:string,customTests?:any[]) {
@@ -234,7 +268,7 @@ export class Enhancements {
         if(!this.planPanel){this.planPanel=vscode.window.createWebviewPanel('hot100Pro.studyPlan','Hot100 学习计划',vscode.ViewColumn.Active,{enableScripts:true,localResourceRoots:[]});this.planPanel.onDidDispose(()=>this.planPanel=undefined);this.planPanel.webview.onDidReceiveMessage(async m=>{try{
             if(m?.type==='reset')await this.resetPlan();
             if(m?.type==='configure')await this.configurePlan();if(m?.type==='include')await this.includeSolved();
-            if((m?.type==='open'||m?.type==='manual')&&catalogById.has(String(m.id))){if(m.type==='manual'){const id=String(m.id),today=localDateStr();if(dayTasks(this.state,today,[],0,100).reviewIds.includes(id))await this.record(id,true,'manual');}else await this.openId(String(m.id));}
+            if((m?.type==='open'||m?.type==='manual')&&catalogById.has(String(m.id))){if(m.type==='manual'){const id=String(m.id),today=localDateStr();if(dayTasks(this.state,today,[],0,this.reviewLimit).reviewIds.includes(id))await this.record(id,true,'manual');}else await this.openId(String(m.id));}
         }catch(e){vscode.window.showErrorMessage(String(e));}});}
         const cfg=vscode.workspace.getConfiguration('hot100Pro'),goal=cfg.get<number>('dailyGoal',5),limit=cfg.get<number>('reviewLimit',20),today=localDateStr();
         this.planPanel.webview.html=renderStudyCalendar({state:this.state,today,goal,limit,intervals:this.intervals,company:this.provider.enhancedFilters.company});

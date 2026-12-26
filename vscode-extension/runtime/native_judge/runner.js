@@ -4,7 +4,7 @@
  * 进程执行器：负责编译/运行用户代码，带 CPU 时间、内存、输出体积限制。
  * 使用 `sh -c 'ulimit ...; exec "$@"'` 包装，对子进程施加 RLIMIT。
  */
-const { spawn, execFile } = require('child_process');
+const { spawn, execFile, execFileSync } = require('child_process');
 
 const DEFAULT_TIMEOUT_MS = 4000;   // 运行墙钟超时（毫秒）
 const COMPILE_TIMEOUT_MS = 30000;  // 编译墙钟超时（毫秒）
@@ -42,7 +42,15 @@ function runProcess(command, args, options = {}) {
     const isCompile = options.phase === 'compile';
     const cpuSec = options.cpuSeconds || (isCompile ? COMPILE_CPU_SEC : DEFAULT_CPU_SEC);
     const timeout = options.timeout || (isCompile ? COMPILE_TIMEOUT_MS : DEFAULT_TIMEOUT_MS);
-    if(process.platform==='darwin' && ['g++','clang++'].includes(require('path').basename(command))) args=['-I',require('path').join(__dirname,'include'),...args];
+    const env = {...process.env, PYTHONIOENCODING:'utf-8'};
+    if (isCompile && process.platform === 'darwin' && !env.SDKROOT && args.some(arg => /\.(cpp|c)$/.test(arg))) {
+      try {
+        env.SDKROOT = execFileSync('/usr/bin/xcrun', ['--show-sdk-path'], {encoding:'utf8', timeout:5000}).trim();
+      } catch { /* Let the compiler report its own SDK diagnostics. */ }
+    }
+    if (isCompile && args[0]?.endsWith('.cpp')) {
+      args = ['-I', require('path').join(__dirname, 'include'), ...args];
+    }
     if(options.phase==='compile' && args[0]?.endsWith('.cpp') && !/cl(?:\.exe)?$/i.test(command)) args=['-x','c++',...args];
     if(options.phase==='compile' && args[0]?.endsWith('.c') && !/cl(?:\.exe)?$/i.test(command)) args=['-x','c',...args];
     if(isCompile)args=require('./compiler-command').compilerArgs(command,args);
@@ -55,7 +63,7 @@ function runProcess(command, args, options = {}) {
       windowsHide: true,
       cwd: options.cwd,
       stdio: ['pipe', 'pipe', 'pipe'],
-      env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
+      env,
     });
 
     let stdout = '';

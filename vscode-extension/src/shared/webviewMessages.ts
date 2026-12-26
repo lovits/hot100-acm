@@ -9,6 +9,7 @@
 /** webview（题面/题解面板）→ 扩展 */
 export type PanelToExtensionMessage =
 	| { type: 'setMode'; mode:'acm'|'core' }
+	| { type: 'setTemplate'; template:'input'|'blank' }
 	| { type: 'localLanguage' }
 	| { type: 'localRun'; all:boolean }
 	| { type: 'loadSolution' }

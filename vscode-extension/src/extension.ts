@@ -1631,11 +1631,15 @@ export async function activate(context: vscode.ExtensionContext) {
 				async function handlePanelMessage(message: PanelToExtensionMessage, panel: vscode.WebviewPanel, q: any) {
                     if(message.type==='localRun'){await enhancements.runLocal(message.all,String(q.questionFrontendId));return;}
                     if(message.type==='setMode' && (message.mode==='acm'||message.mode==='core')){
-                        await enhancements.switchMode(q,message.mode);
+                        await enhancements.switchMode(q,message.mode,undefined,workspaceFolder);
                         safeSetHtml(panel,generatePanelHtml(q,title,difficulty,questionContent,context,panel,activeTabRef,solutionHtmlCache.get(q.titleSlug)||''));return;
                     }
+                    if (message.type === 'setTemplate' && (message.template === 'blank' || message.template === 'input')) {
+                        await enhancements.switchMode(q, 'acm', undefined, workspaceFolder, message.template === 'blank');
+                        return;
+                    }
                     if(message.type==='localLanguage'){
-                        await enhancements.chooseLanguage(q);
+                        await enhancements.chooseLanguage(q,workspaceFolder);
                         safeSetHtml(panel,generatePanelHtml(q,title,difficulty,questionContent,context,panel,activeTabRef,solutionHtmlCache.get(q.titleSlug)||''));return;
                     }
 					if (message.type === 'loadSolution') {
@@ -2148,6 +2152,7 @@ const mp4Uri = vscode.Uri.joinPath(dirUri, videoId + '_v3.mp4');
 							reason: check.status_msg,
 							recordWrong: true
 						});
+                        enhancements.refreshPlan();
 					} else {
 						// 测试（含通过）只算"尝试过"，不算"已解决"（以提交结果为准）
 						hot100Provider.recordJudgeResult(problem.titleSlug, { solved: false });

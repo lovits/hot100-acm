@@ -145,12 +145,18 @@ const cached = store?.get<WrongEntry[]>(WRONG_STORE_KEY, []);
     isSolved(id:string): boolean { return this.effectiveStatus(id)==='ac'; }
     filteredCatalog(): CatalogProblem[] {
         const f=this.enhancedFilters, plan=this.store?.get<PlanState>('enhancedPlan',emptyPlan()),today=localDateStr();
-        const rows=catalog.filter(p=>matches(p,f,!!plan?.learned[p.id]?.due && plan.learned[p.id].due<=today) && matchesStatusFilter(this.effectiveStatus(String(p.id)),this.filter));
+        const due = f.due && plan ? dayTasks(plan,today,[],0,vscode.workspace.getConfiguration('hot100Pro').get<number>('reviewLimit',20)).reviewIds : [];
+        const rows=catalog.filter(p=>matches(p,f,due.includes(String(p.id))) && matchesStatusFilter(this.effectiveStatus(String(p.id)),this.filter));
+        if (f.due && f.sort === 'topic') return rows.sort((a,b)=>due.indexOf(String(a.id))-due.indexOf(String(b.id)));
         if(f.sort==='id')return rows.sort((a,b)=>a.id-b.id);
         return f.sort==='frequency'?rows.sort((a,b)=>frequency(b,f.company)-frequency(a,f.company)||a.id-b.id):rows;
     }
     private filteredQuestions(category?:string): Hot100Question[] {
         const ids=new Set(this.filteredCatalog().map(p=>String(p.id)));
+        if (this.enhancedFilters.due) {
+            const byId = new Map(HOT_100_LIST.map(q => [q.frontendQuestionId,q]));
+            return [...ids].map(id => byId.get(id)).filter((q): q is Hot100Question => !!q && (!category || q.category === category));
+        }
         const rows=HOT_100_LIST.filter(q=>ids.has(q.frontendQuestionId) && (!category||q.category===category));
         if(this.enhancedFilters.sort==='id')return rows.sort((a,b)=>Number(a.frontendQuestionId)-Number(b.frontendQuestionId));
         return this.enhancedFilters.sort==='frequency'?rows.sort((a,b)=>frequency(catalogById.get(b.frontendQuestionId)!,this.enhancedFilters.company)-frequency(catalogById.get(a.frontendQuestionId)!,this.enhancedFilters.company)):rows;
@@ -230,7 +236,7 @@ const cached = store?.get<WrongEntry[]>(WRONG_STORE_KEY, []);
 			this.store?.update(WRONG_STORE_KEY, this.wrongList);
 		}
 		if(opts.solved && opts.recordWrong && id && this.store){
-            void this.store.update('enhancedPlan',recordResult(this.store.get<PlanState>('enhancedPlan',emptyPlan()),id,true,localDateStr(),intervalsOf(vscode.workspace.getConfiguration('hot100Pro').get('reviewIntervals')),'test',alreadySolved));
+            void this.store.update('enhancedPlan',recordResult(this.store.get<PlanState>('enhancedPlan',emptyPlan()),id,true,localDateStr(),intervalsOf(vscode.workspace.getConfiguration('hot100Pro').get('reviewIntervals')),'test',alreadySolved,vscode.workspace.getConfiguration('hot100Pro').get<number>('reviewLimit',20)));
         }
 		// 提交通过当日打卡：连续打卡/每日目标进度依赖此集合（仅 Hot 100）
 		if (opts.solved && id) {
@@ -398,7 +404,7 @@ const cached = store?.get<WrongEntry[]>(WRONG_STORE_KEY, []);
 
     /** 当前分组方式的题目顺序（不含状态筛选，供"下一题"命令用） */
     ordered(): Hot100Question[] {
-        return this.enhancedFilters.sort!=='topic'?this.filteredQuestions():orderedQuestions(this.filteredQuestions(), this.groupBy);
+        return this.enhancedFilters.due || this.enhancedFilters.sort!=='topic' ? this.filteredQuestions() : orderedQuestions(this.filteredQuestions(), this.groupBy);
     }
 
     /** 全量题目 + 状态/难度/元数据（搜索与随机抽题的候选池） */

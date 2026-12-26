@@ -11,13 +11,12 @@ export function intervalsOf(value: unknown): number[] {
     return Array.isArray(value) && value.length > 0 && value.length <= 20
         && value.every((n,i)=>Number.isInteger(n) && n>0 && n<=365 && (i===0 || n>value[i-1])) ? [...value] : [...defaultIntervals];
 }
-export function recordResult(state: PlanState, id: string, ok: boolean, date: string, intervals: number[], source: StudyEvent['source'] = 'test', alreadySolved = false): PlanState {
+export function recordResult(state: PlanState, id: string, ok: boolean, date: string, intervals: number[], source: StudyEvent['source'] = 'test', alreadySolved = false, reviewLimit = 100): PlanState {
     const next: PlanState = {learned: {...state.learned},events:[...state.events]}; const entry = next.learned[id];
-    if (!ok) {
-        if (entry?.due && entry.due<=date) { next.learned[id] = {...entry,due:addDays(date,1)}; }
+    if (!ok || next.events.some(e => e.id === id && e.date === date)) return next;
+    if ((entry || alreadySolved) && next.events.filter(e => e.date === date && e.kind === 'review').length >= reviewLimit) {
         return next;
     }
-    if (next.events.some(e=>e.id===id && e.date===date)) { return next; }
     if (!entry) {
         next.learned[id] = {first:date,last:date,stage:0,due:addDays(date,intervals[0])};
         next.events.push({id,date,kind:alreadySolved?'review':'new',source}); return next;
@@ -35,4 +34,16 @@ export function dayTasks(state: PlanState, date: string, eligible: string[], new
     const reviewed = new Set(done.map(e=>e.id));
     const due = Object.entries(state.learned).filter(([id,e])=>e.due && e.due<=date && !reviewed.has(id)).sort((a,b)=>a[1].due.localeCompare(b[1].due)||Number(a[0])-Number(b[0]));
     return {newDone,reviewDone,newIds:eligible.filter(id=>!state.learned[id]).slice(0,Math.max(0,newGoal-newDone.length)),reviewIds:due.slice(0,Math.max(0,reviewLimit-reviewDone.length)).map(([id])=>id),overdue:due.filter(([,e])=>e.due<date).length,dueTotal:due.length};
+}
+
+export function tomorrowPreview(state: PlanState, today: string, limit: number) {
+    const tomorrow = addDays(today, 1);
+    const {reviewIds, dueTotal} = dayTasks(state, tomorrow, [], 0, limit);
+    return {
+        tomorrow,
+        carry: reviewIds.filter(id => state.learned[id].due < tomorrow),
+        due: reviewIds.filter(id => state.learned[id].due === tomorrow),
+        count: reviewIds.length,
+        overflow: dueTotal - reviewIds.length
+    };
 }
